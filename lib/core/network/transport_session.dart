@@ -48,6 +48,7 @@ class TransportSession {
   Future<void> handshake() async {
     if (_handshaking != null) return _handshaking!.future;
     final c = _handshaking = Completer<void>();
+    c.future.ignore(); // concurrent callers await it; the initiating caller gets the error via rethrow
     try {
       final pk = await _plainDio.get<Map<String, dynamic>>('/crypto/public-key');
       final data = (pk.data?['data'] as Map?)?.cast<String, dynamic>();
