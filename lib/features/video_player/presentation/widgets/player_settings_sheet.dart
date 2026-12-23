@@ -65,6 +65,27 @@ class _PlayerSettingsState extends ConsumerState<_PlayerSettings> {
             _QualityPicker(details: widget.details!, current: widget.currentMediaId),
             const SizedBox(height: Space.md),
           ],
+          if (widget.isOwner) ...[
+            _Title('سرعت پخش (برای همه)'),
+            Wrap(
+              spacing: Space.xs,
+              children: [
+                for (final r in const [0.75, 1.0, 1.25, 1.5])
+                  ChoiceChip(
+                    label: Text('${Fa.digits(r)}×'),
+                    selected: (ref.watch(roomControllerProvider.select((s) => s.playback?.rate)) ?? 1) == r,
+                    onSelected: (_) async {
+                      try {
+                        await ref.read(roomControllerProvider.notifier).setRate(r);
+                      } on AppFailure catch (f) {
+                        if (context.mounted) showFailure(context, f);
+                      }
+                    },
+                  ),
+              ],
+            ),
+            const SizedBox(height: Space.md),
+          ],
           _Title('صدا'),
           if (audio.isEmpty)
             Text('ترک صوتی دیگری در این فایل نیست.', style: context.text.bodySmall)

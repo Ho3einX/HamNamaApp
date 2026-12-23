@@ -3,6 +3,7 @@ import 'package:forui/forui.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../core/services/app_lifecycle.dart';
+import '../features/notifications/presentation/notice_listener.dart';
 import 'localization/locale.dart';
 import 'router/router.dart';
 import 'theme/app_theme.dart';
@@ -38,7 +39,7 @@ class HampardehApp extends ConsumerWidget {
           child: FTheme(
             data: AppTheme.forui(palette),
             textDirection: TextDirection.rtl,
-            child: FToaster(child: child ?? const SizedBox.shrink()),
+            child: FToaster(child: NoticeListener(child: child ?? const SizedBox.shrink())),
           ),
         );
       },
