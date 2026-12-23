@@ -89,7 +89,7 @@ abstract final class AppTheme {
       bottomSheetTheme: BottomSheetThemeData(backgroundColor: p.surface, modalBackgroundColor: p.surface, shape: const RoundedRectangleBorder(borderRadius: Radii.sheet)),
       snackBarTheme: SnackBarThemeData(backgroundColor: p.surfaceHighest, contentTextStyle: text.bodyMedium?.copyWith(color: p.textPrimary), behavior: SnackBarBehavior.floating),
       pageTransitionsTheme: const PageTransitionsTheme(
-        builders: {TargetPlatform.android: FadeForwardsPageTransitionsBuilder(), TargetPlatform.iOS: CupertinoPageTransitionsBuilder()},
+        builders: {TargetPlatform.android: FadeForwardsPageTransitionsBuilder(), TargetPlatform.iOS: FadeForwardsPageTransitionsBuilder()},
       ),
       appBarTheme: AppBarTheme(
         backgroundColor: Colors.transparent,

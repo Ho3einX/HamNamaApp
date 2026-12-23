@@ -65,8 +65,8 @@ class AuthRepository {
       body: {
         'firstName': firstName,
         if (lastName != null && lastName.isNotEmpty) 'lastName': lastName,
-        if (avatarPreset != null) 'avatarPreset': avatarPreset,
-        if (avatarBase64 != null) 'avatarBase64': avatarBase64,
+        'avatarPreset': ?avatarPreset,
+        'avatarBase64': ?avatarBase64,
       },
     );
     return me();

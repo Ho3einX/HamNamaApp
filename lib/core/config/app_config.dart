@@ -12,10 +12,10 @@ abstract final class AppConfig {
   /// Optional SHA-256 pins (base64) of the TLS leaf/intermediate public keys. Empty = platform validation only.
   static const tlsPins = String.fromEnvironment('TLS_PINS');
 
-  /// Host used for invitation links (Android App Links / iOS Universal Links): https://<host>/room/<token>
+  /// Host used for invitation links (Android App Links / iOS Universal Links): `https://<host>/room/<token>`
   static const deepLinkHost = String.fromEnvironment('DEEP_LINK_HOST', defaultValue: 'hampardeh.ir');
 
-  /// Custom scheme fallback: hampardeh://room/<token>
+  /// Custom scheme fallback: `hampardeh://room/<token>`
   static const deepLinkScheme = 'hampardeh';
 
   /// Release builds refuse plain HTTP unless this is explicitly set (for staging on a LAN only).

@@ -1,6 +1,5 @@
 import 'dart:async';
 import 'dart:convert';
-import 'dart:typed_data';
 
 import 'package:dio/dio.dart';
 import 'package:flutter/foundation.dart';
@@ -96,7 +95,7 @@ class TransportSession {
     await _store.deleteAll([SecureStore.encKey, SecureStore.encKid, SecureStore.encBound]);
   }
 
-  /// Builds a request envelope. AAD = "<METHOD> <path>|<ts>|<n>|<kid>".
+  /// Builds a request envelope. AAD = `METHOD path|ts|n|kid`.
   SealedRequest seal(String method, String path, Object? payload) {
     final key = _key, kid = _kid;
     if (key == null || kid == null) throw StateError('transport not ready');
@@ -106,7 +105,7 @@ class TransportSession {
     return SealedRequest(kid: kid, nonce: n, envelope: {'v': 1, 'ts': ts, 'n': n, 'd': d});
   }
 
-  /// Opens a response envelope (AAD = "resp|<nonce>").
+  /// Opens a response envelope (AAD = `resp|nonce`).
   dynamic openResponse(String nonce, Map<String, dynamic> body) {
     final key = _key;
     if (key == null) throw AppFailure.security;

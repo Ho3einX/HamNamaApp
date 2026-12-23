@@ -56,7 +56,7 @@ class MoviesRepository {
       Paged.fromJson(await _api.get<Object?>('/movies/$id/comments', query: {'page': page, 'pageSize': 20}), MovieComment.fromJson);
 
   Future<MovieComment> addComment(String id, String body, {String? parentId}) async => MovieComment.fromJson(
-    asJson(await _api.post<Object?>('/movies/$id/comments', body: {'body': body, if (parentId != null) 'parentId': parentId})),
+    asJson(await _api.post<Object?>('/movies/$id/comments', body: {'body': body, 'parentId': ?parentId})),
   );
 
   Future<void> deleteComment(String commentId) => _api.delete<Object?>('/movies/comments/$commentId');

@@ -35,7 +35,7 @@ class SubscriptionsRepository {
           'trackingCode': trackingCode,
           'payerCardLast4': payerCardLast4,
           'paidAt': paidAt.toUtc().toIso8601String(),
-          if (receiptBase64 != null) 'receiptBase64': receiptBase64,
+          'receiptBase64': ?receiptBase64,
         },
       ),
     );

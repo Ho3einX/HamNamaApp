@@ -7,7 +7,7 @@ class RoomsRepository {
   final ApiClient _api;
 
   Future<Room> create({required String name, required String movieId, String? mediaId}) async =>
-      Room.fromJson(asJson(await _api.post<Object?>('/rooms', body: {'name': name, 'movieId': movieId, if (mediaId != null) 'mediaId': mediaId})));
+      Room.fromJson(asJson(await _api.post<Object?>('/rooms', body: {'name': name, 'movieId': movieId, 'mediaId': ?mediaId})));
 
   Future<Room?> mine() async {
     final raw = await _api.get<Object?>('/rooms/me');
