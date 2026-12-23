@@ -3,7 +3,8 @@ import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 /// Platform-backed secret storage (Android Keystore / iOS Keychain).
 /// Only small secrets live here: tokens, the transport key, the local cache key, the installation id.
 class SecureStore {
-  SecureStore([FlutterSecureStorage? storage])
+  /// [namespace] separates several accounts in tests; the app uses the default.
+  SecureStore([FlutterSecureStorage? storage, this.namespace = ''])
     : _s =
           storage ??
           const FlutterSecureStorage(
@@ -12,6 +13,7 @@ class SecureStore {
           );
 
   final FlutterSecureStorage _s;
+  final String namespace;
   final Map<String, String?> _memo = {};
 
   static const accessToken = 'auth.access';
@@ -26,7 +28,7 @@ class SecureStore {
 
   Future<String?> read(String key) async {
     if (_memo.containsKey(key)) return _memo[key];
-    final v = await _s.read(key: key);
+    final v = await _s.read(key: '$namespace$key');
     _memo[key] = v;
     return v;
   }
@@ -34,9 +36,9 @@ class SecureStore {
   Future<void> write(String key, String? value) async {
     _memo[key] = value;
     if (value == null) {
-      await _s.delete(key: key);
+      await _s.delete(key: '$namespace$key');
     } else {
-      await _s.write(key: key, value: value);
+      await _s.write(key: '$namespace$key', value: value);
     }
   }
 

@@ -24,7 +24,9 @@ class RealtimeEvent {
 ///   reconnection is done here (exponential backoff with jitter) instead of by the library.
 /// * Client frames carry a strictly increasing `seq` (server rejects replays).
 class SocketClient {
-  SocketClient(this._api, {this.namespace = '/rooms'});
+  SocketClient(this._api, {this.namespace = '/rooms', String? baseUrl}) : _baseUrl = baseUrl ?? AppConfig.apiBaseUrl;
+
+  final String _baseUrl;
 
   final ApiClient _api;
   final String namespace;
@@ -69,7 +71,7 @@ class SocketClient {
       final auth = <String, Object>{..._api.transport.socketAuth(), 'token': token, 'deviceId': await _api.installationId()};
       _seq = 0;
       final s = io.io(
-        '${AppConfig.apiBaseUrl}$namespace',
+        '$_baseUrl$namespace',
         io.OptionBuilder()
             .setTransports(['websocket'])
             .setAuth(auth)
