@@ -1,0 +1,6 @@
+{
+  "API_BASE_URL": "https://api.hampardeh.ir",
+  "RSA_KEY_PINS": "<base64 sha256 printed by `npm run keys:generate`>,<next key for rotation>",
+  "TLS_PINS": "",
+  "DEEP_LINK_HOST": "hampardeh.ir"
+}

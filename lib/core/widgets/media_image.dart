@@ -1,0 +1,46 @@
+import 'package:cached_network_image/cached_network_image.dart';
+import 'package:forui/forui.dart';
+import 'package:material_ui/material_ui.dart';
+
+import '../../app/theme/tokens.dart';
+import 'shimmer.dart';
+
+/// Poster / backdrop image: cached on disk, decoded at display size (saves memory), shimmer placeholder.
+/// Only http(s) URLs coming from the catalog API are loaded.
+class MediaImage extends StatelessWidget {
+  const MediaImage({super.key, required this.url, this.fit = BoxFit.cover, this.radius = Radii.poster, this.aspectRatio, this.semanticLabel});
+  final String url;
+  final BoxFit fit;
+  final BorderRadius radius;
+  final double? aspectRatio;
+  final String? semanticLabel;
+
+  @override
+  Widget build(BuildContext context) {
+    final p = context.palette;
+    final ok = Uri.tryParse(url)?.hasScheme == true && (url.startsWith('https://') || url.startsWith('http://'));
+    Widget child = LayoutBuilder(
+      builder: (context, c) {
+        final dpr = MediaQuery.devicePixelRatioOf(context);
+        final w = c.maxWidth.isFinite ? (c.maxWidth * dpr).round() : null;
+        if (!ok) return _fallback(p);
+        return CachedNetworkImage(
+          imageUrl: url,
+          fit: fit,
+          memCacheWidth: w,
+          fadeInDuration: Motion.normal,
+          placeholder: (_, _) => const Shimmer(child: SkeletonBox(radius: 0)),
+          errorWidget: (_, _, _) => _fallback(p),
+        );
+      },
+    );
+    child = ClipRRect(borderRadius: radius, child: ColoredBox(color: p.surfaceHigh, child: child));
+    if (aspectRatio != null) child = AspectRatio(aspectRatio: aspectRatio!, child: child);
+    return Semantics(image: true, label: semanticLabel, child: child);
+  }
+
+  Widget _fallback(AppPalette p) => DecoratedBox(
+    decoration: BoxDecoration(gradient: LinearGradient(colors: [p.surfaceHigh, p.surfaceHighest])),
+    child: Center(child: Icon(FLucideIcons.clapperboard, color: p.textMuted, size: 28)),
+  );
+}
