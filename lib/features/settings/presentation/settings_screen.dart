@@ -30,64 +30,63 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
     final risk = ref.watch(deviceRiskProvider).value;
     final info = ref.watch(_packageInfoProvider).value;
 
-    Widget sw(String title, String key, {String? subtitle, bool def = true}) => SwitchListTile.adaptive(
-      title: Text(title, style: context.text.titleSmall),
-      subtitle: subtitle == null ? null : Text(subtitle, style: context.text.bodySmall),
-      value: prefs.getBool(key) ?? def,
-      onChanged: (v) async {
-        await prefs.setBool(key, v);
+    Widget sw(String title, String key, {String? subtitle, bool def = true}) {
+      final v = prefs.getBool(key) ?? def;
+      Future<void> set(bool x) async {
+        await prefs.setBool(key, x);
         setState(() {});
-      },
+      }
+
+      return TgTile(title: title, subtitle: subtitle, onTap: () => set(!v), trailing: Switch(value: v, onChanged: set));
+    }
+
+    Widget themeRow(ThemeMode m, IconData icon, String label) => TgTile(
+      icon: icon,
+      title: label,
+      onTap: () => ref.read(themeModeProvider.notifier).set(m),
+      trailing: AnimatedOpacity(duration: Motion.fast, opacity: mode == m ? 1 : 0, child: Icon(FLucideIcons.check, color: p.link, size: 20)),
     );
 
     return Scaffold(
       appBar: AppBar(title: const Text('تنظیمات')),
       body: ListView(
+        padding: const EdgeInsets.only(top: Space.xs),
         children: [
-          const SectionHeader(title: 'ظاهر'),
-          Padding(
-            padding: const EdgeInsets.symmetric(horizontal: Space.md),
-            child: SegmentedButton<ThemeMode>(
-              segments: const [
-                ButtonSegment(value: ThemeMode.system, label: Text('سیستم'), icon: Icon(FLucideIcons.smartphone)),
-                ButtonSegment(value: ThemeMode.light, label: Text('روشن'), icon: Icon(FLucideIcons.sun)),
-                ButtonSegment(value: ThemeMode.dark, label: Text('تیره'), icon: Icon(FLucideIcons.moon)),
-              ],
-              selected: {mode},
-              onSelectionChanged: (s) => ref.read(themeModeProvider.notifier).set(s.first),
-            ),
+          TgSection(
+            title: 'ظاهر',
+            children: [
+              themeRow(ThemeMode.system, FLucideIcons.smartphone, 'هماهنگ با سیستم'),
+              themeRow(ThemeMode.light, FLucideIcons.sun, 'روشن'),
+              themeRow(ThemeMode.dark, FLucideIcons.moon, 'تیره'),
+            ],
           ),
-          const SectionHeader(title: 'اعلان‌ها'),
-          sw('رویدادهای اتاق', Preferences.notifyRoom, subtitle: 'درخواست پیوستن، تأیید، پایان اتاق'),
-          sw('پیام‌های گفتگو', Preferences.notifyChat),
-          sw('یادآوری انقضای اشتراک', Preferences.notifySubscription),
-          const SectionHeader(title: 'حریم خصوصی و امنیت'),
-          SwitchListTile.adaptive(
-            title: Text('محافظت در برابر ضبط صفحه', style: context.text.titleSmall),
-            subtitle: Text(
-              'اندروید: جلوگیری از اسکرین‌شات و ضبط هنگام پخش. iOS: پنهان کردن تصویر هنگام ضبط یا نمایش صفحه (جلوگیری کامل در iOS ممکن نیست).',
-              style: context.text.bodySmall,
-            ),
-            value: capture,
-            onChanged: (v) => ref.read(captureProtectionProvider.notifier).set(v),
+          TgSection(
+            title: 'اعلان‌ها',
+            dividerIndent: 18,
+            children: [
+              sw('رویدادهای اتاق', Preferences.notifyRoom, subtitle: 'درخواست پیوستن، تأیید، پایان اتاق'),
+              sw('پیام‌های گفتگو', Preferences.notifyChat),
+              sw('یادآوری انقضای اشتراک', Preferences.notifySubscription),
+            ],
           ),
-          if (risk != null && risk.isElevated)
-            Padding(
-              padding: const EdgeInsets.all(Space.md),
-              child: Container(
-                padding: const EdgeInsets.all(Space.sm),
-                decoration: BoxDecoration(color: p.warning.withValues(alpha: .12), borderRadius: Radii.card),
-                child: Text(
-                  'نشانه‌هایی از روت/جیلبریک یا ابزارهای اشکال‌زدایی روی این دستگاه دیده شد. امنیت حساب روی چنین دستگاهی کمتر است.',
-                  style: context.text.bodySmall?.copyWith(color: p.warning),
-                ),
+          TgSection(
+            title: 'حریم خصوصی و امنیت',
+            footer: risk != null && risk.isElevated
+                ? 'نشانه‌هایی از روت/جیلبریک یا ابزارهای اشکال‌زدایی روی این دستگاه دیده شد. امنیت حساب روی چنین دستگاهی کمتر است.'
+                : 'اندروید: جلوگیری از اسکرین‌شات و ضبط هنگام پخش. iOS: پنهان کردن تصویر هنگام ضبط یا نمایش صفحه (جلوگیری کامل در iOS ممکن نیست).',
+            children: [
+              TgTile(
+                title: 'محافظت در برابر ضبط صفحه',
+                onTap: () => ref.read(captureProtectionProvider.notifier).set(!capture),
+                trailing: Switch(value: capture, onChanged: (v) => ref.read(captureProtectionProvider.notifier).set(v)),
               ),
-            ),
-          const SectionHeader(title: 'درباره'),
-          ListTile(
-            leading: Icon(FLucideIcons.info, color: p.gold),
-            title: const Text('هم‌نما'),
-            subtitle: Text(info == null ? '' : 'نسخهٔ ${Fa.digits(info.version)} (${Fa.digits(info.buildNumber)})'),
+            ],
+          ),
+          TgSection(
+            title: 'درباره',
+            children: [
+              TgTile(icon: FLucideIcons.info, iconColor: p.primary, title: 'هم‌نما', subtitle: info == null ? null : 'نسخهٔ ${Fa.digits(info.version)} (${Fa.digits(info.buildNumber)})'),
+            ],
           ),
           const SizedBox(height: Space.xxl),
         ],

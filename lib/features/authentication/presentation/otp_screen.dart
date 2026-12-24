@@ -104,7 +104,7 @@ class _OtpScreenState extends ConsumerState<OtpScreen> with SingleTickerProvider
     return AuthLayout(
       title: 'کد تأیید',
       subtitle: 'کد ${Fa.digits(OtpScreen.length)} رقمی ارسال‌شده به ${Fa.digits(widget.phone)} را وارد کن.',
-      action: AppButton(label: 'تأیید و ورود', loading: _busy, onPressed: _ctrl.text.length == OtpScreen.length ? _verify : null),
+      action: NextFab(tooltip: 'تأیید و ورود', loading: _busy, onPressed: _ctrl.text.length == OtpScreen.length ? _verify : null),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
@@ -205,13 +205,12 @@ class _OtpBoxes extends StatelessWidget {
                               width: box,
                               height: box * 1.15,
                               alignment: Alignment.center,
+                              // Soft filled cells: the active one tints blue, errors tint red. No outlines.
                               decoration: BoxDecoration(
-                                color: p.surfaceHigh,
+                                color: error
+                                    ? p.danger.withValues(alpha: .14)
+                                    : (focus.hasFocus && i == t.length ? p.primary.withValues(alpha: p.isDark ? .28 : .14) : p.surfaceHigh),
                                 borderRadius: Radii.card,
-                                border: Border.all(
-                                  width: 1.5,
-                                  color: error ? p.danger : (focus.hasFocus && i == t.length ? p.gold : (i < t.length ? p.primary : p.divider)),
-                                ),
                               ),
                               child: Text(i < t.length ? Fa.digits(t[i]) : '', style: context.text.headlineMedium),
                             ),

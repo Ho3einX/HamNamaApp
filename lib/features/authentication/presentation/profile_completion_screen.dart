@@ -69,6 +69,8 @@ class _ProfileCompletionScreenState extends ConsumerState<ProfileCompletionScree
       avatar: _avatar?.presetId != null ? AvatarRef.preset(_avatar!.presetId) : null,
     );
     return Scaffold(
+      backgroundColor: p.surface,
+      floatingActionButton: NextFab(tooltip: 'ورود به هم‌نما', icon: FLucideIcons.check, loading: _busy, onPressed: _submit),
       appBar: AppBar(
         title: const Text('تکمیل پروفایل'),
         actions: [AppButton.ghost(label: 'خروج', onPressed: () => ref.read(sessionProvider.notifier).logout())],
@@ -84,13 +86,7 @@ class _ProfileCompletionScreenState extends ConsumerState<ProfileCompletionScree
                 child: Column(
                   children: [
                     _avatar?.bytes != null
-                        ? Container(
-                            width: 96,
-                            height: 96,
-                            padding: const EdgeInsets.all(2),
-                            decoration: BoxDecoration(shape: BoxShape.circle, gradient: p.brandGradient),
-                            child: ClipOval(child: Image.memory(_avatar!.bytes!, fit: BoxFit.cover)),
-                          )
+                        ? ClipOval(child: Image.memory(_avatar!.bytes!, width: 96, height: 96, fit: BoxFit.cover))
                         : UserAvatar(user: preview, size: 96, ring: true),
                     const SizedBox(height: Space.sm),
                     Text(preview.displayName, style: context.text.titleLarge),
@@ -121,8 +117,7 @@ class _ProfileCompletionScreenState extends ConsumerState<ProfileCompletionScree
               AvatarPicker(value: _avatar, onChanged: (a) => setState(() => _avatar = a)),
               const SizedBox(height: Space.xs),
               Text('تصویر شخصی رمزنگاری‌شده روی سرور نگهداری می‌شود.', style: context.text.bodySmall),
-              const SizedBox(height: Space.xl),
-              AppButton(label: 'ورود به هم‌نما', loading: _busy, onPressed: _submit),
+              const SizedBox(height: 88),
             ],
           ),
         ),

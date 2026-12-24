@@ -41,11 +41,10 @@ class UserAvatar extends ConsumerWidget {
     } else {
       img = _initial(p);
     }
-    final circle = Container(
+    final circle = SizedBox(
       width: size,
       height: size,
-      padding: ring ? const EdgeInsets.all(2) : EdgeInsets.zero,
-      decoration: BoxDecoration(shape: BoxShape.circle, gradient: ring ? p.brandGradient : null),
+      // [ring] is kept for API compatibility; the flat design draws no outline around avatars.
       child: ClipOval(child: ColoredBox(color: p.surfaceHighest, child: img)),
     );
     return Semantics(
@@ -66,7 +65,7 @@ class UserAvatar extends ConsumerWidget {
                     decoration: BoxDecoration(
                       color: online! ? p.success : p.textMuted,
                       shape: BoxShape.circle,
-                      border: Border.all(color: p.background, width: 2),
+                      border: Border.all(color: p.surface, width: 2),
                     ),
                   ),
                 ),
@@ -77,7 +76,20 @@ class UserAvatar extends ConsumerWidget {
 
   Widget _initial(AppPalette p) => Container(
     alignment: Alignment.center,
-    decoration: BoxDecoration(gradient: LinearGradient(colors: [p.primaryStrong, p.ember])),
+    decoration: BoxDecoration(
+      gradient: LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: _peerColors[(user?.id.hashCode ?? 0).abs() % _peerColors.length]),
+    ),
     child: Text(user?.initial ?? '؟', style: TextStyle(color: p.onPrimary, fontWeight: FontWeight.w700, fontSize: size * .4)),
   );
+
+  /// Telegram's peer gradients for letter avatars.
+  static const _peerColors = [
+    [Color(0xFFFF885E), Color(0xFFFF516A)],
+    [Color(0xFFFFCD6A), Color(0xFFFFA85C)],
+    [Color(0xFF82B1FF), Color(0xFF665FFF)],
+    [Color(0xFFA0DE7E), Color(0xFF54CB68)],
+    [Color(0xFF53EDD6), Color(0xFF28C9B7)],
+    [Color(0xFF72D5FD), Color(0xFF2A9EF1)],
+    [Color(0xFFE0A2F3), Color(0xFFD669ED)],
+  ];
 }

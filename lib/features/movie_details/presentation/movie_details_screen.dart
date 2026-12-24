@@ -138,18 +138,28 @@ class _BodyState extends ConsumerState<_Body> {
                       if (d.originalTitle.isNotEmpty && d.originalTitle != d.title)
                         Text(d.originalTitle, style: context.text.bodyMedium?.copyWith(color: Colors.white70), textDirection: TextDirection.ltr),
                       const SizedBox(height: Space.xs),
-                      Wrap(
-                        spacing: 6,
-                        runSpacing: 6,
-                        children: [
-                          if (d.imdb.isNotEmpty && d.imdb != '0') Pill(label: 'IMDb ${Fa.digits(d.imdb)}', icon: FLucideIcons.star, color: p.gold, background: p.scrim),
-                          if (d.ratingAvg != null) Pill(label: '${Fa.digits(d.ratingAvg)} از ۱۰ (${Fa.digits(d.ratingCount)})', icon: FLucideIcons.users, background: p.scrim, color: Colors.white),
-                          if (d.year.isNotEmpty) Pill(label: Fa.digits(d.year), background: p.scrim, color: Colors.white),
-                          if (d.age.isNotEmpty) Pill(label: d.age, background: p.scrim, color: Colors.white),
-                          if (d.isSeries) Pill(label: '${Fa.digits(d.seasons.length)} فصل', background: p.scrim, color: Colors.white),
-                          if (d.hasDub) Pill(label: 'دوبله', background: p.scrim, color: Colors.white),
-                          if (d.hasSub) Pill(label: 'زیرنویس', background: p.scrim, color: Colors.white),
-                        ],
+                      // One quiet meta line instead of a row of chips.
+                      Text.rich(
+                        TextSpan(
+                          style: context.text.labelLarge?.copyWith(color: Colors.white70, fontWeight: FontWeight.w500),
+                          children: [
+                            if (d.imdb.isNotEmpty && d.imdb != '0') ...[
+                              WidgetSpan(alignment: PlaceholderAlignment.middle, child: Icon(FLucideIcons.star, size: 14, color: p.gold)),
+                              TextSpan(text: ' ${Fa.digits(d.imdb)}', style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w700)),
+                            ],
+                            TextSpan(
+                              text: [
+                                if (d.imdb.isNotEmpty && d.imdb != '0') '',
+                                if (d.year.isNotEmpty) Fa.digits(d.year),
+                                if (d.age.isNotEmpty) d.age,
+                                if (d.isSeries) '${Fa.digits(d.seasons.length)} فصل',
+                                if (d.hasDub) 'دوبله',
+                                if (d.hasSub) 'زیرنویس',
+                                if (d.ratingAvg != null) 'کاربران ${Fa.digits(d.ratingAvg)}',
+                              ].join('  ·  '),
+                            ),
+                          ],
+                        ),
                       ),
                     ],
                   ),
@@ -173,7 +183,7 @@ class _BodyState extends ConsumerState<_Body> {
               if (_rating != null) Padding(padding: const EdgeInsets.only(top: Space.xs), child: Text('امتیاز شما: ${Fa.digits(_rating)} از ۱۰', style: context.text.labelMedium?.copyWith(color: p.gold))),
               if (d.genres.isNotEmpty) ...[
                 const SizedBox(height: Space.md),
-                Wrap(spacing: 6, runSpacing: 6, children: [for (final g in d.genres) Pill(label: g)]),
+                Wrap(spacing: 6, runSpacing: 6, children: [for (final g in d.genres) Pill(label: g, color: p.link, background: p.primary.withValues(alpha: p.isDark ? .18 : .1))]),
               ],
               if (d.description.isNotEmpty) ...[
                 const SectionHeader(title: 'خلاصه داستان', padding: EdgeInsets.only(top: Space.lg, bottom: Space.xs)),
@@ -217,19 +227,23 @@ class _Meta extends StatelessWidget {
       for (final n in d.notes) ('', n),
     ];
     if (rows.isEmpty) return const SizedBox.shrink();
-    return SurfaceCard(
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          for (final (k, v) in rows)
-            Padding(
-              padding: const EdgeInsets.symmetric(vertical: 3),
-              child: Text.rich(
-                TextSpan(children: [if (k.isNotEmpty) TextSpan(text: '$k: ', style: context.text.titleSmall), TextSpan(text: v, style: context.text.bodyMedium)]),
-              ),
+    final p = context.palette;
+    // Telegram "info" rows: value on top, muted label under it, no card chrome.
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        for (final (k, v) in rows)
+          Padding(
+            padding: const EdgeInsets.symmetric(vertical: 6),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(v, style: context.text.bodyMedium?.copyWith(color: p.textPrimary)),
+                if (k.isNotEmpty) Text(k, style: context.text.labelSmall?.copyWith(color: p.textMuted)),
+              ],
             ),
-        ],
-      ),
+          ),
+      ],
     );
   }
 }

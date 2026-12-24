@@ -21,8 +21,9 @@ class AppButton extends StatelessWidget {
   const AppButton.secondary({super.key, required this.label, required this.onPressed, this.icon, this.loading = false, this.expand = true, this.height = 52})
     : variant = FButtonVariant.secondary;
 
+  /// Kept for call sites; rendered as a soft tonal button (the design has no outlines).
   const AppButton.outline({super.key, required this.label, required this.onPressed, this.icon, this.loading = false, this.expand = true, this.height = 52})
-    : variant = FButtonVariant.outline;
+    : variant = FButtonVariant.secondary;
 
   const AppButton.ghost({super.key, required this.label, required this.onPressed, this.icon, this.loading = false, this.expand = false, this.height = 44})
     : variant = FButtonVariant.ghost;
@@ -44,7 +45,7 @@ class AppButton extends StatelessWidget {
     final p = context.palette;
     final spinnerColor = variant == FButtonVariant.primary || variant == FButtonVariant.destructive ? p.onPrimary : p.textPrimary;
     final button = FBasicTheme(
-      data: AppTheme.forui(p, pill: true),
+      data: AppTheme.forui(p),
       textDirection: Directionality.of(context),
       child: ConstrainedBox(
         constraints: BoxConstraints(minHeight: height),
@@ -103,6 +104,44 @@ class CircleIconButton extends StatelessWidget {
               child: Center(child: Icon(icon, size: size * .48, color: color ?? p.textPrimary)),
             ),
           ),
+        ),
+      ),
+    );
+  }
+}
+
+/// Telegram's round "next" button. Sits in [Scaffold.floatingActionButton]; mirrors with text direction.
+class NextFab extends StatelessWidget {
+  const NextFab({super.key, required this.onPressed, this.loading = false, this.tooltip = 'بعدی', this.icon, this.heroTag});
+  final VoidCallback? onPressed;
+  final bool loading;
+  final String tooltip;
+  final IconData? icon;
+  final Object? heroTag;
+
+  @override
+  Widget build(BuildContext context) {
+    final p = context.palette;
+    final enabled = onPressed != null && !loading;
+    final rtl = Directionality.of(context) == TextDirection.rtl;
+    return AnimatedOpacity(
+      duration: Motion.fast,
+      opacity: onPressed == null && !loading ? .55 : 1,
+      child: FloatingActionButton(
+        heroTag: heroTag,
+        tooltip: tooltip,
+        onPressed: enabled
+            ? () {
+                HapticFeedback.selectionClick();
+                onPressed!();
+              }
+            : (loading ? null : () {}),
+        backgroundColor: p.primary,
+        child: AnimatedSwitcher(
+          duration: Motion.fast,
+          child: loading
+              ? SizedBox.square(key: const ValueKey('l'), dimension: 22, child: CircularProgressIndicator(strokeWidth: 2.4, color: p.onPrimary))
+              : Icon(icon ?? (rtl ? FLucideIcons.arrowLeft : FLucideIcons.arrowRight), key: const ValueKey('i'), size: 24),
         ),
       ),
     );

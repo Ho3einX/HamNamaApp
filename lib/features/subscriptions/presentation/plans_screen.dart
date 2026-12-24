@@ -172,11 +172,8 @@ class _PlanCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final p = context.palette;
     return Container(
-      decoration: BoxDecoration(
-        borderRadius: Radii.card,
-        border: Border.all(color: highlight ? p.gold : p.divider, width: highlight ? 1.6 : 1),
-        color: p.surface,
-      ),
+      // Flat card; the recommended plan is tinted instead of outlined.
+      decoration: BoxDecoration(borderRadius: Radii.card, color: highlight ? p.primary.withValues(alpha: p.isDark ? .18 : .08) : p.surface),
       padding: const EdgeInsets.all(Space.md),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -184,12 +181,12 @@ class _PlanCard extends StatelessWidget {
           Row(
             children: [
               Expanded(child: Text(plan.name, style: context.text.titleLarge)),
-              if (highlight) Pill(label: 'پیشنهاد ما', color: p.gold),
+              if (highlight) Pill(label: 'پیشنهاد ما', color: p.link),
             ],
           ),
           if (plan.description != null) Text(plan.description!, style: context.text.bodySmall),
           const SizedBox(height: Space.xs),
-          Text(Fa.money(plan.price), style: context.text.headlineSmall?.copyWith(color: p.gold)),
+          Text(Fa.money(plan.price), style: context.text.headlineSmall?.copyWith(color: p.link)),
           Text('${Fa.digits(plan.durationDays)} روز', style: context.text.labelMedium),
           const SizedBox(height: Space.sm),
           for (final f in plan.features.describe())
@@ -198,7 +195,7 @@ class _PlanCard extends StatelessWidget {
               child: Row(children: [Icon(FLucideIcons.check, size: 16, color: p.success), const SizedBox(width: 6), Expanded(child: Text(f, style: context.text.bodyMedium))]),
             ),
           const SizedBox(height: Space.sm),
-          AppButton(label: 'خرید', loading: busy, onPressed: onBuy),
+          highlight ? AppButton(label: 'خرید', loading: busy, onPressed: onBuy) : AppButton.secondary(label: 'خرید', loading: busy, onPressed: onBuy),
         ],
       ),
     );

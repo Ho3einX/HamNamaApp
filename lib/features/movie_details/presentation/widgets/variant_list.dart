@@ -68,10 +68,11 @@ class _VariantListState extends State<VariantList> {
                     children: [
                       for (final v in e.variants)
                         ActionChip(
-                          avatar: Icon(FLucideIcons.play, size: 14, color: context.palette.gold),
+                          avatar: Icon(FLucideIcons.play, size: 14, color: context.palette.link),
                           label: Text(v.qualityLabel + (v.size.isNotEmpty ? ' · ${Fa.digits(v.size)}' : '')),
                           onPressed: () => widget.onSelect(v),
-                          side: BorderSide(color: v.mediaId == widget.selectedMediaId ? context.palette.gold : context.palette.divider),
+                          side: BorderSide.none,
+                          backgroundColor: v.mediaId == widget.selectedMediaId ? context.palette.primary.withValues(alpha: context.palette.isDark ? .28 : .14) : context.palette.surfaceHigh,
                         ),
                     ],
                   ),

@@ -36,7 +36,7 @@ class CategoriesScreen extends ConsumerWidget {
                     children: [
                       for (final g in f.genres)
                         ActionChip(
-                          avatar: Icon(FLucideIcons.tag, size: 14, color: p.gold),
+                          avatar: Icon(FLucideIcons.tag, size: 14, color: p.link),
                           label: Text(g),
                           onPressed: () => context.go(Uri(path: Routes.search, queryParameters: {'q': g}).toString()),
                         ),

@@ -3,7 +3,8 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../app/theme/tokens.dart';
 
-/// Shared layout for auth screens: keyboard-safe scroll, brand header, bottom action.
+/// Telegram-style auth page: one plain surface, centered mark, title and hint, and a round "next" FAB
+/// ([action], usually a NextFab) that rides above the keyboard.
 class AuthLayout extends StatelessWidget {
   const AuthLayout({super.key, required this.title, required this.subtitle, required this.child, required this.action, this.leading});
   final String title;
@@ -16,36 +17,34 @@ class AuthLayout extends StatelessWidget {
   Widget build(BuildContext context) {
     final p = context.palette;
     return Scaffold(
+      backgroundColor: p.surface,
       resizeToAvoidBottomInset: true,
-      appBar: AppBar(leading: leading, automaticallyImplyLeading: leading == null),
+      appBar: AppBar(backgroundColor: p.surface, leading: leading, automaticallyImplyLeading: leading == null),
+      floatingActionButton: action,
       body: SafeArea(
         top: false,
-        child: LayoutBuilder(
-          builder: (context, c) => SingleChildScrollView(
-            keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
-            padding: const EdgeInsets.symmetric(horizontal: Space.lg),
-            child: ConstrainedBox(
-              constraints: BoxConstraints(minHeight: c.maxHeight),
-              child: IntrinsicHeight(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    const SizedBox(height: Space.md),
-                    Align(alignment: AlignmentDirectional.centerStart, child: SvgPicture.asset('assets/brand/mark.svg', width: 56, height: 56, excludeFromSemantics: true)),
-                    const SizedBox(height: Space.lg),
-                    Text(title, style: context.text.headlineMedium),
-                    const SizedBox(height: Space.xs),
-                    Text(subtitle, style: context.text.bodyMedium?.copyWith(color: p.textSecondary)),
-                    const SizedBox(height: Space.xl),
-                    child,
-                    const Spacer(),
-                    const SizedBox(height: Space.lg),
-                    action,
-                    const SizedBox(height: Space.lg),
-                  ],
+        child: SingleChildScrollView(
+          keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
+          padding: const EdgeInsets.fromLTRB(Space.xl, Space.xs, Space.xl, 96),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Center(
+                child: Container(
+                  width: 96,
+                  height: 96,
+                  padding: const EdgeInsets.all(22),
+                  decoration: BoxDecoration(shape: BoxShape.circle, color: p.primary.withValues(alpha: p.isDark ? .18 : .1)),
+                  child: SvgPicture.asset('assets/brand/mark.svg', excludeFromSemantics: true),
                 ),
               ),
-            ),
+              const SizedBox(height: Space.lg),
+              Text(title, style: context.text.headlineSmall, textAlign: TextAlign.center),
+              const SizedBox(height: Space.xs),
+              Text(subtitle, style: context.text.bodyMedium?.copyWith(color: p.textMuted), textAlign: TextAlign.center),
+              const SizedBox(height: Space.xl),
+              child,
+            ],
           ),
         ),
       ),

@@ -67,7 +67,7 @@ class _PhoneScreenState extends ConsumerState<PhoneScreen> {
       leading: const SizedBox.shrink(),
       title: 'ورود به هم‌نما',
       subtitle: 'شماره موبایلت را وارد کن تا کد تأیید برایت پیامک شود.',
-      action: AppButton(label: 'دریافت کد', icon: FLucideIcons.messageSquareText, loading: _busy, onPressed: _submit),
+      action: NextFab(tooltip: 'دریافت کد', loading: _busy, onPressed: _submit),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
@@ -88,10 +88,12 @@ class _PhoneScreenState extends ConsumerState<PhoneScreen> {
               textInputAction: TextInputAction.done,
               autofillHints: const [AutofillHints.telephoneNumber],
               inputFormatters: [FilteringTextInputFormatter.allow(RegExp(r'[0-9۰-۹+ ]')), LengthLimitingTextInputFormatter(16)],
+              textAlign: TextAlign.center,
               style: context.text.titleLarge?.copyWith(letterSpacing: 2),
               decoration: InputDecoration(
                 hintText: '09123456789',
-                prefixIcon: Icon(FLucideIcons.smartphone, color: p.textMuted),
+                prefixIcon: const Icon(FLucideIcons.smartphone),
+                suffixIcon: const SizedBox(width: 48),
                 errorText: _error,
                 errorMaxLines: 3,
               ),
@@ -99,7 +101,7 @@ class _PhoneScreenState extends ConsumerState<PhoneScreen> {
             ),
           ),
           const SizedBox(height: Space.md),
-          Text('با ورود، قوانین و حریم خصوصی هم‌نما را می‌پذیری.', style: context.text.bodySmall),
+          Text('با ورود، قوانین و حریم خصوصی هم‌نما را می‌پذیری.', style: context.text.bodySmall?.copyWith(color: p.textMuted), textAlign: TextAlign.center),
         ],
       ),
     );

@@ -83,7 +83,7 @@ class _RoomInfoPanelState extends ConsumerState<RoomInfoPanel> {
               children: [
                 Row(
                   children: [
-                    Icon(FLucideIcons.link, color: p.gold, size: 18),
+                    Icon(FLucideIcons.link, color: p.link, size: 18),
                     const SizedBox(width: Space.xs),
                     Text('لینک دعوت', style: context.text.titleSmall),
                   ],
@@ -144,7 +144,7 @@ class _RoomInfoPanelState extends ConsumerState<RoomInfoPanel> {
           ListTile(leading: const Icon(FLucideIcons.pencil), title: const Text('تغییر نام اتاق'), onTap: _rename),
         ],
         ListTile(
-          leading: Icon(FLucideIcons.lock, color: p.gold),
+          leading: Icon(FLucideIcons.lock, color: p.link),
           title: const Text('اتاق خصوصی'),
           subtitle: Text('پس از ${Fa.digits(room.inactivitySec ~/ 60)} دقیقه بی‌فعالیتی یا با بستن، اتاق و همهٔ پیام‌هایش کامل حذف می‌شود.'),
         ),

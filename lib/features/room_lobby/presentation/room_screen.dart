@@ -188,7 +188,7 @@ class _RoomScreenState extends ConsumerState<RoomScreen> with SingleTickerProvid
                       controller: _tabs,
                       labelColor: p.textPrimary,
                       unselectedLabelColor: p.textMuted,
-                      indicatorColor: p.gold,
+                      indicatorColor: p.link,
                       labelStyle: context.text.labelLarge,
                       tabs: [
                         Tab(child: _TabLabel(label: 'گفتگو', count: ref.watch(chatControllerProvider.select((c) => c.unread)))),
@@ -266,7 +266,7 @@ class _TabLabel extends StatelessWidget {
   Widget build(BuildContext context) => Badge(
     isLabelVisible: count > 0,
     label: Text('$count'),
-    backgroundColor: highlight ? context.palette.primary : context.palette.gold,
+    backgroundColor: highlight ? context.palette.primary : context.palette.link,
     child: Padding(padding: const EdgeInsets.symmetric(horizontal: 4), child: Text(label)),
   );
 }

@@ -13,6 +13,7 @@ class AppPalette extends ThemeExtension<AppPalette> {
     required this.primaryStrong,
     required this.onPrimary,
     required this.gold,
+    required this.link,
     required this.ember,
     required this.textPrimary,
     required this.textSecondary,
@@ -36,6 +37,9 @@ class AppPalette extends ThemeExtension<AppPalette> {
   final Color primaryStrong;
   final Color onPrimary;
   final Color gold;
+
+  /// Telegram-style accent for links, focus, selection and active states.
+  final Color link;
   final Color ember;
   final Color textPrimary;
   final Color textSecondary;
@@ -51,12 +55,12 @@ class AppPalette extends ThemeExtension<AppPalette> {
 
   bool get isDark => brightness == Brightness.dark;
 
-  /// Signature gradient: deep red to warm gold.
+  /// Signature gradient: Telegram blues.
   LinearGradient get brandGradient => LinearGradient(
     begin: AlignmentDirectional.topStart,
     end: AlignmentDirectional.bottomEnd,
-    colors: [primaryStrong, primary, ember, gold],
-    stops: const [0, .35, .7, 1],
+    colors: [primaryStrong, primary, ember],
+    stops: const [0, .55, 1],
   );
 
   /// Poster overlay that keeps text readable on any artwork.
@@ -77,51 +81,53 @@ class AppPalette extends ThemeExtension<AppPalette> {
 
   static const dark = AppPalette(
     brightness: Brightness.dark,
-    background: Color(0xFF09080A),
-    surface: Color(0xFF151316),
-    surfaceHigh: Color(0xFF1E1B1F),
-    surfaceHighest: Color(0xFF2A262B),
-    primary: Color(0xFFC23E26),
-    primaryStrong: Color(0xFF8E2515),
-    onPrimary: Color(0xFFFFF7F2),
-    gold: Color(0xFFD9A55A),
-    ember: Color(0xFFE0703A),
-    textPrimary: Color(0xFFF4F1EC),
-    textSecondary: Color(0xFFBCB9B4),
-    textMuted: Color(0xFF8F898F),
-    divider: Color(0x1FFFFFFF),
-    success: Color(0xFF4FBF8B),
-    warning: Color(0xFFE8B04B),
-    danger: Color(0xFFEF5A4C),
-    glass: Color(0x991C191D),
-    scrim: Color(0xCC050405),
-    shimmerBase: Color(0xFF1C1A1D),
-    shimmerHighlight: Color(0xFF2B282C),
+    background: Color(0xFF0E1621),
+    surface: Color(0xFF17212B),
+    surfaceHigh: Color(0xFF202B36),
+    surfaceHighest: Color(0xFF2B3846),
+    primary: Color(0xFF5288C1),
+    primaryStrong: Color(0xFF3F74AD),
+    onPrimary: Color(0xFFFFFFFF),
+    gold: Color(0xFFF5C33B),
+    link: Color(0xFF6AB2F2),
+    ember: Color(0xFF64B5EF),
+    textPrimary: Color(0xFFF5F5F5),
+    textSecondary: Color(0xFFA9B4BF),
+    textMuted: Color(0xFF708499),
+    divider: Color(0xFF101921),
+    success: Color(0xFF5FBF7A),
+    warning: Color(0xFFE7A93F),
+    danger: Color(0xFFEC5F5F),
+    glass: Color(0xE617212B),
+    scrim: Color(0xCC060A0F),
+    shimmerBase: Color(0xFF1B2631),
+    shimmerHighlight: Color(0xFF253241),
   );
 
-  /// Light theme designed on its own: warm paper whites, deeper accents for contrast (not an inversion of dark).
+  /// Telegram day theme: gray canvas, white section cells, blue accent.
   static const light = AppPalette(
     brightness: Brightness.light,
-    background: Color(0xFFF7F5F2),
+    background: Color(0xFFF0F2F5),
     surface: Color(0xFFFFFFFF),
-    surfaceHigh: Color(0xFFF0ECE7),
-    surfaceHighest: Color(0xFFE6E0D9),
-    primary: Color(0xFFA9311C),
-    primaryStrong: Color(0xFF7E2010),
+    surfaceHigh: Color(0xFFF1F3F6),
+    surfaceHighest: Color(0xFFE3E7EC),
+    primary: Color(0xFF3390EC),
+    primaryStrong: Color(0xFF2A7BD1),
     onPrimary: Color(0xFFFFFFFF),
-    gold: Color(0xFFA8722A),
-    ember: Color(0xFFC85A26),
-    textPrimary: Color(0xFF1C1719),
-    textSecondary: Color(0xFF524B50),
-    textMuted: Color(0xFF7D767B),
-    divider: Color(0x1A1C1719),
-    success: Color(0xFF23845A),
-    warning: Color(0xFFA66F08),
-    danger: Color(0xFFC6352A),
-    glass: Color(0xB3FFFFFF),
+    gold: Color(0xFFE5A50A),
+    link: Color(0xFF2481CC),
+    ember: Color(0xFF4FA6F2),
+    textPrimary: Color(0xFF111418),
+    textSecondary: Color(0xFF5E6670),
+    textMuted: Color(0xFF8A9199),
+    divider: Color(0xFFE6E8EC),
+    success: Color(0xFF2E9E5B),
+    warning: Color(0xFFD58A00),
+    danger: Color(0xFFE0393E),
+    glass: Color(0xF2FFFFFF),
     scrim: Color(0x99000000),
-    shimmerBase: Color(0xFFECE7E1),
-    shimmerHighlight: Color(0xFFF8F5F1),
+    shimmerBase: Color(0xFFE9ECF0),
+    shimmerHighlight: Color(0xFFF7F8FA),
   );
 
   @override
@@ -141,6 +147,7 @@ class AppPalette extends ThemeExtension<AppPalette> {
       primaryStrong: l(primaryStrong, other.primaryStrong),
       onPrimary: l(onPrimary, other.onPrimary),
       gold: l(gold, other.gold),
+      link: l(link, other.link),
       ember: l(ember, other.ember),
       textPrimary: l(textPrimary, other.textPrimary),
       textSecondary: l(textSecondary, other.textSecondary),
@@ -169,13 +176,13 @@ abstract final class Space {
 }
 
 abstract final class Radii {
-  static const sm = 10.0;
-  static const md = 14.0;
-  static const lg = 20.0;
-  static const xl = 28.0;
+  static const sm = 8.0;
+  static const md = 12.0;
+  static const lg = 16.0;
+  static const xl = 20.0;
   static const card = BorderRadius.all(Radius.circular(md));
-  static const poster = BorderRadius.all(Radius.circular(14));
-  static const sheet = BorderRadius.vertical(top: Radius.circular(xl));
+  static const poster = BorderRadius.all(Radius.circular(10));
+  static const sheet = BorderRadius.vertical(top: Radius.circular(lg));
   static const pill = BorderRadius.all(Radius.circular(999));
 }
 

@@ -44,11 +44,10 @@ class ActiveRoomCard extends ConsumerWidget {
       child: Material(
         borderRadius: Radii.card,
         clipBehavior: Clip.antiAlias,
-        color: p.surface,
+        color: p.primary.withValues(alpha: p.isDark ? .16 : .08),
         child: InkWell(
           onTap: () => context.push(Routes.room),
-          child: Container(
-            decoration: BoxDecoration(border: Border.all(color: p.primary.withValues(alpha: .5)), borderRadius: Radii.card),
+          child: Padding(
             padding: const EdgeInsets.all(Space.sm),
             child: Row(
               children: [
@@ -62,7 +61,7 @@ class ActiveRoomCard extends ConsumerWidget {
                         children: [
                           _LiveDot(playing: room.playback.status == PlaybackStatus.playing),
                           const SizedBox(width: 6),
-                          Text(room.playback.isPlaying ? 'در حال پخش' : 'اتاق فعال شما', style: context.text.labelMedium?.copyWith(color: p.gold)),
+                          Text(room.playback.isPlaying ? 'در حال پخش' : 'اتاق فعال شما', style: context.text.labelMedium?.copyWith(color: p.link)),
                         ],
                       ),
                       Text(room.name, style: context.text.titleMedium, maxLines: 1, overflow: TextOverflow.ellipsis),

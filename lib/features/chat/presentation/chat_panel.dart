@@ -189,8 +189,17 @@ class _Bubble extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final p = context.palette;
-    final bg = mine ? p.primary.withValues(alpha: p.isDark ? .9 : 1) : p.surfaceHigh;
-    final fg = mine ? p.onPrimary : p.textPrimary;
+    // Telegram bubble colors: blue-gray outgoing / slate incoming at night, pale green / white by day.
+    final bg = mine ? (p.isDark ? const Color(0xFF2B5278) : const Color(0xFFE3FCCF)) : (p.isDark ? const Color(0xFF1E2C3A) : Colors.white);
+    final fg = p.isDark ? Colors.white : p.textPrimary;
+    const r = Radius.circular(17);
+    const tail = Radius.circular(5);
+    final radius = BorderRadiusDirectional.only(
+      topStart: r,
+      topEnd: r,
+      bottomStart: !mine && !grouped ? tail : r,
+      bottomEnd: mine && !grouped ? tail : r,
+    );
     return TweenAnimationBuilder<double>(
       tween: Tween(begin: 0, end: 1),
       duration: Motion.normal,
@@ -212,19 +221,23 @@ class _Bubble extends StatelessWidget {
                 child: Container(
                   constraints: BoxConstraints(maxWidth: MediaQuery.sizeOf(context).width * .74),
                   padding: const EdgeInsets.fromLTRB(12, 8, 12, 6),
-                  decoration: BoxDecoration(color: bg, borderRadius: BorderRadius.circular(16)),
+                  decoration: BoxDecoration(
+                    color: bg,
+                    borderRadius: radius,
+                    boxShadow: p.isDark ? null : const [BoxShadow(color: Color(0x14000000), blurRadius: 2, offset: Offset(0, 1))],
+                  ),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      if (!grouped && !mine) Text(m.author?.displayName ?? 'کاربر', style: context.text.labelMedium?.copyWith(color: p.gold)),
+                      if (!grouped && !mine) Text(m.author?.displayName ?? 'کاربر', style: context.text.labelMedium?.copyWith(color: p.link)),
                       if (replyTo != null)
                         Container(
                           margin: const EdgeInsets.only(bottom: 4, top: 2),
                           padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
                           decoration: BoxDecoration(
-                            color: Colors.black.withValues(alpha: .15),
-                            borderRadius: BorderRadius.circular(8),
-                            border: BorderDirectional(start: BorderSide(color: p.gold, width: 3)),
+                            color: p.link.withValues(alpha: .12),
+                            borderRadius: BorderRadius.circular(6),
+                            border: BorderDirectional(start: BorderSide(color: p.link, width: 3)),
                           ),
                           child: Text(
                             replyTo!.deleted ? 'پیام حذف‌شده' : (replyTo!.body ?? ''),
@@ -251,7 +264,7 @@ class _Bubble extends StatelessWidget {
                                 DeliveryState.failed => FLucideIcons.circleAlert,
                               },
                               size: 12,
-                              color: m.delivery == DeliveryState.failed ? Colors.yellowAccent : fg.withValues(alpha: .75),
+                              color: m.delivery == DeliveryState.failed ? p.danger : (p.isDark ? const Color(0xFF7DB8F0) : p.success),
                               semanticLabel: switch (m.delivery) {
                                 DeliveryState.sending => 'در حال ارسال',
                                 DeliveryState.sent => 'ارسال شد',
@@ -346,7 +359,7 @@ class _ComposerState extends State<_Composer> {
                           ? const SizedBox(width: double.infinity)
                           : Row(
                               children: [
-                                Icon(FLucideIcons.reply, size: 14, color: p.gold),
+                                Icon(FLucideIcons.reply, size: 14, color: p.link),
                                 const SizedBox(width: 6),
                                 Expanded(
                                   child: Text(
@@ -372,7 +385,15 @@ class _ComposerState extends State<_Composer> {
                             maxLength: 1000,
                             textInputAction: TextInputAction.send,
                             onSubmitted: (_) => _submit(),
-                            decoration: const InputDecoration(hintText: 'پیام…', counterText: '', isDense: true),
+                            decoration: const InputDecoration(
+                              hintText: 'پیام…',
+                              counterText: '',
+                              isDense: true,
+                              contentPadding: EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+                              border: OutlineInputBorder(borderRadius: BorderRadius.all(Radius.circular(22)), borderSide: BorderSide.none),
+                              enabledBorder: OutlineInputBorder(borderRadius: BorderRadius.all(Radius.circular(22)), borderSide: BorderSide.none),
+                              focusedBorder: OutlineInputBorder(borderRadius: BorderRadius.all(Radius.circular(22)), borderSide: BorderSide.none),
+                            ),
                           ),
                         ),
                         const SizedBox(width: Space.xs),

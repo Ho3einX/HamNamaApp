@@ -1,5 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:forui/forui.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -43,6 +44,12 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
     final p = context.palette;
     final last = _index == _slides.length - 1;
     return Scaffold(
+      backgroundColor: p.surface,
+      floatingActionButton: NextFab(
+        tooltip: last ? 'شروع کنیم' : 'بعدی',
+        icon: last ? FLucideIcons.check : null,
+        onPressed: last ? _done : () => _page.nextPage(duration: Motion.normal, curve: Motion.curve),
+      ),
       body: SafeArea(
         child: Column(
           children: [
@@ -87,17 +94,11 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
                     margin: const EdgeInsets.symmetric(horizontal: 3),
                     width: i == _index ? 22 : 7,
                     height: 7,
-                    decoration: BoxDecoration(color: i == _index ? p.gold : p.surfaceHighest, borderRadius: Radii.pill),
+                    decoration: BoxDecoration(color: i == _index ? p.primary : p.surfaceHighest, borderRadius: Radii.pill),
                   ),
               ],
             ),
-            Padding(
-              padding: const EdgeInsets.all(Space.lg),
-              child: AppButton(
-                label: last ? 'شروع کنیم' : 'بعدی',
-                onPressed: last ? _done : () => _page.nextPage(duration: Motion.normal, curve: Motion.curve),
-              ),
-            ),
+            const SizedBox(height: 104),
           ],
         ),
       ),

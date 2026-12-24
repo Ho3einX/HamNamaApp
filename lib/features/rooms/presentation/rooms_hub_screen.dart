@@ -63,6 +63,9 @@ class RoomsHubScreen extends ConsumerWidget {
     final p = context.palette;
     return Scaffold(
       appBar: AppBar(title: const Text('اتاق من')),
+      floatingActionButton: s.room == null && s.pendingJoinRoomId == null
+          ? FloatingActionButton(tooltip: 'پیوستن با لینک دعوت', onPressed: () => _pasteLink(context), child: const Icon(FLucideIcons.link))
+          : null,
       body: RefreshIndicator(
         onRefresh: () => ref.read(roomControllerProvider.notifier).refreshMine(),
         child: ListView(

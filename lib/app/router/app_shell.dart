@@ -29,7 +29,7 @@ class AppShell extends ConsumerWidget {
       bottomNavigationBar: DecoratedBox(
         decoration: BoxDecoration(
           color: p.surface,
-          border: Border(top: BorderSide(color: p.divider)),
+          boxShadow: [BoxShadow(color: Colors.black.withValues(alpha: p.isDark ? .25 : .06), blurRadius: 10, offset: const Offset(0, -2))],
         ),
         child: FBottomNavigationBar(
           safeAreaBottom: true,

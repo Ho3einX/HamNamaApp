@@ -217,7 +217,6 @@ class _SubtitleStyleEditor extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final p = context.palette;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -253,11 +252,8 @@ class _SubtitleStyleEditor extends StatelessWidget {
                     child: Container(
                       width: 30,
                       height: 30,
-                      decoration: BoxDecoration(
-                        color: Color(c),
-                        shape: BoxShape.circle,
-                        border: Border.all(color: style.color == c ? p.gold : p.divider, width: style.color == c ? 3 : 1),
-                      ),
+                      decoration: BoxDecoration(color: Color(c), shape: BoxShape.circle),
+                      child: style.color == c ? Icon(FLucideIcons.check, size: 16, color: Color(c).computeLuminance() > .5 ? Colors.black : Colors.white) : null,
                     ),
                   ),
                 ),

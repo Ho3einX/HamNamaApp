@@ -1,6 +1,5 @@
 import 'dart:ui';
 
-import 'package:forui/forui.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../app/theme/tokens.dart';
@@ -21,7 +20,7 @@ class Glass extends StatelessWidget {
       child: BackdropFilter(
         filter: ImageFilter.blur(sigmaX: blur, sigmaY: blur),
         child: DecoratedBox(
-          decoration: BoxDecoration(color: p.glass, borderRadius: radius, border: Border.all(color: p.divider)),
+          decoration: BoxDecoration(color: p.glass, borderRadius: radius),
           child: Padding(padding: padding, child: child),
         ),
       ),
@@ -48,8 +47,9 @@ class SurfaceCard extends StatelessWidget {
   }
 }
 
+/// Row header in the Telegram manner: a bold title and an accent "show all" text action. No bars, no chevrons.
 class SectionHeader extends StatelessWidget {
-  const SectionHeader({super.key, required this.title, this.actionLabel, this.onAction, this.padding = const EdgeInsets.fromLTRB(Space.md, Space.lg, Space.md, Space.sm)});
+  const SectionHeader({super.key, required this.title, this.actionLabel, this.onAction, this.padding = const EdgeInsets.fromLTRB(Space.md, Space.lg, Space.xs, Space.xs)});
   final String title;
   final String? actionLabel;
   final VoidCallback? onAction;
@@ -62,17 +62,139 @@ class SectionHeader extends StatelessWidget {
       padding: padding,
       child: Row(
         children: [
-          Container(width: 4, height: 18, decoration: BoxDecoration(gradient: p.brandGradient, borderRadius: Radii.pill)),
-          const SizedBox(width: Space.xs),
-          Expanded(child: Text(title, style: context.text.titleLarge, maxLines: 1, overflow: TextOverflow.ellipsis)),
+          Expanded(child: Text(title, style: context.text.titleMedium?.copyWith(fontWeight: FontWeight.w700), maxLines: 1, overflow: TextOverflow.ellipsis)),
           if (actionLabel != null)
-            TextButton.icon(
+            TextButton(
               onPressed: onAction,
-              iconAlignment: IconAlignment.end,
-              icon: Icon(FLucideIcons.chevronLeft, size: 16, color: p.gold),
-              label: Text(actionLabel!, style: context.text.labelMedium?.copyWith(color: p.gold)),
+              style: TextButton.styleFrom(foregroundColor: p.link, padding: const EdgeInsets.symmetric(horizontal: Space.sm), minimumSize: const Size(48, 40)),
+              child: Text(actionLabel!, style: context.text.labelMedium?.copyWith(color: p.link, fontWeight: FontWeight.w600)),
             ),
         ],
+      ),
+    );
+  }
+}
+
+/// Telegram settings-style group: full-width surface block, accent header inside, optional muted footer below.
+class TgSection extends StatelessWidget {
+  const TgSection({super.key, this.title, this.footer, required this.children, this.dividerIndent = 68, this.margin = const EdgeInsets.only(bottom: Space.xs)});
+  final String? title;
+  final String? footer;
+  final List<Widget> children;
+
+  /// Start inset of the hairline between rows (aligns with the text after a leading icon).
+  final double dividerIndent;
+  final EdgeInsetsGeometry margin;
+
+  @override
+  Widget build(BuildContext context) {
+    final p = context.palette;
+    final rows = <Widget>[];
+    for (var i = 0; i < children.length; i++) {
+      if (i > 0) rows.add(Padding(padding: EdgeInsetsDirectional.only(start: dividerIndent), child: Divider(height: 1, thickness: .6, color: p.divider)));
+      rows.add(children[i]);
+    }
+    return Padding(
+      padding: margin,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Material(
+            color: p.surface,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                if (title != null)
+                  Padding(
+                    padding: const EdgeInsetsDirectional.fromSTEB(18, 14, 18, 4),
+                    child: Text(title!, style: context.text.titleSmall?.copyWith(color: p.link, fontWeight: FontWeight.w700)),
+                  ),
+                ...rows,
+              ],
+            ),
+          ),
+          if (footer != null)
+            Padding(
+              padding: const EdgeInsetsDirectional.fromSTEB(18, 8, 18, 6),
+              child: Text(footer!, style: context.text.bodySmall?.copyWith(color: p.textMuted)),
+            ),
+        ],
+      ),
+    );
+  }
+}
+
+/// Telegram list row: optional tinted rounded-square icon, title, subtitle or trailing value.
+class TgTile extends StatelessWidget {
+  const TgTile({
+    super.key,
+    required this.title,
+    this.icon,
+    this.iconColor,
+    this.leading,
+    this.subtitle,
+    this.value,
+    this.trailing,
+    this.onTap,
+    this.danger = false,
+    this.accent = false,
+  });
+  final String title;
+  final IconData? icon;
+
+  /// Fills a small rounded square behind [icon] (Telegram iOS style). Without it the icon is plain and muted.
+  final Color? iconColor;
+  final Widget? leading;
+  final String? subtitle;
+  final String? value;
+  final Widget? trailing;
+  final VoidCallback? onTap;
+  final bool danger;
+
+  /// Title in the accent color (Telegram action rows such as "Add account").
+  final bool accent;
+
+  @override
+  Widget build(BuildContext context) {
+    final p = context.palette;
+    final titleColor = danger ? p.danger : (accent ? p.link : p.textPrimary);
+    Widget? lead = leading;
+    if (lead == null && icon != null) {
+      lead = iconColor != null
+          ? Container(
+              width: 30,
+              height: 30,
+              decoration: BoxDecoration(color: iconColor, borderRadius: const BorderRadius.all(Radius.circular(8))),
+              child: Icon(icon, size: 17, color: Colors.white),
+            )
+          : Icon(icon, size: 22, color: danger ? p.danger : (accent ? p.link : p.textMuted));
+    }
+    return InkWell(
+      onTap: onTap,
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(minHeight: 52),
+        child: Padding(
+          padding: const EdgeInsetsDirectional.fromSTEB(18, 8, 16, 8),
+          child: Row(
+            children: [
+              if (lead != null) ...[SizedBox(width: 32, child: Center(child: lead)), const SizedBox(width: 18)],
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Text(title, style: context.text.titleMedium?.copyWith(fontWeight: FontWeight.w500, color: titleColor), maxLines: 1, overflow: TextOverflow.ellipsis),
+                    if (subtitle != null) Text(subtitle!, style: context.text.bodySmall?.copyWith(color: p.textMuted), maxLines: 2, overflow: TextOverflow.ellipsis),
+                  ],
+                ),
+              ),
+              if (value != null) ...[const SizedBox(width: Space.xs), Text(value!, style: context.text.bodyMedium?.copyWith(color: p.link))],
+              if (trailing != null) ...[const SizedBox(width: Space.xs), trailing!],
+            ],
+          ),
+        ),
       ),
     );
   }

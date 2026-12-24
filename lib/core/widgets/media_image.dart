@@ -8,7 +8,8 @@ import 'shimmer.dart';
 /// Poster / backdrop image: cached on disk, decoded at display size (saves memory), shimmer placeholder.
 /// Only http(s) URLs coming from the catalog API are loaded.
 class MediaImage extends StatelessWidget {
-  const MediaImage({super.key, required this.url, this.fit = BoxFit.cover, this.radius = Radii.poster, this.aspectRatio, this.semanticLabel});
+  const MediaImage({super.key, required this.url, this.fit = BoxFit.cover, this.radius = Radii.poster, this.aspectRatio, this.semanticLabel, this.alignment = Alignment.center});
+  final Alignment alignment;
   final String url;
   final BoxFit fit;
   final BorderRadius radius;
@@ -29,10 +30,11 @@ class MediaImage extends StatelessWidget {
         final w = c.maxWidth.isFinite ? (c.maxWidth * dpr).round() : null;
         if (!ok) return _fallback(p);
         final override = debugImageOverride?.call(url);
-        if (override != null) return Image(image: override, fit: fit, errorBuilder: (_, _, _) => _fallback(p));
+        if (override != null) return Image(image: override, fit: fit, alignment: alignment, errorBuilder: (_, _, _) => _fallback(p));
         return CachedNetworkImage(
           imageUrl: url,
           fit: fit,
+          alignment: alignment,
           memCacheWidth: w,
           fadeInDuration: Motion.normal,
           placeholder: (_, _) => const Shimmer(child: SkeletonBox(radius: 0)),

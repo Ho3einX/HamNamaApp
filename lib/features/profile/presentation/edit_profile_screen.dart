@@ -1,4 +1,5 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:forui/forui.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../app/theme/tokens.dart';
@@ -71,6 +72,7 @@ class _EditProfileScreenState extends ConsumerState<EditProfileScreen> {
     final prof = s is SignedIn ? s.me.profile : null;
     return Scaffold(
       appBar: AppBar(title: const Text('ویرایش پروفایل')),
+      floatingActionButton: NextFab(tooltip: 'ذخیره', icon: FLucideIcons.check, loading: _busy, onPressed: _save),
       body: Form(
         key: _form,
         child: ListView(
@@ -93,8 +95,7 @@ class _EditProfileScreenState extends ConsumerState<EditProfileScreen> {
             TextFormField(controller: _last, maxLength: 40, decoration: const InputDecoration(labelText: 'نام خانوادگی', counterText: '')),
             const SizedBox(height: Space.lg),
             AvatarPicker(value: _avatar, onChanged: (a) => setState(() => _avatar = a)),
-            const SizedBox(height: Space.xl),
-            AppButton(label: 'ذخیره', loading: _busy, onPressed: _save),
+            const SizedBox(height: 96),
           ],
         ),
       ),

@@ -122,7 +122,7 @@ class _MemberTile extends StatelessWidget {
       title: Row(
         children: [
           Flexible(child: Text(m.user.displayName + (isMe ? ' (شما)' : ''), maxLines: 1, overflow: TextOverflow.ellipsis)),
-          if (m.isOwner) ...[const SizedBox(width: 6), Pill(label: 'سازنده', icon: FLucideIcons.crown, color: p.gold)],
+          if (m.isOwner) ...[const SizedBox(width: 6), Pill(label: 'سازنده', icon: FLucideIcons.crown, color: p.link)],
         ],
       ),
       subtitle: Text(

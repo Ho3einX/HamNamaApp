@@ -70,7 +70,7 @@ class AvatarPicker extends ConsumerWidget {
                   ? Image.memory(value!.bytes!, fit: BoxFit.cover)
                   : DecoratedBox(
                       decoration: BoxDecoration(color: p.surfaceHigh),
-                      child: Icon(FLucideIcons.imagePlus, color: p.gold),
+                      child: Icon(FLucideIcons.imagePlus, color: p.link),
                     ),
             ),
             for (final id in ids.where((e) => RegExp(r'^preset-\d{2}$').hasMatch(e)))

@@ -138,7 +138,7 @@ class _BrandSpinnerState extends State<BrandSpinner> with SingleTickerProviderSt
               decoration: BoxDecoration(border: Border.all(color: c, width: widget.size * .09), borderRadius: BorderRadius.circular(widget.size * .14)),
             ),
           );
-          return Stack(alignment: Alignment.center, children: [frame(p.gold, shift), frame(p.primary, -shift)]);
+          return Stack(alignment: Alignment.center, children: [frame(p.link, shift), frame(p.primary, -shift)]);
         },
       ),
     );
@@ -151,7 +151,7 @@ void showAppToast(BuildContext context, String message, {bool error = false, boo
     showFToast(
       context: context,
       title: Text(message),
-      icon: Icon(error ? FLucideIcons.circleAlert : (success ? FLucideIcons.circleCheck : FLucideIcons.info), color: error ? p.danger : (success ? p.success : p.gold)),
+      icon: Icon(error ? FLucideIcons.circleAlert : (success ? FLucideIcons.circleCheck : FLucideIcons.info), color: error ? p.danger : (success ? p.success : p.link)),
       duration: const Duration(seconds: 3),
     );
   } catch (_) {

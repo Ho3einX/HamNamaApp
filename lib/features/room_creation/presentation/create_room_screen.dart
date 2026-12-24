@@ -85,8 +85,10 @@ class _CreateRoomScreenState extends ConsumerState<CreateRoomScreen> {
     }
     final details = ref.watch(movieDetailsProvider(id));
     final sub = ref.watch(mySubscriptionProvider).value;
+    final ready = details.value;
     return Scaffold(
       appBar: AppBar(title: const Text('ساخت اتاق')),
+      floatingActionButton: ready == null ? null : NextFab(tooltip: 'ساخت اتاق', icon: FLucideIcons.check, loading: _busy, onPressed: () => _create(ready)),
       body: details.when(
         loading: () => const LoadingView(),
         error: (e, _) => ErrorView(error: e, onRetry: () => ref.invalidate(movieDetailsProvider(id))),
@@ -106,7 +108,7 @@ class _CreateRoomScreenState extends ConsumerState<CreateRoomScreen> {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(d.title, style: context.text.titleMedium),
-                          if (_mediaId != null) Text(d.labelFor(_mediaId!), style: context.text.bodySmall?.copyWith(color: p.gold)),
+                          if (_mediaId != null) Text(d.labelFor(_mediaId!), style: context.text.bodySmall?.copyWith(color: p.link)),
                           if (_mediaId == null) Text('نسخه را پایین‌تر انتخاب کن (یا بعداً در اتاق).', style: context.text.bodySmall),
                         ],
                       ),
@@ -132,7 +134,7 @@ class _CreateRoomScreenState extends ConsumerState<CreateRoomScreen> {
                 decoration: BoxDecoration(color: p.surfaceHigh, borderRadius: Radii.card),
                 child: Row(
                   children: [
-                    Icon(FLucideIcons.lock, color: p.gold, size: 18),
+                    Icon(FLucideIcons.lock, color: p.link, size: 18),
                     const SizedBox(width: Space.xs),
                     Expanded(child: Text('اتاق خصوصی است: فقط با لینک دعوت و تأیید تو می‌شود وارد شد (حداکثر ۱۰ نفر).', style: context.text.bodySmall)),
                   ],
@@ -145,9 +147,7 @@ class _CreateRoomScreenState extends ConsumerState<CreateRoomScreen> {
                   padding: const EdgeInsets.only(top: Space.md),
                   child: Text('سهمیهٔ این هفته: ${Fa.digits(sub.roomsThisWeek)} از ${Fa.digits(sub.roomsPerWeek)} اتاق', style: context.text.bodySmall),
                 ),
-              const SizedBox(height: Space.lg),
-              AppButton(label: 'ساخت اتاق', icon: FLucideIcons.sparkles, loading: _busy, onPressed: () => _create(d)),
-              SizedBox(height: MediaQuery.paddingOf(context).bottom + Space.md),
+              SizedBox(height: MediaQuery.paddingOf(context).bottom + 96),
             ],
           ),
         ),

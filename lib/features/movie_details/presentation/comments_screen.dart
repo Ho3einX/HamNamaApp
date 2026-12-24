@@ -136,7 +136,7 @@ class _CommentsScreenState extends ConsumerState<CommentsScreen> {
                                   Text(Fa.relative(c.createdAt), style: context.text.labelSmall),
                                 ],
                               ),
-                              if (c.parentId != null) Text('در پاسخ به یک نظر', style: context.text.labelSmall?.copyWith(color: p.gold)),
+                              if (c.parentId != null) Text('در پاسخ به یک نظر', style: context.text.labelSmall?.copyWith(color: p.link)),
                               const SizedBox(height: Space.xxs),
                               Text(c.body, style: context.text.bodyLarge),
                               Row(
@@ -165,7 +165,7 @@ class _CommentsScreenState extends ConsumerState<CommentsScreen> {
                     if (_replyTo != null)
                       Row(
                         children: [
-                          Icon(FLucideIcons.reply, size: 14, color: p.gold),
+                          Icon(FLucideIcons.reply, size: 14, color: p.link),
                           const SizedBox(width: 4),
                           Expanded(child: Text('پاسخ به ${_replyTo!.authorName ?? 'کاربر'}', style: context.text.labelMedium, maxLines: 1, overflow: TextOverflow.ellipsis)),
                           IconButton(tooltip: 'لغو پاسخ', onPressed: () => setState(() => _replyTo = null), icon: const Icon(FLucideIcons.x, size: 16)),

@@ -59,7 +59,7 @@ class _SplashScreenState extends State<SplashScreen> with SingleTickerProviderSt
                       children: [
                         Text('هم‌نما', style: context.text.displayMedium),
                         const SizedBox(height: Space.xxs),
-                        Text('با هم ببینیم، هم‌زمان', style: context.text.bodyMedium?.copyWith(color: p.gold)),
+                        Text('با هم ببینیم، هم‌زمان', style: context.text.bodyMedium?.copyWith(color: p.link)),
                       ],
                     ),
                   ),

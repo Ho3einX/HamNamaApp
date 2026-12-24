@@ -27,65 +27,47 @@ class PaymentsHistoryScreen extends ConsumerWidget {
           ref.invalidate(_historyProvider);
         },
         child: ListView(
-          padding: const EdgeInsets.all(Space.md),
+          padding: const EdgeInsets.only(top: Space.xs),
           children: [
-            const SectionHeader(title: 'پرداخت‌ها', padding: EdgeInsets.only(bottom: Space.xs)),
             pays.when(
               loading: () => const SizedBox(height: 120, child: LoadingView()),
               error: (e, _) => ErrorView(error: e, compact: true, onRetry: () => ref.invalidate(_paymentsProvider)),
-              data: (page) => page.items.isEmpty
-                  ? Text('پرداختی ثبت نشده است.', style: context.text.bodyMedium)
-                  : Column(
-                      children: [
-                        for (final x in page.items)
-                          Padding(
-                            padding: const EdgeInsets.only(bottom: Space.xs),
-                            child: SurfaceCard(
-                              child: Row(
-                                children: [
-                                  Icon(x.method == 'ZARINPAL' ? FLucideIcons.creditCard : FLucideIcons.arrowLeftRight, color: p.gold),
-                                  const SizedBox(width: Space.sm),
-                                  Expanded(
-                                    child: Column(
-                                      crossAxisAlignment: CrossAxisAlignment.start,
-                                      children: [
-                                        Text(x.planName ?? 'اشتراک', style: context.text.titleSmall),
-                                        Text('${Fa.money(x.amount)} · ${Fa.date(x.createdAt)}', style: context.text.labelSmall),
-                                      ],
-                                    ),
-                                  ),
-                                  Pill(
-                                    label: x.statusLabel,
-                                    color: switch (x.status) {
-                                      'PAID' => p.success,
-                                      'PENDING' => p.warning,
-                                      _ => p.danger,
-                                    },
-                                  ),
-                                ],
-                              ),
-                            ),
-                          ),
-                      ],
+              data: (page) => TgSection(
+                title: 'پرداخت‌ها',
+                footer: page.items.isEmpty ? 'پرداختی ثبت نشده است.' : null,
+                children: [
+                  for (final x in page.items)
+                    TgTile(
+                      icon: x.method == 'ZARINPAL' ? FLucideIcons.creditCard : FLucideIcons.arrowLeftRight,
+                      iconColor: x.method == 'ZARINPAL' ? const Color(0xFFF5A623) : p.primary,
+                      title: x.planName ?? 'اشتراک',
+                      subtitle: '${Fa.money(x.amount)} · ${Fa.date(x.createdAt)}',
+                      trailing: Text(
+                        x.statusLabel,
+                        style: context.text.labelMedium?.copyWith(
+                          fontWeight: FontWeight.w700,
+                          color: switch (x.status) {
+                            'PAID' => p.success,
+                            'PENDING' => p.warning,
+                            _ => p.danger,
+                          },
+                        ),
+                      ),
                     ),
+                ],
+              ),
             ),
-            const SectionHeader(title: 'سوابق اشتراک', padding: EdgeInsets.only(top: Space.lg, bottom: Space.xs)),
             hist.when(
               loading: () => const SizedBox(height: 120, child: LoadingView()),
               error: (e, _) => ErrorView(error: e, compact: true, onRetry: () => ref.invalidate(_historyProvider)),
-              data: (page) => page.items.isEmpty
-                  ? Text('هنوز اشتراکی نداشته‌اید.', style: context.text.bodyMedium)
-                  : Column(
-                      children: [
-                        for (final h in page.items)
-                          ListTile(
-                            contentPadding: EdgeInsets.zero,
-                            leading: Icon(FLucideIcons.crown, color: p.gold),
-                            title: Text(h.planName),
-                            subtitle: Text('${Fa.date(h.startsAt)} تا ${Fa.date(h.endsAt)}'),
-                          ),
-                      ],
-                    ),
+              data: (page) => TgSection(
+                title: 'سوابق اشتراک',
+                footer: page.items.isEmpty ? 'هنوز اشتراکی نداشته‌اید.' : null,
+                children: [
+                  for (final h in page.items)
+                    TgTile(icon: FLucideIcons.crown, iconColor: const Color(0xFF8E62E6), title: h.planName, subtitle: '${Fa.date(h.startsAt)} تا ${Fa.date(h.endsAt)}'),
+                ],
+              ),
             ),
           ],
         ),

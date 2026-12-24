@@ -80,6 +80,7 @@ class _CardToCardScreenState extends ConsumerState<CardToCardScreen> {
     final plan = ref.watch(plansProvider).value?.where((e) => e.id == widget.planId).firstOrNull;
     return Scaffold(
       appBar: AppBar(title: const Text('کارت به کارت')),
+      floatingActionButton: methods.value?.cardToCard == null ? null : NextFab(tooltip: 'ثبت رسید', icon: FLucideIcons.check, loading: _busy, onPressed: _submit),
       body: methods.when(
         loading: () => const LoadingView(),
         error: (e, _) => ErrorView(error: e, onRetry: () => ref.invalidate(paymentMethodsProvider)),
@@ -149,7 +150,7 @@ class _CardToCardScreenState extends ConsumerState<CardToCardScreen> {
                 const SizedBox(height: Space.sm),
                 ListTile(
                   contentPadding: EdgeInsets.zero,
-                  leading: Icon(FLucideIcons.calendarClock, color: p.gold),
+                  leading: Icon(FLucideIcons.calendarClock, color: p.link),
                   title: const Text('زمان واریز'),
                   subtitle: Text('${Fa.date(_paidAt)} · ${Fa.time(_paidAt)}'),
                   onTap: () async {
@@ -169,8 +170,7 @@ class _CardToCardScreenState extends ConsumerState<CardToCardScreen> {
                     ],
                   ),
                 ),
-                const SizedBox(height: Space.xl),
-                AppButton(label: 'ثبت رسید', loading: _busy, onPressed: _submit),
+                const SizedBox(height: 96),
               ],
             ),
           );
