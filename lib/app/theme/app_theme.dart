@@ -1,3 +1,4 @@
+import 'package:cupertino_ui/cupertino_ui.dart' show CupertinoThemeData, CupertinoTextThemeData, CupertinoPageTransitionsBuilder;
 import 'package:flutter/services.dart';
 import 'package:forui/forui.dart';
 import 'package:material_ui/material_ui.dart';
@@ -56,6 +57,24 @@ abstract final class AppTheme {
     final base = forui(p).toApproximateMaterialTheme();
     final text = AppType.textTheme(p.textPrimary, p.textSecondary);
     return base.copyWith(
+      // iOS behaviour everywhere: bouncing scroll, swipe-back page transitions, Cupertino adaptive controls,
+      // iOS text selection and back chevrons.
+      platform: TargetPlatform.iOS,
+      cupertinoOverrideTheme: CupertinoThemeData(
+        brightness: p.brightness,
+        primaryColor: p.primary,
+        scaffoldBackgroundColor: p.background,
+        barBackgroundColor: p.glass,
+        textTheme: CupertinoTextThemeData(
+          primaryColor: p.primary,
+          textStyle: TextStyle(fontFamily: AppType.family, fontSize: 16, color: p.textPrimary),
+          navTitleTextStyle: TextStyle(fontFamily: AppType.family, fontSize: 17, fontWeight: FontWeight.w700, color: p.textPrimary),
+          navLargeTitleTextStyle: TextStyle(fontFamily: AppType.family, fontSize: 32, fontWeight: FontWeight.w800, height: 1.25, color: p.textPrimary),
+          actionTextStyle: TextStyle(fontFamily: AppType.family, fontSize: 16, color: p.link),
+        ),
+      ),
+      highlightColor: p.textPrimary.withValues(alpha: .06),
+      splashColor: Colors.transparent,
       brightness: p.brightness,
       scaffoldBackgroundColor: p.background,
       canvasColor: p.background,
@@ -72,7 +91,16 @@ abstract final class AppTheme {
       textTheme: text,
       iconTheme: IconThemeData(color: p.textPrimary, size: 22),
       dividerTheme: DividerThemeData(color: p.divider, thickness: 1, space: 1),
-      splashFactory: InkRipple.splashFactory,
+      splashFactory: NoSplash.splashFactory,
+      actionIconTheme: ActionIconThemeData(
+        // iOS back chevron (points right in RTL).
+        backButtonIconBuilder: (context) => Icon(
+          Directionality.of(context) == TextDirection.rtl ? FLucideIcons.chevronRight : FLucideIcons.chevronLeft,
+          size: 28,
+          color: p.link,
+          textDirection: TextDirection.ltr, // the glyph already encodes the direction; do not mirror it
+        ),
+      ),
       textSelectionTheme: TextSelectionThemeData(cursorColor: p.link, selectionColor: p.link.withValues(alpha: .3), selectionHandleColor: p.link),
       inputDecorationTheme: InputDecorationThemeData(
         filled: true,
@@ -135,20 +163,22 @@ abstract final class AppTheme {
         labelStyle: text.titleSmall,
         unselectedLabelStyle: text.titleSmall,
       ),
-      bottomSheetTheme: BottomSheetThemeData(backgroundColor: p.surface, modalBackgroundColor: p.surface, shape: const RoundedRectangleBorder(borderRadius: Radii.sheet)),
+      bottomSheetTheme: BottomSheetThemeData(backgroundColor: p.isDark ? p.surface : p.background, modalBackgroundColor: p.isDark ? p.surface : p.background, shape: const RoundedRectangleBorder(borderRadius: Radii.sheet)),
       snackBarTheme: SnackBarThemeData(backgroundColor: p.isDark ? p.surfaceHighest : const Color(0xE6222B34), shape: const RoundedRectangleBorder(borderRadius: Radii.card), contentTextStyle: text.bodyMedium?.copyWith(color: Colors.white), behavior: SnackBarBehavior.floating),
       pageTransitionsTheme: const PageTransitionsTheme(
-        builders: {TargetPlatform.android: FadeForwardsPageTransitionsBuilder(), TargetPlatform.iOS: FadeForwardsPageTransitionsBuilder()},
+        builders: {TargetPlatform.android: CupertinoPageTransitionsBuilder(), TargetPlatform.iOS: CupertinoPageTransitionsBuilder()},
       ),
       appBarTheme: AppBarTheme(
         // Telegram header: a solid surface bar with no shadow or divider.
-        backgroundColor: p.surface,
+        backgroundColor: p.background,
         surfaceTintColor: Colors.transparent,
         elevation: 0,
         scrolledUnderElevation: 0,
-        centerTitle: false,
+        centerTitle: true,
         foregroundColor: p.textPrimary,
-        titleTextStyle: text.titleLarge,
+        titleTextStyle: text.titleMedium?.copyWith(fontWeight: FontWeight.w700, fontSize: 17),
+        iconTheme: IconThemeData(color: p.link, size: 24),
+        actionsIconTheme: IconThemeData(color: p.link, size: 22),
         systemOverlayStyle: p.isDark ? SystemUiOverlayStyle.light : SystemUiOverlayStyle.dark,
       ),
     );

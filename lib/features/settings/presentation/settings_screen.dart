@@ -37,32 +37,34 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
         setState(() {});
       }
 
-      return TgTile(title: title, subtitle: subtitle, onTap: () => set(!v), trailing: Switch(value: v, onChanged: set));
+      return TgTile(title: title, subtitle: subtitle, chevron: false, onTap: () => set(!v), trailing: IosSwitch(value: v, onChanged: set));
     }
 
-    Widget themeRow(ThemeMode m, IconData icon, String label) => TgTile(
+    Widget themeRow(ThemeMode m, IconData icon, String label, Color color) => TgTile(
       icon: icon,
+      iconColor: color,
       title: label,
       onTap: () => ref.read(themeModeProvider.notifier).set(m),
+      chevron: false,
       trailing: AnimatedOpacity(duration: Motion.fast, opacity: mode == m ? 1 : 0, child: Icon(FLucideIcons.check, color: p.link, size: 20)),
     );
 
-    return Scaffold(
-      appBar: AppBar(title: const Text('تنظیمات')),
-      body: ListView(
-        padding: const EdgeInsets.only(top: Space.xs),
+    return LargeTitleScaffold(
+      title: 'تنظیمات',
+      slivers: [
+        SliverList.list(
         children: [
           TgSection(
             title: 'ظاهر',
             children: [
-              themeRow(ThemeMode.system, FLucideIcons.smartphone, 'هماهنگ با سیستم'),
-              themeRow(ThemeMode.light, FLucideIcons.sun, 'روشن'),
-              themeRow(ThemeMode.dark, FLucideIcons.moon, 'تیره'),
+              themeRow(ThemeMode.system, FLucideIcons.smartphone, 'هماهنگ با سیستم', const Color(0xFF8E8E93)),
+              themeRow(ThemeMode.light, FLucideIcons.sun, 'روشن', const Color(0xFFFF9500)),
+              themeRow(ThemeMode.dark, FLucideIcons.moon, 'تیره', const Color(0xFF5856D6)),
             ],
           ),
           TgSection(
             title: 'اعلان‌ها',
-            dividerIndent: 18,
+            dividerIndent: 14,
             children: [
               sw('رویدادهای اتاق', Preferences.notifyRoom, subtitle: 'درخواست پیوستن، تأیید، پایان اتاق'),
               sw('پیام‌های گفتگو', Preferences.notifyChat),
@@ -77,8 +79,9 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
             children: [
               TgTile(
                 title: 'محافظت در برابر ضبط صفحه',
+                chevron: false,
                 onTap: () => ref.read(captureProtectionProvider.notifier).set(!capture),
-                trailing: Switch(value: capture, onChanged: (v) => ref.read(captureProtectionProvider.notifier).set(v)),
+                trailing: IosSwitch(value: capture, onChanged: (v) => ref.read(captureProtectionProvider.notifier).set(v)),
               ),
             ],
           ),
@@ -88,9 +91,9 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
               TgTile(icon: FLucideIcons.info, iconColor: p.primary, title: 'هم‌نما', subtitle: info == null ? null : 'نسخهٔ ${Fa.digits(info.version)} (${Fa.digits(info.buildNumber)})'),
             ],
           ),
-          const SizedBox(height: Space.xxl),
         ],
-      ),
+        ),
+      ],
     );
   }
 }

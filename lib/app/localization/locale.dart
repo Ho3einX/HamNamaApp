@@ -1,4 +1,5 @@
 import 'package:flutter_localizations/flutter_localizations.dart' show GlobalWidgetsLocalizations;
+import 'package:cupertino_ui/cupertino_ui.dart' show GlobalCupertinoLocalizations;
 import 'package:forui/forui.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -10,5 +11,6 @@ abstract final class AppLocale {
     ...FLocalizations.localizationsDelegates,
     GlobalMaterialLocalizations.delegate,
     GlobalWidgetsLocalizations.delegate,
+    GlobalCupertinoLocalizations.delegate,
   ];
 }

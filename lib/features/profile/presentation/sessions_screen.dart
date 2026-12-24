@@ -19,11 +19,13 @@ class SessionsScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final p = context.palette;
     final list = ref.watch(_sessionsProvider);
-    return Scaffold(
-      appBar: AppBar(title: const Text('دستگاه‌ها و نشست‌ها')),
-      body: list.when(
-        loading: () => const LoadingView(),
-        error: (e, _) => ErrorView(error: e, onRetry: () => ref.invalidate(_sessionsProvider)),
+    return LargeTitleScaffold(
+      title: 'دستگاه‌ها',
+      onRefresh: () async => ref.invalidate(_sessionsProvider),
+      slivers: [
+        list.when(
+        loading: () => const SliverFillRemaining(hasScrollBody: false, child: LoadingView()),
+        error: (e, _) => SliverFillRemaining(hasScrollBody: false, child: ErrorView(error: e, onRetry: () => ref.invalidate(_sessionsProvider))),
         data: (items) {
           final current = items.where((s) => s.current).toList();
           final others = items.where((s) => !s.current).toList();
@@ -53,8 +55,7 @@ class SessionsScreen extends ConsumerWidget {
             );
           }
 
-          return ListView(
-            padding: const EdgeInsets.only(top: Space.xs),
+          return SliverList.list(
             children: [
               if (current.isNotEmpty) TgSection(title: 'همین دستگاه', children: [for (final s in current) tile(s)]),
               if (others.isNotEmpty)
@@ -63,6 +64,7 @@ class SessionsScreen extends ConsumerWidget {
           );
         },
       ),
+      ],
     );
   }
 }

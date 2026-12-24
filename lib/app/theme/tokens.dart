@@ -79,55 +79,56 @@ class AppPalette extends ThemeExtension<AppPalette> {
     stops: [0, .42, 1],
   );
 
+  /// Telegram for iOS, night: true-black canvas, raised grouped cells, iOS system grays.
   static const dark = AppPalette(
     brightness: Brightness.dark,
-    background: Color(0xFF0E1621),
-    surface: Color(0xFF17212B),
-    surfaceHigh: Color(0xFF202B36),
-    surfaceHighest: Color(0xFF2B3846),
-    primary: Color(0xFF5288C1),
-    primaryStrong: Color(0xFF3F74AD),
+    background: Color(0xFF000000),
+    surface: Color(0xFF1C1C1D),
+    surfaceHigh: Color(0xFF2C2C2E),
+    surfaceHighest: Color(0xFF3A3A3C),
+    primary: Color(0xFF3E88F7),
+    primaryStrong: Color(0xFF2F6FD6),
     onPrimary: Color(0xFFFFFFFF),
-    gold: Color(0xFFF5C33B),
-    link: Color(0xFF6AB2F2),
-    ember: Color(0xFF64B5EF),
-    textPrimary: Color(0xFFF5F5F5),
-    textSecondary: Color(0xFFA9B4BF),
-    textMuted: Color(0xFF708499),
-    divider: Color(0xFF101921),
-    success: Color(0xFF5FBF7A),
-    warning: Color(0xFFE7A93F),
-    danger: Color(0xFFEC5F5F),
-    glass: Color(0xE617212B),
-    scrim: Color(0xCC060A0F),
-    shimmerBase: Color(0xFF1B2631),
-    shimmerHighlight: Color(0xFF253241),
+    gold: Color(0xFFFFCC00),
+    link: Color(0xFF3E88F7),
+    ember: Color(0xFF64A8FF),
+    textPrimary: Color(0xFFFFFFFF),
+    textSecondary: Color(0xFFB4B4BA),
+    textMuted: Color(0xFF8D8E93),
+    divider: Color(0xFF38383A),
+    success: Color(0xFF30D158),
+    warning: Color(0xFFFF9F0A),
+    danger: Color(0xFFFF453A),
+    glass: Color(0xCC1C1C1D),
+    scrim: Color(0xB3000000),
+    shimmerBase: Color(0xFF1C1C1E),
+    shimmerHighlight: Color(0xFF2C2C2E),
   );
 
-  /// Telegram day theme: gray canvas, white section cells, blue accent.
+  /// Telegram for iOS, day: iOS grouped gray canvas, white cells, system blue.
   static const light = AppPalette(
     brightness: Brightness.light,
-    background: Color(0xFFF0F2F5),
+    background: Color(0xFFEFEFF4),
     surface: Color(0xFFFFFFFF),
-    surfaceHigh: Color(0xFFF1F3F6),
-    surfaceHighest: Color(0xFFE3E7EC),
-    primary: Color(0xFF3390EC),
-    primaryStrong: Color(0xFF2A7BD1),
+    surfaceHigh: Color(0xFFE9E9EE),
+    surfaceHighest: Color(0xFFDCDCE1),
+    primary: Color(0xFF007AFF),
+    primaryStrong: Color(0xFF0062CC),
     onPrimary: Color(0xFFFFFFFF),
-    gold: Color(0xFFE5A50A),
-    link: Color(0xFF2481CC),
-    ember: Color(0xFF4FA6F2),
-    textPrimary: Color(0xFF111418),
-    textSecondary: Color(0xFF5E6670),
-    textMuted: Color(0xFF8A9199),
-    divider: Color(0xFFE6E8EC),
-    success: Color(0xFF2E9E5B),
-    warning: Color(0xFFD58A00),
-    danger: Color(0xFFE0393E),
-    glass: Color(0xF2FFFFFF),
-    scrim: Color(0x99000000),
-    shimmerBase: Color(0xFFE9ECF0),
-    shimmerHighlight: Color(0xFFF7F8FA),
+    gold: Color(0xFFFF9500),
+    link: Color(0xFF007AFF),
+    ember: Color(0xFF4DA3FF),
+    textPrimary: Color(0xFF000000),
+    textSecondary: Color(0xFF3C3C43),
+    textMuted: Color(0xFF8E8E93),
+    divider: Color(0xFFC8C7CC),
+    success: Color(0xFF34C759),
+    warning: Color(0xFFFF9500),
+    danger: Color(0xFFFF3B30),
+    glass: Color(0xD9F9F9F9),
+    scrim: Color(0x66000000),
+    shimmerBase: Color(0xFFE5E5EA),
+    shimmerHighlight: Color(0xFFF2F2F7),
   );
 
   @override
@@ -182,7 +183,8 @@ abstract final class Radii {
   static const xl = 20.0;
   static const card = BorderRadius.all(Radius.circular(md));
   static const poster = BorderRadius.all(Radius.circular(10));
-  static const sheet = BorderRadius.vertical(top: Radius.circular(lg));
+  static const sheet = BorderRadius.vertical(top: Radius.circular(14));
+  static const group = BorderRadius.all(Radius.circular(12));
   static const pill = BorderRadius.all(Radius.circular(999));
 }
 

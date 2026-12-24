@@ -1,8 +1,10 @@
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:cupertino_ui/cupertino_ui.dart' show showCupertinoDialog, CupertinoAlertDialog, CupertinoDialogAction;
 import 'package:forui/forui.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../app/theme/tokens.dart';
+import '../../app/theme/typography.dart';
 import '../errors/app_failure.dart';
 import 'buttons.dart';
 
@@ -161,29 +163,26 @@ void showAppToast(BuildContext context, String message, {bool error = false, boo
 
 void showFailure(BuildContext context, Object e) => showAppToast(context, e is AppFailure ? e.message : AppFailure.unknown.message, error: true);
 
+/// iOS alert: title, message, cancel on one side and the action (red when destructive) on the other.
 Future<bool> confirm(BuildContext context, {required String title, required String message, String confirmLabel = 'تأیید', bool destructive = false}) async {
-  final r = await showFDialog<bool>(
+  final r = await showCupertinoDialog<bool>(
     context: context,
-    builder: (ctx, style, animation) => FDialog(
-      animation: animation,
-      builder: (ctx, s) => Padding(
-        padding: const EdgeInsets.all(Space.lg),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            Text(title, style: ctx.text.titleLarge, textAlign: TextAlign.center),
-            const SizedBox(height: Space.xs),
-            Text(message, style: ctx.text.bodyMedium, textAlign: TextAlign.center),
-            const SizedBox(height: Space.lg),
-            destructive
-                ? AppButton.danger(label: confirmLabel, onPressed: () => Navigator.of(ctx).pop(true))
-                : AppButton(label: confirmLabel, onPressed: () => Navigator.of(ctx).pop(true)),
-            const SizedBox(height: Space.xs),
-            AppButton.outline(label: 'انصراف', onPressed: () => Navigator.of(ctx).pop(false)),
-          ],
+    barrierDismissible: true,
+    builder: (ctx) => CupertinoAlertDialog(
+      title: Text(title, style: const TextStyle(fontFamily: AppType.family, fontWeight: FontWeight.w700)),
+      content: Padding(padding: const EdgeInsets.only(top: 4), child: Text(message, style: const TextStyle(fontFamily: AppType.family, fontSize: 13.5, height: 1.6))),
+      actions: [
+        CupertinoDialogAction(
+          onPressed: () => Navigator.of(ctx).pop(false),
+          child: const Text('انصراف', style: TextStyle(fontFamily: AppType.family)),
         ),
-      ),
+        CupertinoDialogAction(
+          isDefaultAction: !destructive,
+          isDestructiveAction: destructive,
+          onPressed: () => Navigator.of(ctx).pop(true),
+          child: Text(confirmLabel, style: const TextStyle(fontFamily: AppType.family, fontWeight: FontWeight.w700)),
+        ),
+      ],
     ),
   );
   return r ?? false;

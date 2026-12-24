@@ -1,3 +1,5 @@
+import 'dart:ui';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:forui/forui.dart';
 import 'package:go_router/go_router.dart';
@@ -24,14 +26,16 @@ class AppShell extends ConsumerWidget {
     final p = context.palette;
     final pendingRequests = ref.watch(roomControllerProvider.select((s) => s.requests.length));
     final inRoom = ref.watch(roomControllerProvider.select((s) => s.room != null));
+    // iOS tab bar: translucent frosted glass over the content (extendBody), no hairline, no shadow.
     return Scaffold(
+      extendBody: true,
       body: Column(children: [const ConnectionBanner(), Expanded(child: shell)]),
-      bottomNavigationBar: DecoratedBox(
-        decoration: BoxDecoration(
-          color: p.surface,
-          boxShadow: [BoxShadow(color: Colors.black.withValues(alpha: p.isDark ? .25 : .06), blurRadius: 10, offset: const Offset(0, -2))],
-        ),
-        child: FBottomNavigationBar(
+      bottomNavigationBar: ClipRect(
+        child: BackdropFilter(
+          filter: ImageFilter.blur(sigmaX: 24, sigmaY: 24),
+          child: ColoredBox(
+            color: p.glass,
+            child: FBottomNavigationBar(
           safeAreaBottom: true,
           index: shell.currentIndex,
           onChange: (i) => shell.goBranch(i, initialLocation: i == shell.currentIndex),
@@ -47,6 +51,8 @@ class AppShell extends ConsumerWidget {
                 label: Text(label),
               ),
           ],
+            ),
+          ),
         ),
       ),
     );

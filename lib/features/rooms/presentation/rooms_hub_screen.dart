@@ -9,6 +9,7 @@ import '../../../core/services/deep_links.dart';
 import '../../../core/utils/format.dart';
 import '../../../core/widgets/buttons.dart';
 import '../../../core/widgets/feedback.dart';
+import '../../../core/widgets/surfaces.dart';
 import '../../subscriptions/presentation/subscription_providers.dart';
 import 'room_controller.dart';
 import 'widgets/active_room_card.dart';
@@ -61,15 +62,14 @@ class RoomsHubScreen extends ConsumerWidget {
     final s = ref.watch(roomControllerProvider);
     final sub = ref.watch(mySubscriptionProvider).value;
     final p = context.palette;
-    return Scaffold(
-      appBar: AppBar(title: const Text('اتاق من')),
+    return LargeTitleScaffold(
+      title: 'اتاق من',
       floatingActionButton: s.room == null && s.pendingJoinRoomId == null
           ? FloatingActionButton(tooltip: 'پیوستن با لینک دعوت', onPressed: () => _pasteLink(context), child: const Icon(FLucideIcons.link))
           : null,
-      body: RefreshIndicator(
-        onRefresh: () => ref.read(roomControllerProvider.notifier).refreshMine(),
-        child: ListView(
-          padding: const EdgeInsets.only(bottom: Space.xxl),
+      onRefresh: () => ref.read(roomControllerProvider.notifier).refreshMine(),
+      slivers: [
+        SliverList.list(
           children: [
             if (s.room != null || s.pendingJoinRoomId != null)
               const ActiveRoomCard()
@@ -101,7 +101,7 @@ class RoomsHubScreen extends ConsumerWidget {
               ),
           ],
         ),
-      ),
+      ],
     );
   }
 }

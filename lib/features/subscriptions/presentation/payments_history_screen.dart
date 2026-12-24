@@ -19,15 +19,14 @@ class PaymentsHistoryScreen extends ConsumerWidget {
     final p = context.palette;
     final pays = ref.watch(_paymentsProvider);
     final hist = ref.watch(_historyProvider);
-    return Scaffold(
-      appBar: AppBar(title: const Text('پرداخت‌ها و اشتراک‌ها')),
-      body: RefreshIndicator(
-        onRefresh: () async {
-          ref.invalidate(_paymentsProvider);
-          ref.invalidate(_historyProvider);
-        },
-        child: ListView(
-          padding: const EdgeInsets.only(top: Space.xs),
+    return LargeTitleScaffold(
+      title: 'پرداخت‌ها',
+      onRefresh: () async {
+        ref.invalidate(_paymentsProvider);
+        ref.invalidate(_historyProvider);
+      },
+      slivers: [
+        SliverList.list(
           children: [
             pays.when(
               loading: () => const SizedBox(height: 120, child: LoadingView()),
@@ -71,7 +70,7 @@ class PaymentsHistoryScreen extends ConsumerWidget {
             ),
           ],
         ),
-      ),
+      ],
     );
   }
 }

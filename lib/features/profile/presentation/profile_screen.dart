@@ -7,7 +7,6 @@ import '../../../app/router/router.dart';
 import '../../../app/theme/tokens.dart';
 import '../../../core/utils/format.dart';
 import '../../../core/widgets/avatar.dart';
-import '../../../core/widgets/buttons.dart';
 import '../../../core/widgets/feedback.dart';
 import '../../../core/widgets/surfaces.dart';
 import '../../authentication/presentation/session_controller.dart';
@@ -29,33 +28,29 @@ class ProfileScreen extends ConsumerWidget {
           ref.invalidate(mySubscriptionProvider);
         },
         child: ListView(
+          physics: const AlwaysScrollableScrollPhysics(parent: BouncingScrollPhysics()),
           padding: EdgeInsets.zero,
           children: [
-            // Telegram profile header: flat surface, big avatar, name, phone. Edit is a round icon action.
-            Material(
-              color: p.surface,
-              child: Padding(
-                padding: EdgeInsets.fromLTRB(Space.lg, MediaQuery.paddingOf(context).top + Space.md, Space.xs, Space.lg),
-                child: Row(
-                  children: [
-                    Hero(tag: 'me-avatar', child: UserAvatar(user: me?.profile, size: 72)),
-                    const SizedBox(width: Space.md),
-                    Expanded(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text(me?.profile?.displayName ?? '', style: context.text.headlineSmall, maxLines: 1, overflow: TextOverflow.ellipsis),
-                          const SizedBox(height: 2),
-                          Text(Fa.digits(me?.phone ?? ''), style: context.text.bodyMedium?.copyWith(color: p.textMuted), textDirection: TextDirection.ltr),
-                        ],
-                      ),
+            // Telegram for iOS profile header: centered avatar, name and phone on the canvas, "Edit" as a nav text action.
+            Padding(
+              padding: EdgeInsets.fromLTRB(Space.md, MediaQuery.paddingOf(context).top + Space.xs, Space.md, Space.lg),
+              child: Column(
+                children: [
+                  Align(
+                    alignment: AlignmentDirectional.centerEnd,
+                    child: TextButton(
+                      onPressed: () => context.push(Routes.editProfile),
+                      child: Text('ویرایش', style: context.text.titleMedium?.copyWith(color: p.link, fontWeight: FontWeight.w500)),
                     ),
-                    CircleIconButton(icon: FLucideIcons.pencil, tooltip: 'ویرایش پروفایل', filled: false, color: p.link, onPressed: () => context.push(Routes.editProfile)),
-                  ],
-                ),
+                  ),
+                  Hero(tag: 'me-avatar', child: UserAvatar(user: me?.profile, size: 100)),
+                  const SizedBox(height: Space.sm),
+                  Text(me?.profile?.displayName ?? '', style: context.text.headlineMedium, maxLines: 1, overflow: TextOverflow.ellipsis),
+                  const SizedBox(height: 2),
+                  Text(Fa.digits(me?.phone ?? ''), style: context.text.bodyMedium?.copyWith(color: p.textMuted), textDirection: TextDirection.ltr),
+                ],
               ),
             ),
-            const SizedBox(height: Space.xs),
             sub.when(
               loading: () => const SizedBox(height: 72, child: LoadingView()),
               error: (e, _) => ErrorView(error: e, compact: true, onRetry: () => ref.invalidate(mySubscriptionProvider)),
@@ -67,7 +62,7 @@ class ProfileScreen extends ConsumerWidget {
                     iconColor: m.isPaid ? const Color(0xFFF5A623) : const Color(0xFF8E62E6),
                     title: m.isPaid ? (m.planName ?? 'اشتراک ویژه') : 'حساب رایگان',
                     subtitle: m.isPaid ? 'تا ${Fa.date(m.endsAt)} · ${Fa.digits(m.daysLeft ?? 0)} روز مانده' : 'برای صف پخش و تعویض فیلم، اشتراک بگیر.',
-                    trailing: m.isPaid ? null : Text('ارتقا', style: context.text.labelLarge?.copyWith(color: p.link)),
+                    value: m.isPaid ? null : 'ارتقا',
                     onTap: () => context.push(Routes.plans),
                   ),
                 ],
