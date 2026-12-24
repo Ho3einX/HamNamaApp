@@ -94,11 +94,11 @@ class _CardToCardScreenState extends ConsumerState<CardToCardScreen> {
               children: [
                 Container(
                   padding: const EdgeInsets.all(Space.lg),
-                  decoration: BoxDecoration(gradient: p.brandGradient, borderRadius: const BorderRadius.all(Radius.circular(Radii.lg))),
+                  decoration: BoxDecoration(color: p.surface, borderRadius: Radii.card),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text(card.cardBank ?? 'کارت مقصد', style: context.text.titleSmall?.copyWith(color: Colors.white70)),
+                      Text(card.cardBank ?? 'کارت مقصد', style: context.text.labelMedium?.copyWith(color: p.textMuted)),
                       const SizedBox(height: Space.sm),
                       Directionality(
                         textDirection: TextDirection.ltr,
@@ -107,12 +107,12 @@ class _CardToCardScreenState extends ConsumerState<CardToCardScreen> {
                             Expanded(
                               child: Text(
                                 card.cardNumber.replaceAllMapped(RegExp(r'.{4}'), (x) => '${x.group(0)} ').trim(),
-                                style: context.text.headlineSmall?.copyWith(color: Colors.white, letterSpacing: 1.5),
+                                style: context.text.headlineSmall?.copyWith(letterSpacing: 1.5),
                               ),
                             ),
                             IconButton(
                               tooltip: 'کپی شماره کارت',
-                              icon: const Icon(FLucideIcons.copy, color: Colors.white),
+                              icon: Icon(FLucideIcons.copy, color: p.textSecondary),
                               onPressed: () async {
                                 await Clipboard.setData(ClipboardData(text: card.cardNumber));
                                 if (context.mounted) showAppToast(context, 'شماره کارت کپی شد.');
@@ -121,10 +121,10 @@ class _CardToCardScreenState extends ConsumerState<CardToCardScreen> {
                           ],
                         ),
                       ),
-                      if (card.cardHolder != null) Text('به نام ${card.cardHolder}', style: context.text.bodyMedium?.copyWith(color: Colors.white)),
+                      if (card.cardHolder != null) Text('به نام ${card.cardHolder}', style: context.text.bodyMedium),
                       if (plan != null) ...[
                         const SizedBox(height: Space.sm),
-                        Text('مبلغ: ${Fa.money(plan.price)} · ${plan.name}', style: context.text.titleSmall?.copyWith(color: Colors.white)),
+                        Text('مبلغ: ${Fa.money(plan.price)} · ${plan.name}', style: context.text.titleSmall),
                       ],
                     ],
                   ),
@@ -149,7 +149,7 @@ class _CardToCardScreenState extends ConsumerState<CardToCardScreen> {
                 const SizedBox(height: Space.sm),
                 ListTile(
                   contentPadding: EdgeInsets.zero,
-                  leading: Icon(FLucideIcons.calendarClock, color: p.gold),
+                  leading: Icon(FLucideIcons.calendarClock, color: p.textSecondary),
                   title: const Text('زمان واریز'),
                   subtitle: Text('${Fa.date(_paidAt)} · ${Fa.time(_paidAt)}'),
                   onTap: () async {

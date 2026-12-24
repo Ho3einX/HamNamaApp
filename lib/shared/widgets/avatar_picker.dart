@@ -70,7 +70,7 @@ class AvatarPicker extends ConsumerWidget {
                   ? Image.memory(value!.bytes!, fit: BoxFit.cover)
                   : DecoratedBox(
                       decoration: BoxDecoration(color: p.surfaceHigh),
-                      child: Icon(FLucideIcons.imagePlus, color: p.gold),
+                      child: Icon(FLucideIcons.imagePlus, color: p.textSecondary),
                     ),
             ),
             for (final id in ids.where((e) => RegExp(r'^preset-\d{2}$').hasMatch(e)))
@@ -114,7 +114,7 @@ class _Tile extends StatelessWidget {
         child: AnimatedContainer(
           duration: Motion.fast,
           padding: const EdgeInsets.all(3),
-          decoration: BoxDecoration(shape: BoxShape.circle, gradient: selected ? p.brandGradient : null, color: selected ? null : p.divider),
+          decoration: BoxDecoration(shape: BoxShape.circle, color: selected ? p.primary : Colors.transparent),
           child: AnimatedScale(scale: selected ? 1 : .94, duration: Motion.fast, child: ClipOval(child: child)),
         ),
       ),

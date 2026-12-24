@@ -80,7 +80,7 @@ class PaymentsHistoryScreen extends ConsumerWidget {
                         for (final h in page.items)
                           ListTile(
                             contentPadding: EdgeInsets.zero,
-                            leading: Icon(FLucideIcons.crown, color: p.gold),
+                            leading: Icon(FLucideIcons.crown, color: p.textSecondary),
                             title: Text(h.planName),
                             subtitle: Text('${Fa.date(h.startsAt)} تا ${Fa.date(h.endsAt)}'),
                           ),

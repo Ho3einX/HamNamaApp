@@ -205,13 +205,12 @@ class _OtpBoxes extends StatelessWidget {
                               width: box,
                               height: box * 1.15,
                               alignment: Alignment.center,
+                              // state is shown by fill tone only (no outlines)
                               decoration: BoxDecoration(
-                                color: p.surfaceHigh,
-                                borderRadius: Radii.card,
-                                border: Border.all(
-                                  width: 1.5,
-                                  color: error ? p.danger : (focus.hasFocus && i == t.length ? p.gold : (i < t.length ? p.primary : p.divider)),
-                                ),
+                                color: error
+                                    ? p.danger.withValues(alpha: p.isDark ? .18 : .10)
+                                    : (focus.hasFocus && i == t.length ? p.surfaceHighest : (i < t.length ? p.primary.withValues(alpha: p.isDark ? .20 : .12) : p.surfaceHigh)),
+                                borderRadius: const BorderRadius.all(Radius.circular(Radii.md)),
                               ),
                               child: Text(i < t.length ? Fa.digits(t[i]) : '', style: context.text.headlineMedium),
                             ),

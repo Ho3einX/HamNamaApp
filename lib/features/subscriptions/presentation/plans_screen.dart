@@ -145,15 +145,15 @@ class _Current extends StatelessWidget {
     final p = context.palette;
     return Container(
       padding: const EdgeInsets.all(Space.md),
-      decoration: BoxDecoration(gradient: m.isPaid ? p.brandGradient : null, color: m.isPaid ? null : p.surfaceHigh, borderRadius: Radii.card),
+      decoration: BoxDecoration(color: m.isPaid ? p.primary.withValues(alpha: p.isDark ? .18 : .10) : p.surface, borderRadius: Radii.card),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(m.isPaid ? (m.planName ?? 'اشتراک ویژه') : 'حساب رایگان', style: context.text.titleLarge?.copyWith(color: m.isPaid ? Colors.white : null)),
+          Text(m.isPaid ? (m.planName ?? 'اشتراک ویژه') : 'حساب رایگان', style: context.text.titleLarge),
           const SizedBox(height: 4),
           Text(
             m.isPaid ? 'فعال تا ${Fa.date(m.endsAt)}' : 'امکانات فعلی: ${m.features.describe().join('، ')}',
-            style: context.text.bodyMedium?.copyWith(color: m.isPaid ? Colors.white70 : null),
+            style: context.text.bodyMedium,
           ),
         ],
       ),
@@ -172,25 +172,22 @@ class _PlanCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final p = context.palette;
     return Container(
-      decoration: BoxDecoration(
-        borderRadius: Radii.card,
-        border: Border.all(color: highlight ? p.gold : p.divider, width: highlight ? 1.6 : 1),
-        color: p.surface,
-      ),
-      padding: const EdgeInsets.all(Space.md),
+      // borderless: the recommended plan is lifted by tone, not outlined
+      decoration: BoxDecoration(borderRadius: Radii.card, color: highlight ? p.surfaceHigh : p.surface),
+      padding: const EdgeInsets.all(Space.lg),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Row(
             children: [
               Expanded(child: Text(plan.name, style: context.text.titleLarge)),
-              if (highlight) Pill(label: 'پیشنهاد ما', color: p.gold),
+              if (highlight) Pill(label: 'پیشنهاد ما', color: p.onPrimary, background: p.primary),
             ],
           ),
           if (plan.description != null) Text(plan.description!, style: context.text.bodySmall),
           const SizedBox(height: Space.xs),
-          Text(Fa.money(plan.price), style: context.text.headlineSmall?.copyWith(color: p.gold)),
-          Text('${Fa.digits(plan.durationDays)} روز', style: context.text.labelMedium),
+          Text(Fa.money(plan.price), style: context.text.headlineSmall),
+          Text('${Fa.digits(plan.durationDays)} روز', style: context.text.labelMedium?.copyWith(color: p.textMuted)),
           const SizedBox(height: Space.sm),
           for (final f in plan.features.describe())
             Padding(
@@ -198,7 +195,7 @@ class _PlanCard extends StatelessWidget {
               child: Row(children: [Icon(FLucideIcons.check, size: 16, color: p.success), const SizedBox(width: 6), Expanded(child: Text(f, style: context.text.bodyMedium))]),
             ),
           const SizedBox(height: Space.sm),
-          AppButton(label: 'خرید', loading: busy, onPressed: onBuy),
+          highlight ? AppButton(label: 'خرید', loading: busy, onPressed: onBuy) : AppButton.soft(label: 'خرید', loading: busy, onPressed: onBuy),
         ],
       ),
     );

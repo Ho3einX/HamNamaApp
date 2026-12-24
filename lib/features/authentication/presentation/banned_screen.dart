@@ -18,7 +18,7 @@ class BannedScreen extends ConsumerWidget {
           illustration: Illustrations.error,
           title: 'دسترسی مسدود است',
           message: '$msg\nاگر فکر می‌کنی اشتباهی رخ داده، با پشتیبانی تماس بگیر.',
-          action: AppButton.outline(label: 'بررسی دوباره', expand: false, onPressed: () => ref.read(sessionProvider.notifier).retry()),
+          action: AppButton.soft(label: 'بررسی دوباره', expand: false, onPressed: () => ref.read(sessionProvider.notifier).retry()),
         ),
       ),
     );

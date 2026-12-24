@@ -87,7 +87,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
                     margin: const EdgeInsets.symmetric(horizontal: 3),
                     width: i == _index ? 22 : 7,
                     height: 7,
-                    decoration: BoxDecoration(color: i == _index ? p.gold : p.surfaceHighest, borderRadius: Radii.pill),
+                    decoration: BoxDecoration(color: i == _index ? p.primary : p.surfaceHighest, borderRadius: Radii.pill),
                   ),
               ],
             ),

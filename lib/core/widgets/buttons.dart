@@ -21,10 +21,6 @@ class AppButton extends StatelessWidget {
   const AppButton.secondary({super.key, required this.label, required this.onPressed, this.icon, this.loading = false, this.expand = true, this.height = 52})
     : variant = FButtonVariant.secondary;
 
-  @Deprecated('Outlined buttons are gone from the design; use AppButton.soft')
-  const AppButton.outline({super.key, required this.label, required this.onPressed, this.icon, this.loading = false, this.expand = true, this.height = 52})
-    : variant = FButtonVariant.secondary;
-
   /// Quiet tonal button (soft fill, no outline): the low-emphasis action next to a primary one.
   const AppButton.soft({super.key, required this.label, required this.onPressed, this.icon, this.loading = false, this.expand = true, this.height = 52})
     : variant = FButtonVariant.secondary;

@@ -40,6 +40,12 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
       },
     );
 
+    // borderless grouped surface for related rows
+    Widget group(List<Widget> children) => Padding(
+      padding: const EdgeInsets.symmetric(horizontal: Space.md),
+      child: SurfaceCard(padding: const EdgeInsets.symmetric(vertical: Space.xxs), child: Column(children: children)),
+    );
+
     return Scaffold(
       appBar: AppBar(title: const Text('تنظیمات')),
       body: ListView(
@@ -58,11 +64,14 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
             ),
           ),
           const SectionHeader(title: 'اعلان‌ها'),
-          sw('رویدادهای اتاق', Preferences.notifyRoom, subtitle: 'درخواست پیوستن، تأیید، پایان اتاق'),
-          sw('پیام‌های گفتگو', Preferences.notifyChat),
-          sw('یادآوری انقضای اشتراک', Preferences.notifySubscription),
+          group([
+            sw('رویدادهای اتاق', Preferences.notifyRoom, subtitle: 'درخواست پیوستن، تأیید، پایان اتاق'),
+            sw('پیام‌های گفتگو', Preferences.notifyChat),
+            sw('یادآوری انقضای اشتراک', Preferences.notifySubscription),
+          ]),
           const SectionHeader(title: 'حریم خصوصی و امنیت'),
-          SwitchListTile.adaptive(
+          group([
+            SwitchListTile.adaptive(
             title: Text('محافظت در برابر ضبط صفحه', style: context.text.titleSmall),
             subtitle: Text(
               'اندروید: جلوگیری از اسکرین‌شات و ضبط هنگام پخش. iOS: پنهان کردن تصویر هنگام ضبط یا نمایش صفحه (جلوگیری کامل در iOS ممکن نیست).',
@@ -70,7 +79,8 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
             ),
             value: capture,
             onChanged: (v) => ref.read(captureProtectionProvider.notifier).set(v),
-          ),
+            ),
+          ]),
           if (risk != null && risk.isElevated)
             Padding(
               padding: const EdgeInsets.all(Space.md),
@@ -84,11 +94,13 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
               ),
             ),
           const SectionHeader(title: 'درباره'),
-          ListTile(
-            leading: Icon(FLucideIcons.info, color: p.gold),
-            title: const Text('هم‌نما'),
-            subtitle: Text(info == null ? '' : 'نسخهٔ ${Fa.digits(info.version)} (${Fa.digits(info.buildNumber)})'),
-          ),
+          group([
+            ListTile(
+              leading: Icon(FLucideIcons.info, color: p.textSecondary),
+              title: const Text('هم‌نما'),
+              subtitle: Text(info == null ? '' : 'نسخهٔ ${Fa.digits(info.version)} (${Fa.digits(info.buildNumber)})'),
+            ),
+          ]),
           const SizedBox(height: Space.xxl),
         ],
       ),

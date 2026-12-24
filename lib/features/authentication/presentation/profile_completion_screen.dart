@@ -88,7 +88,7 @@ class _ProfileCompletionScreenState extends ConsumerState<ProfileCompletionScree
                             width: 96,
                             height: 96,
                             padding: const EdgeInsets.all(2),
-                            decoration: BoxDecoration(shape: BoxShape.circle, gradient: p.brandGradient),
+                            decoration: BoxDecoration(shape: BoxShape.circle, color: p.primary.withValues(alpha: p.isDark ? .35 : .22)),
                             child: ClipOval(child: Image.memory(_avatar!.bytes!, fit: BoxFit.cover)),
                           )
                         : UserAvatar(user: preview, size: 96, ring: true),

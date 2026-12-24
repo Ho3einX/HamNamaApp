@@ -34,7 +34,7 @@ class SessionsScreen extends ConsumerWidget {
             return SurfaceCard(
               child: Row(
                 children: [
-                  Icon(icon, color: s.current ? p.gold : p.textSecondary),
+                  Icon(icon, color: s.current ? p.primary : p.textSecondary),
                   const SizedBox(width: Space.sm),
                   Expanded(
                     child: Column(

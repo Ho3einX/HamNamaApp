@@ -33,17 +33,15 @@ class ProfileScreen extends ConsumerWidget {
           children: [
             Container(
               padding: EdgeInsets.fromLTRB(Space.lg, MediaQuery.paddingOf(context).top + Space.lg, Space.lg, Space.lg),
-              decoration: BoxDecoration(
-                gradient: LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [p.primary.withValues(alpha: .28), p.background]),
-              ),
+
               child: Column(
                 children: [
-                  Hero(tag: 'me-avatar', child: UserAvatar(user: me?.profile, size: 96, ring: true)),
+                  Hero(tag: 'me-avatar', child: UserAvatar(user: me?.profile, size: 88)),
                   const SizedBox(height: Space.sm),
-                  Text(me?.profile?.displayName ?? '', style: context.text.headlineSmall),
-                  Text(Fa.digits(me?.phone ?? ''), style: context.text.bodyMedium, textDirection: TextDirection.ltr),
+                  Text(me?.profile?.displayName ?? '', style: context.text.titleLarge),
+                  Text(Fa.digits(me?.phone ?? ''), style: context.text.bodySmall?.copyWith(color: p.textMuted), textDirection: TextDirection.ltr),
                   const SizedBox(height: Space.sm),
-                  AppButton.outline(label: 'ویرایش پروفایل', icon: FLucideIcons.pencil, expand: false, height: 40, onPressed: () => context.push(Routes.editProfile)),
+                  AppButton.soft(label: 'ویرایش پروفایل', icon: FLucideIcons.pencil, expand: false, height: 40, onPressed: () => context.push(Routes.editProfile)),
                 ],
               ),
             ),
@@ -59,8 +57,8 @@ class ProfileScreen extends ConsumerWidget {
                       Container(
                         width: 46,
                         height: 46,
-                        decoration: BoxDecoration(gradient: m.isPaid ? p.brandGradient : null, color: m.isPaid ? null : p.surfaceHighest, shape: BoxShape.circle),
-                        child: Icon(m.isPaid ? FLucideIcons.crown : FLucideIcons.sparkles, color: Colors.white),
+                        decoration: BoxDecoration(color: m.isPaid ? p.primary : p.surfaceHighest, shape: BoxShape.circle),
+                        child: Icon(m.isPaid ? FLucideIcons.crown : FLucideIcons.sparkles, color: m.isPaid ? p.onPrimary : p.textSecondary, size: 20),
                       ),
                       const SizedBox(width: Space.sm),
                       Expanded(
@@ -81,15 +79,26 @@ class ProfileScreen extends ConsumerWidget {
                 ),
               ),
             ),
-            const SizedBox(height: Space.sm),
-            _Item(icon: FLucideIcons.heart, title: 'علاقه‌مندی‌ها', onTap: () => context.push(Routes.favorites)),
-            _Item(icon: FLucideIcons.receipt, title: 'پرداخت‌ها و سوابق اشتراک', onTap: () => context.push(Routes.payments)),
-            _Item(icon: FLucideIcons.monitorSmartphone, title: 'دستگاه‌ها و نشست‌ها', onTap: () => context.push(Routes.sessions)),
-            _Item(icon: FLucideIcons.settings, title: 'تنظیمات', onTap: () => context.push(Routes.settings)),
             const SizedBox(height: Space.md),
+            // one quiet grouped surface instead of separate rows/dividers
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: Space.md),
-              child: AppButton.outline(
+              child: SurfaceCard(
+                padding: const EdgeInsets.symmetric(vertical: Space.xxs),
+                child: Column(
+                  children: [
+                    _Item(icon: FLucideIcons.heart, title: 'علاقه‌مندی‌ها', onTap: () => context.push(Routes.favorites)),
+                    _Item(icon: FLucideIcons.receipt, title: 'پرداخت‌ها و سوابق اشتراک', onTap: () => context.push(Routes.payments)),
+                    _Item(icon: FLucideIcons.monitorSmartphone, title: 'دستگاه‌ها و نشست‌ها', onTap: () => context.push(Routes.sessions)),
+                    _Item(icon: FLucideIcons.settings, title: 'تنظیمات', onTap: () => context.push(Routes.settings)),
+                  ],
+                ),
+              ),
+            ),
+            const SizedBox(height: Space.lg),
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: Space.md),
+              child: AppButton.soft(
                 label: 'خروج از حساب',
                 icon: FLucideIcons.logOut,
                 onPressed: () async {
@@ -117,8 +126,13 @@ class _Item extends StatelessWidget {
   Widget build(BuildContext context) {
     final p = context.palette;
     return ListTile(
-      contentPadding: const EdgeInsets.symmetric(horizontal: Space.lg),
-      leading: Icon(icon, color: p.gold),
+      contentPadding: const EdgeInsets.symmetric(horizontal: Space.md),
+      leading: Container(
+        width: 36,
+        height: 36,
+        decoration: BoxDecoration(color: p.surfaceHigh, shape: BoxShape.circle),
+        child: Icon(icon, color: p.textSecondary, size: 18),
+      ),
       title: Text(title, style: context.text.titleSmall),
       trailing: Icon(FLucideIcons.chevronLeft, color: p.textMuted, size: 18),
       onTap: onTap,
