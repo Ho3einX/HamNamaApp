@@ -53,7 +53,7 @@ class HomeScreen extends ConsumerWidget {
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             Text(_greeting(), style: context.text.labelMedium),
-                            Text(me?.profile?.firstName ?? 'هم‌پرده', style: context.text.titleLarge, maxLines: 1, overflow: TextOverflow.ellipsis),
+                            Text(me?.profile?.firstName ?? 'هم‌نما', style: context.text.titleLarge, maxLines: 1, overflow: TextOverflow.ellipsis),
                           ],
                         ),
                       ),

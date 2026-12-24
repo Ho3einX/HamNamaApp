@@ -13,19 +13,19 @@ import 'dart:io';
 import 'package:dio/dio.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:hampardeh/core/errors/app_failure.dart';
-import 'package:hampardeh/core/network/api_client.dart';
-import 'package:hampardeh/core/network/token_store.dart';
-import 'package:hampardeh/core/network/transport_session.dart';
-import 'package:hampardeh/core/realtime/socket_client.dart';
-import 'package:hampardeh/core/services/installation_id.dart';
-import 'package:hampardeh/core/storage/encrypted_cache.dart';
-import 'package:hampardeh/core/storage/secure_store.dart';
-import 'package:hampardeh/features/authentication/data/auth_repository.dart';
-import 'package:hampardeh/features/movies/data/movies_repository.dart';
-import 'package:hampardeh/features/rooms/data/rooms_repository.dart';
-import 'package:hampardeh/features/rooms/domain/models.dart';
-import 'package:hampardeh/shared/models/json.dart';
+import 'package:hamnama/core/errors/app_failure.dart';
+import 'package:hamnama/core/network/api_client.dart';
+import 'package:hamnama/core/network/token_store.dart';
+import 'package:hamnama/core/network/transport_session.dart';
+import 'package:hamnama/core/realtime/socket_client.dart';
+import 'package:hamnama/core/services/installation_id.dart';
+import 'package:hamnama/core/storage/encrypted_cache.dart';
+import 'package:hamnama/core/storage/secure_store.dart';
+import 'package:hamnama/features/authentication/data/auth_repository.dart';
+import 'package:hamnama/features/movies/data/movies_repository.dart';
+import 'package:hamnama/features/rooms/data/rooms_repository.dart';
+import 'package:hamnama/features/rooms/domain/models.dart';
+import 'package:hamnama/shared/models/json.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 
 final base = Platform.environment['HAMNMA_E2E_URL'];
@@ -106,7 +106,7 @@ void main() {
 
   setUpAll(() async {
     FlutterSecureStorage.setMockInitialValues({});
-    PackageInfo.setMockInitialValues(appName: 'هم‌پرده', packageName: 'ir.hampardeh.hampardeh', version: '1.0.0', buildNumber: '1', buildSignature: '');
+    PackageInfo.setMockInitialValues(appName: 'هم‌نما', packageName: 'ir.hamnama.app', version: '1.0.0', buildNumber: '1', buildSignature: '');
     final r = await Dio(BaseOptions(baseUrl: base!)).get<Map<String, dynamic>>('/crypto/public-key');
     pin = (r.data!['data'] as Map)['sha256'] as String;
   });

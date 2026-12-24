@@ -12,7 +12,15 @@ import '../../core/services/providers.dart';
 import '../../core/widgets/avatar.dart';
 import '../../core/widgets/feedback.dart';
 
-final avatarPresetsProvider = FutureProvider<List<String>>((ref) => ref.watch(authRepositoryProvider).avatarPresets());
+/// Presets come from the server; the same 16 artworks ship with the app, so the picker still works if the list
+/// cannot be fetched (e.g. an older backend that requires a completed profile for this route).
+final avatarPresetsProvider = FutureProvider<List<String>>((ref) async {
+  try {
+    final list = await ref.watch(authRepositoryProvider).avatarPresets();
+    if (list.isNotEmpty) return list;
+  } on Object catch (_) {}
+  return [for (var i = 1; i <= 16; i++) 'preset-${i.toString().padLeft(2, '0')}'];
+});
 
 /// Selected avatar: a server preset id, or a custom image (sent to the server, which re-encodes and encrypts it).
 class AvatarChoice {

@@ -65,7 +65,7 @@ class _PhoneScreenState extends ConsumerState<PhoneScreen> {
     };
     return AuthLayout(
       leading: const SizedBox.shrink(),
-      title: 'ورود به هم‌پرده',
+      title: 'ورود به هم‌نما',
       subtitle: 'شماره موبایلت را وارد کن تا کد تأیید برایت پیامک شود.',
       action: AppButton(label: 'دریافت کد', icon: FLucideIcons.messageSquareText, loading: _busy, onPressed: _submit),
       child: Column(
@@ -99,7 +99,7 @@ class _PhoneScreenState extends ConsumerState<PhoneScreen> {
             ),
           ),
           const SizedBox(height: Space.md),
-          Text('با ورود، قوانین و حریم خصوصی هم‌پرده را می‌پذیری.', style: context.text.bodySmall),
+          Text('با ورود، قوانین و حریم خصوصی هم‌نما را می‌پذیری.', style: context.text.bodySmall),
         ],
       ),
     );

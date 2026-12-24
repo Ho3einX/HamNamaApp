@@ -11,12 +11,12 @@ val keyProps = Properties().apply {
     val f = rootProject.file("key.properties")
     if (f.exists()) f.inputStream().use { load(it) }
 }
-val deepLinkHost: String = (project.findProperty("DEEP_LINK_HOST") as String?) ?: "hampardeh.ir"
+val deepLinkHost: String = (project.findProperty("DEEP_LINK_HOST") as String?) ?: "hamnama.ir"
 // SHA-256 (hex, upper case, no colons) of the release signing certificate, checked at runtime by SecurityChecks.
 val expectedSignature: String = (keyProps["expectedSignatureSha256"] as String?) ?: ""
 
 android {
-    namespace = "ir.hampardeh.hampardeh"
+    namespace = "ir.hamnama.app"
     compileSdk = flutter.compileSdkVersion
     ndkVersion = flutter.ndkVersion
 
@@ -30,7 +30,7 @@ android {
     }
 
     defaultConfig {
-        applicationId = "ir.hampardeh.hampardeh"
+        applicationId = "ir.hamnama.app"
         minSdk = maxOf(24, flutter.minSdkVersion)
         targetSdk = flutter.targetSdkVersion
         versionCode = flutter.versionCode

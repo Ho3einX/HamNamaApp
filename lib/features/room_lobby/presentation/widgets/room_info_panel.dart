@@ -121,7 +121,7 @@ class _RoomInfoPanelState extends ConsumerState<RoomInfoPanel> {
                             ? null
                             : () => _guard(() async {
                                 final l = await _ensureLink();
-                                await SharePlus.instance.share(ShareParams(text: 'بیا با هم «${room.name}» را در هم‌پرده ببینیم:\n$l', subject: 'دعوت به هم‌پرده'));
+                                await SharePlus.instance.share(ShareParams(text: 'بیا با هم «${room.name}» را در هم‌نما ببینیم:\n$l', subject: 'دعوت به هم‌نما'));
                               }),
                       ),
                     ),

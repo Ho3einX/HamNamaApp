@@ -47,8 +47,8 @@ class DeviceRisk {
 
 class DeviceSecurity {
   DeviceSecurity({MethodChannel? channel, EventChannel? captureEvents})
-    : _ch = channel ?? const MethodChannel('ir.hampardeh/security'),
-      _capture = captureEvents ?? const EventChannel('ir.hampardeh/capture');
+    : _ch = channel ?? const MethodChannel('ir.hamnama/security'),
+      _capture = captureEvents ?? const EventChannel('ir.hamnama/capture');
 
   final MethodChannel _ch;
   final EventChannel _capture;

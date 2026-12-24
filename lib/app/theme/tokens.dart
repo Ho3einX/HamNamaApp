@@ -1,6 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
-/// Design tokens of هم‌پرده. Every color used by widgets comes from here (never hard-coded in screens).
+/// Design tokens of هم‌نما. Every color used by widgets comes from here (never hard-coded in screens).
 @immutable
 class AppPalette extends ThemeExtension<AppPalette> {
   const AppPalette({
@@ -65,6 +65,14 @@ class AppPalette extends ThemeExtension<AppPalette> {
     end: Alignment.bottomCenter,
     colors: [Colors.transparent, background.withValues(alpha: .35), background.withValues(alpha: .92), background],
     stops: const [0, .45, .82, 1],
+  );
+
+  /// Dark cinematic scrim for text over artwork, identical in both themes (white text stays legible on light).
+  LinearGradient get cinemaScrim => const LinearGradient(
+    begin: Alignment.topCenter,
+    end: Alignment.bottomCenter,
+    colors: [Color(0x00000000), Color(0x59000000), Color(0xD1000000)],
+    stops: [0, .42, 1],
   );
 
   static const dark = AppPalette(

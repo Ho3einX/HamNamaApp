@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:hampardeh/core/utils/format.dart';
-import 'package:hampardeh/features/video_player/domain/subtitle_style.dart';
+import 'package:hamnama/core/utils/format.dart';
+import 'package:hamnama/features/video_player/domain/subtitle_style.dart';
 
 void main() {
   test('phone normalisation accepts common Iranian formats and Persian digits', () {

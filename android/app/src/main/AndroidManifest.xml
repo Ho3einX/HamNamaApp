@@ -4,7 +4,7 @@
     <uses-permission android:name="android.permission.WAKE_LOCK" />
 
     <application
-        android:label="هم‌پرده"
+        android:label="هم‌نما"
         android:name="${applicationName}"
         android:icon="@mipmap/ic_launcher"
         android:allowBackup="false"
@@ -39,12 +39,12 @@
                 <category android:name="android.intent.category.BROWSABLE" />
                 <data android:scheme="https" android:host="${deepLinkHost}" android:pathPrefix="/room/" />
             </intent-filter>
-            <!-- Custom scheme fallback: hampardeh://room/<token> -->
+            <!-- Custom scheme fallback: hamnama://room/<token> -->
             <intent-filter>
                 <action android:name="android.intent.action.VIEW" />
                 <category android:name="android.intent.category.DEFAULT" />
                 <category android:name="android.intent.category.BROWSABLE" />
-                <data android:scheme="hampardeh" android:host="room" />
+                <data android:scheme="hamnama" android:host="room" />
             </intent-filter>
         </activity>
         <meta-data

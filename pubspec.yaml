@@ -1,5 +1,5 @@
-name: hampardeh
-description: "هم‌پرده — تماشای گروهی فیلم و سریال (Flutter client for HamNmaBackend)."
+name: hamnama
+description: "هم‌نما — تماشای گروهی فیلم و سریال (Flutter client for HamNmaBackend)."
 publish_to: 'none'
 version: 1.0.0+1
 
@@ -41,6 +41,7 @@ dev_dependencies:
     sdk: flutter
   flutter_lints: ^6.0.0
   mocktail: ^1.0.4
+  shared_preferences_platform_interface: ^2.4.1
 
 flutter:
   uses-material-design: true

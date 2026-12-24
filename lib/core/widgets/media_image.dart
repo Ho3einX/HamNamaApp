@@ -15,6 +15,10 @@ class MediaImage extends StatelessWidget {
   final double? aspectRatio;
   final String? semanticLabel;
 
+  /// Test-only hook (screenshot rendering, golden tests): resolves catalog URLs to local images. Never set in the app.
+  @visibleForTesting
+  static ImageProvider? Function(String url)? debugImageOverride;
+
   @override
   Widget build(BuildContext context) {
     final p = context.palette;
@@ -24,6 +28,8 @@ class MediaImage extends StatelessWidget {
         final dpr = MediaQuery.devicePixelRatioOf(context);
         final w = c.maxWidth.isFinite ? (c.maxWidth * dpr).round() : null;
         if (!ok) return _fallback(p);
+        final override = debugImageOverride?.call(url);
+        if (override != null) return Image(image: override, fit: fit, errorBuilder: (_, _, _) => _fallback(p));
         return CachedNetworkImage(
           imageUrl: url,
           fit: fit,

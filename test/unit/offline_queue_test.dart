@@ -2,11 +2,11 @@ import 'dart:io';
 
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:hampardeh/core/errors/app_failure.dart';
-import 'package:hampardeh/core/network/api_client.dart';
-import 'package:hampardeh/core/network/offline_queue.dart';
-import 'package:hampardeh/core/storage/encrypted_cache.dart';
-import 'package:hampardeh/core/storage/secure_store.dart';
+import 'package:hamnama/core/errors/app_failure.dart';
+import 'package:hamnama/core/network/api_client.dart';
+import 'package:hamnama/core/network/offline_queue.dart';
+import 'package:hamnama/core/storage/encrypted_cache.dart';
+import 'package:hamnama/core/storage/secure_store.dart';
 import 'package:mocktail/mocktail.dart';
 
 class MockApi extends Mock implements ApiClient {}

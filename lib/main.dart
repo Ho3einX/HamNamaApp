@@ -25,5 +25,5 @@ Future<void> main() async {
     ErrorWidget.builder = (_) => const SizedBox.shrink();
   }
 
-  runApp(ProviderScope(overrides: [preferencesProvider.overrideWithValue(prefs)], child: const HampardehApp()));
+  runApp(ProviderScope(overrides: [preferencesProvider.overrideWithValue(prefs)], child: const HamnamaApp()));
 }

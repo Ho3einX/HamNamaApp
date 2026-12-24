@@ -1,8 +1,10 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../../../core/services/providers.dart';
 import '../../../core/storage/preferences.dart';
 import '../domain/subtitle_style.dart';
+import 'room_player.dart';
 
 class SubtitleStyleController extends Notifier<SubtitleStyle> {
   @override
@@ -28,3 +30,9 @@ class CaptureProtection extends Notifier<bool> {
 }
 
 final captureProtectionProvider = NotifierProvider<CaptureProtection, bool>(CaptureProtection.new);
+
+/// Builds the room's video surface. The app always uses [RoomPlayer]; tests and screenshot rendering (no native
+/// libmpv available) substitute a still preview.
+final roomPlayerBuilderProvider = Provider<Widget Function(bool fullscreen, VoidCallback onToggleFullscreen)>(
+  (ref) => (fullscreen, toggle) => RoomPlayer(fullscreen: fullscreen, onToggleFullscreen: toggle),
+);

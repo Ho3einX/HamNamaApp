@@ -13,13 +13,13 @@ import UIKit
 
   func didInitializeImplicitFlutterEngine(_ engineBridge: FlutterImplicitEngineBridge) {
     GeneratedPluginRegistrant.register(with: engineBridge.pluginRegistry)
-    if let registrar = engineBridge.pluginRegistry.registrar(forPlugin: "HampardehSecurityPlugin") {
+    if let registrar = engineBridge.pluginRegistry.registrar(forPlugin: "HamnamaSecurityPlugin") {
       SecurityPlugin.register(with: registrar)
     }
   }
 }
 
-/// Method channel `ir.hampardeh/security` + event channel `ir.hampardeh/capture`.
+/// Method channel `ir.hamnama/security` + event channel `ir.hamnama/capture`.
 ///
 /// iOS offers no API to block screenshots or recordings. What is possible: detect recording / AirPlay mirroring
 /// (`UIScreen.isCaptured`) and hide protected content while it is active, and observe screenshot notifications.
@@ -29,9 +29,9 @@ final class SecurityPlugin: NSObject, FlutterPlugin, FlutterStreamHandler {
 
   static func register(with registrar: FlutterPluginRegistrar) {
     let instance = SecurityPlugin()
-    let channel = FlutterMethodChannel(name: "ir.hampardeh/security", binaryMessenger: registrar.messenger())
+    let channel = FlutterMethodChannel(name: "ir.hamnama/security", binaryMessenger: registrar.messenger())
     registrar.addMethodCallDelegate(instance, channel: channel)
-    let events = FlutterEventChannel(name: "ir.hampardeh/capture", binaryMessenger: registrar.messenger())
+    let events = FlutterEventChannel(name: "ir.hamnama/capture", binaryMessenger: registrar.messenger())
     events.setStreamHandler(instance)
   }
 
@@ -103,7 +103,7 @@ enum SecurityChecks {
       ]
       if paths.contains(where: { FileManager.default.fileExists(atPath: $0) }) { return true }
       // sandbox escape test: a normal app cannot write outside its container
-      let probe = "/private/hampardeh_jb_probe.txt"
+      let probe = "/private/hamnama_jb_probe.txt"
       if (try? "x".write(toFile: probe, atomically: true, encoding: .utf8)) != nil {
         try? FileManager.default.removeItem(atPath: probe)
         return true
@@ -152,7 +152,7 @@ enum SecurityChecks {
     #else
       let hasProfile = Bundle.main.path(forResource: "embedded", ofType: "mobileprovision") != nil
       let isTestFlight = Bundle.main.appStoreReceiptURL?.lastPathComponent == "sandboxReceipt"
-      return hasProfile && !isTestFlight && Bundle.main.bundleIdentifier != "ir.hampardeh.hampardeh"
+      return hasProfile && !isTestFlight && Bundle.main.bundleIdentifier != "ir.hamnama.app"
     #endif
   }
 }

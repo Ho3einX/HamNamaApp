@@ -7,7 +7,7 @@ import '../config/app_config.dart';
 
 /// Parses invitation links. Accepted forms:
 ///  * `https://<DEEP_LINK_HOST>/room/<token>` (Android App Links / iOS Universal Links)
-///  * `hampardeh://room/<token>` (custom-scheme fallback)
+///  * `hamnama://room/<token>` (custom-scheme fallback)
 /// Possession of a link only lets the signed-in user *request* to join; the backend validates everything.
 abstract final class InviteLinks {
   static final _token = RegExp(r'^[A-Za-z0-9_-]{20,64}$');

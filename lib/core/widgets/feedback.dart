@@ -6,7 +6,7 @@ import '../../app/theme/tokens.dart';
 import '../errors/app_failure.dart';
 import 'buttons.dart';
 
-/// Illustrations shipped in assets/illustrations (custom SVGs drawn for هم‌پرده).
+/// Illustrations shipped in assets/illustrations (custom SVGs drawn for هم‌نما).
 abstract final class Illustrations {
   static const emptyRooms = 'assets/illustrations/empty_rooms.svg';
   static const noResults = 'assets/illustrations/no_results.svg';

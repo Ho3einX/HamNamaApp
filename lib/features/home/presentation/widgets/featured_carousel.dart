@@ -120,7 +120,7 @@ class _FeaturedCard extends ConsumerWidget {
                 offset: Offset(parallax * 40, 0),
                 child: Transform.scale(scale: 1.12, child: Hero(tag: tag, child: MediaImage(url: item.poster, radius: BorderRadius.zero))),
               ),
-              DecoratedBox(decoration: BoxDecoration(gradient: p.posterScrim)),
+              DecoratedBox(decoration: BoxDecoration(gradient: p.cinemaScrim)),
               PositionedDirectional(
                 start: Space.lg,
                 end: Space.lg,

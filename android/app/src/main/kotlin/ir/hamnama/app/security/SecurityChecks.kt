@@ -1,11 +1,11 @@
-package ir.hampardeh.hampardeh.security
+package ir.hamnama.app.security
 
 import android.content.Context
 import android.content.pm.ApplicationInfo
 import android.content.pm.PackageManager
 import android.os.Build
 import android.os.Debug
-import ir.hampardeh.hampardeh.BuildConfig
+import ir.hamnama.app.BuildConfig
 import java.io.File
 import java.security.MessageDigest
 

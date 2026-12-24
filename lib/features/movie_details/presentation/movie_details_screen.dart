@@ -115,15 +115,26 @@ class _BodyState extends ConsumerState<_Body> {
               fit: StackFit.expand,
               children: [
                 Hero(tag: widget.heroTag ?? 'poster-detail-${d.id}', child: MediaImage(url: d.backdrop.isEmpty ? d.poster : d.backdrop, radius: BorderRadius.zero)),
-                DecoratedBox(decoration: BoxDecoration(gradient: p.posterScrim)),
+                DecoratedBox(decoration: BoxDecoration(gradient: p.isDark ? p.posterScrim : p.cinemaScrim)),
+                if (!p.isDark)
+                  // soft hand-off from the dark hero into the light page
+                  Positioned(
+                    left: 0,
+                    right: 0,
+                    bottom: -1,
+                    height: 18,
+                    child: DecoratedBox(
+                      decoration: BoxDecoration(gradient: LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [p.background.withValues(alpha: 0), p.background])),
+                    ),
+                  ),
                 PositionedDirectional(
                   start: Space.md,
                   end: Space.md,
-                  bottom: Space.md,
+                  bottom: p.isDark ? Space.md : Space.lg,
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text(d.title, style: context.text.displayMedium?.copyWith(color: p.isDark ? null : Colors.white), maxLines: 3, overflow: TextOverflow.ellipsis),
+                      Text(d.title, style: context.text.displayMedium?.copyWith(color: Colors.white), maxLines: 3, overflow: TextOverflow.ellipsis),
                       if (d.originalTitle.isNotEmpty && d.originalTitle != d.title)
                         Text(d.originalTitle, style: context.text.bodyMedium?.copyWith(color: Colors.white70), textDirection: TextDirection.ltr),
                       const SizedBox(height: Space.xs),

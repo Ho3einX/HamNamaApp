@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:hampardeh/core/config/app_config.dart';
-import 'package:hampardeh/core/services/deep_links.dart';
+import 'package:hamnama/core/config/app_config.dart';
+import 'package:hamnama/core/services/deep_links.dart';
 
 void main() {
   const t = 'AbCdEfGhIjKlMnOpQrStUvWxYz012345';
@@ -11,7 +11,7 @@ void main() {
   });
 
   test('parses the custom scheme fallback', () {
-    expect(InviteLinks.tokenFrom(Uri.parse('hampardeh://room/$t')), t);
+    expect(InviteLinks.tokenFrom(Uri.parse('hamnama://room/$t')), t);
   });
 
   test('rejects other hosts, schemes, paths and malformed tokens', () {
@@ -20,7 +20,7 @@ void main() {
     expect(InviteLinks.tokenFrom(Uri.parse('https://${AppConfig.deepLinkHost}/rooms/$t')), isNull);
     expect(InviteLinks.tokenFrom(Uri.parse('https://${AppConfig.deepLinkHost}/room/short')), isNull);
     expect(InviteLinks.tokenFrom(Uri.parse('https://${AppConfig.deepLinkHost}/room/$t/extra')), isNull);
-    expect(InviteLinks.tokenFrom(Uri.parse('hampardeh://room/<script>')), isNull);
+    expect(InviteLinks.tokenFrom(Uri.parse('hamnama://room/<script>')), isNull);
   });
 
   test('invite link format', () {

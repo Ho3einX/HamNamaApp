@@ -48,7 +48,7 @@ class _SplashScreenState extends State<SplashScreen> with SingleTickerProviderSt
               children: [
                 ScaleTransition(
                   scale: Tween(begin: .6, end: 1.0).animate(scale),
-                  child: FadeTransition(opacity: fade, child: SvgPicture.asset('assets/brand/mark.svg', width: 132, height: 132, semanticsLabel: 'هم‌پرده')),
+                  child: FadeTransition(opacity: fade, child: SvgPicture.asset('assets/brand/mark.svg', width: 132, height: 132, semanticsLabel: 'هم‌نما')),
                 ),
                 const SizedBox(height: Space.lg),
                 FadeTransition(
@@ -57,7 +57,7 @@ class _SplashScreenState extends State<SplashScreen> with SingleTickerProviderSt
                     position: Tween(begin: const Offset(0, .4), end: Offset.zero).animate(title),
                     child: Column(
                       children: [
-                        Text('هم‌پرده', style: context.text.displayMedium),
+                        Text('هم‌نما', style: context.text.displayMedium),
                         const SizedBox(height: Space.xxs),
                         Text('با هم ببینیم، هم‌زمان', style: context.text.bodyMedium?.copyWith(color: p.gold)),
                       ],

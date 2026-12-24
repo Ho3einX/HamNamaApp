@@ -122,7 +122,7 @@ class _ProfileCompletionScreenState extends ConsumerState<ProfileCompletionScree
               const SizedBox(height: Space.xs),
               Text('تصویر شخصی رمزنگاری‌شده روی سرور نگهداری می‌شود.', style: context.text.bodySmall),
               const SizedBox(height: Space.xl),
-              AppButton(label: 'ورود به هم‌پرده', loading: _busy, onPressed: _submit),
+              AppButton(label: 'ورود به هم‌نما', loading: _busy, onPressed: _submit),
             ],
           ),
         ),

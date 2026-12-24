@@ -3,7 +3,7 @@
     "relation": ["delegate_permission/common.handle_all_urls"],
     "target": {
       "namespace": "android_app",
-      "package_name": "ir.hampardeh.hampardeh",
+      "package_name": "ir.hamnama.app",
       "sha256_cert_fingerprints": ["AA:BB:...:FF"]
     }
   }

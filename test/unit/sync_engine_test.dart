@@ -1,7 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:hampardeh/features/rooms/domain/models.dart';
-import 'package:hampardeh/features/video_player/domain/clock_sync.dart';
-import 'package:hampardeh/features/video_player/domain/sync_engine.dart';
+import 'package:hamnama/features/rooms/domain/models.dart';
+import 'package:hamnama/features/video_player/domain/clock_sync.dart';
+import 'package:hamnama/features/video_player/domain/sync_engine.dart';
 
 PlaybackSnapshot snap({String status = 'playing', int pos = 10000, int anchor = 1000000, int version = 5, double rate = 1, int? dur}) =>
     PlaybackSnapshot.fromJson({

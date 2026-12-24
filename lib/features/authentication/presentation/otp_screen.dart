@@ -186,8 +186,10 @@ class _OtpBoxes extends StatelessWidget {
             child: Semantics(
               label: 'کد تأیید',
               value: controller.text,
-              child: LayoutBuilder(
-                builder: (context, c) {
+              // No LayoutBuilder here: the auth layout measures intrinsic height, which LayoutBuilder can't provide.
+              child: Builder(
+                builder: (context) {
+                  final c = BoxConstraints(maxWidth: MediaQuery.sizeOf(context).width - Space.lg * 2);
                   final box = ((c.maxWidth - Space.xs * (OtpScreen.length - 1)) / OtpScreen.length).clamp(40.0, 60.0);
                   return ListenableBuilder(
                     listenable: Listenable.merge([controller, focus]),

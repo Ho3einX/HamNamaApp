@@ -1,8 +1,8 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:hampardeh/features/movies/domain/models.dart';
-import 'package:hampardeh/features/rooms/domain/models.dart';
-import 'package:hampardeh/features/subscriptions/domain/models.dart';
-import 'package:hampardeh/shared/models/json.dart';
+import 'package:hamnama/features/movies/domain/models.dart';
+import 'package:hamnama/features/rooms/domain/models.dart';
+import 'package:hamnama/features/subscriptions/domain/models.dart';
+import 'package:hamnama/shared/models/json.dart';
 
 void main() {
   test('movie details: series with seasons/episodes/variants and user/community blocks', () {

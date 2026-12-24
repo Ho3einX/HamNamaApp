@@ -1,7 +1,7 @@
 /// Build-time configuration. Nothing environment-specific is hard-coded in source:
 /// every value comes from `--dart-define` / `--dart-define-from-file=config/<env>.json`.
 abstract final class AppConfig {
-  /// Backend base URL, e.g. `https://api.hampardeh.ir`. Must be https in release builds.
+  /// Backend base URL, e.g. `https://api.hamnama.ir`. Must be https in release builds.
   static const apiBaseUrl = String.fromEnvironment('API_BASE_URL', defaultValue: 'http://10.0.2.2:3000');
 
   /// Base64 SHA-256 of the backend's RSA public key (SPKI DER), printed by `npm run keys:generate`.
@@ -13,10 +13,10 @@ abstract final class AppConfig {
   static const tlsPins = String.fromEnvironment('TLS_PINS');
 
   /// Host used for invitation links (Android App Links / iOS Universal Links): `https://<host>/room/<token>`
-  static const deepLinkHost = String.fromEnvironment('DEEP_LINK_HOST', defaultValue: 'hampardeh.ir');
+  static const deepLinkHost = String.fromEnvironment('DEEP_LINK_HOST', defaultValue: 'hamnama.ir');
 
-  /// Custom scheme fallback: `hampardeh://room/<token>`
-  static const deepLinkScheme = 'hampardeh';
+  /// Custom scheme fallback: `hamnama://room/<token>`
+  static const deepLinkScheme = 'hamnama';
 
   /// Release builds refuse plain HTTP unless this is explicitly set (for staging on a LAN only).
   static const allowInsecureHttp = bool.fromEnvironment('ALLOW_INSECURE_HTTP');

@@ -86,7 +86,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
           const SectionHeader(title: 'درباره'),
           ListTile(
             leading: Icon(FLucideIcons.info, color: p.gold),
-            title: const Text('هم‌پرده'),
+            title: const Text('هم‌نما'),
             subtitle: Text(info == null ? '' : 'نسخهٔ ${Fa.digits(info.version)} (${Fa.digits(info.buildNumber)})'),
           ),
           const SizedBox(height: Space.xxl),

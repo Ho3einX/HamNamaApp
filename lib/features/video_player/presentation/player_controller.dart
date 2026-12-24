@@ -28,7 +28,7 @@ class PlayerController {
 
   final MediaRepository _media;
   final Player player = Player(
-    configuration: const PlayerConfiguration(title: 'هم‌پرده', bufferSize: 48 * 1024 * 1024, logLevel: MPVLogLevel.warn),
+    configuration: const PlayerConfiguration(title: 'هم‌نما', bufferSize: 48 * 1024 * 1024, logLevel: MPVLogLevel.warn),
   );
   late final VideoController video = VideoController(
     player,
@@ -60,7 +60,7 @@ class PlayerController {
       final src = await _media.source(mediaId, force: force);
       if (_disposed || _mediaId != mediaId) return;
       await player.open(
-        Media(src.url, httpHeaders: const {'User-Agent': 'Hampardeh/1.0'}, start: Duration(milliseconds: startMs)),
+        Media(src.url, httpHeaders: const {'User-Agent': 'Hamnama/1.0'}, start: Duration(milliseconds: startMs)),
         play: false,
       );
       phase.value = PlayerPhase.ready;

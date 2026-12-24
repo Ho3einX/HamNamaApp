@@ -1,4 +1,4 @@
-package ir.hampardeh.hampardeh.security
+package ir.hamnama.app.security
 
 import android.app.Activity
 import android.os.Handler
@@ -10,18 +10,18 @@ import io.flutter.plugin.common.MethodChannel
 import java.util.concurrent.Executors
 
 /**
- * Method channel `ir.hampardeh/security`:
+ * Method channel `ir.hamnama/security`:
  *  - assess      -> { signals: [String], signatureOk: Boolean }   (runs off the UI thread)
  *  - setSecure   -> toggles FLAG_SECURE on the activity window (screenshots, recording, recents thumbnail)
  *  - isCaptured  -> always false on Android (FLAG_SECURE already blocks capture of the window)
- * Event channel `ir.hampardeh/capture` exists for API parity with iOS and never emits on Android.
+ * Event channel `ir.hamnama/capture` exists for API parity with iOS and never emits on Android.
  */
 class SecurityPlugin(private val activity: Activity) {
     private val io = Executors.newSingleThreadExecutor()
     private val main = Handler(Looper.getMainLooper())
 
     fun register(messenger: BinaryMessenger) {
-        MethodChannel(messenger, "ir.hampardeh/security").setMethodCallHandler { call, result ->
+        MethodChannel(messenger, "ir.hamnama/security").setMethodCallHandler { call, result ->
             when (call.method) {
                 "assess" -> io.execute {
                     val r = try {
@@ -43,7 +43,7 @@ class SecurityPlugin(private val activity: Activity) {
                 else -> result.notImplemented()
             }
         }
-        EventChannel(messenger, "ir.hampardeh/capture").setStreamHandler(object : EventChannel.StreamHandler {
+        EventChannel(messenger, "ir.hamnama/capture").setStreamHandler(object : EventChannel.StreamHandler {
             override fun onListen(arguments: Any?, events: EventChannel.EventSink?) {}
             override fun onCancel(arguments: Any?) {}
         })

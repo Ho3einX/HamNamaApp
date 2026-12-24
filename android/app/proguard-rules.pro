@@ -5,5 +5,5 @@
 -keep class com.alexmercerind.** { *; }
 -keep class media.kit.** { *; }
 # Our method channel plugin is referenced from Dart by channel name only
--keep class ir.hampardeh.hampardeh.security.** { *; }
+-keep class ir.hamnama.app.security.** { *; }
 -dontwarn com.google.errorprone.annotations.**

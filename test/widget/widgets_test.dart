@@ -1,12 +1,12 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:forui/forui.dart';
-import 'package:hampardeh/app/theme/app_theme.dart';
-import 'package:hampardeh/app/theme/tokens.dart';
-import 'package:hampardeh/core/widgets/buttons.dart';
-import 'package:hampardeh/core/widgets/feedback.dart';
-import 'package:hampardeh/features/movies/domain/models.dart';
-import 'package:hampardeh/features/movies/presentation/widgets/poster_card.dart';
-import 'package:hampardeh/features/video_player/presentation/widgets/seek_bar.dart';
+import 'package:hamnama/app/theme/app_theme.dart';
+import 'package:hamnama/app/theme/tokens.dart';
+import 'package:hamnama/core/widgets/buttons.dart';
+import 'package:hamnama/core/widgets/feedback.dart';
+import 'package:hamnama/features/movies/domain/models.dart';
+import 'package:hamnama/features/movies/presentation/widgets/poster_card.dart';
+import 'package:hamnama/features/video_player/presentation/widgets/seek_bar.dart';
 import 'package:material_ui/material_ui.dart';
 
 Widget host(Widget child, {AppPalette palette = AppPalette.dark, Size size = const Size(360, 740)}) => MediaQuery(

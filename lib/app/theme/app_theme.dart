@@ -49,7 +49,7 @@ abstract final class AppTheme {
       borderRadius: radius,
       shadow: const [BoxShadow(color: Color(0x33000000), blurRadius: 18, offset: Offset(0, 8))],
     );
-    return FThemeData(colors: colors, touch: true, typography: typography, style: style, debugLabel: 'Hampardeh ${p.brightness.name}');
+    return FThemeData(colors: colors, touch: true, typography: typography, style: style, debugLabel: 'Hamnama ${p.brightness.name}');
   }
 
   static ThemeData material(AppPalette p) {

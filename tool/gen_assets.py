@@ -1,4 +1,4 @@
-"""Generates the vector assets of هم‌پرده (brand mark, illustrations, preset avatars).
+"""Generates the vector assets of هم‌نما (brand mark, illustrations, preset avatars).
 Run: python3 tool/gen_assets.py  (then tool/gen_icons.sh renders PNG launcher icons)."""
 import math, os, random
 

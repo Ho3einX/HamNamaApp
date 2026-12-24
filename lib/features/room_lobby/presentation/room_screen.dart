@@ -9,6 +9,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../../app/router/router.dart';
 import '../../../app/theme/tokens.dart';
 import '../../../core/realtime/socket_client.dart';
+import '../../../core/security/device_security.dart';
 import '../../../core/services/providers.dart';
 import '../../../core/widgets/buttons.dart';
 import '../../../core/widgets/feedback.dart';
@@ -17,7 +18,6 @@ import '../../chat/presentation/chat_panel.dart';
 import '../../playlist/presentation/playlist_panel.dart';
 import '../../rooms/presentation/room_controller.dart';
 import '../../video_player/presentation/player_providers.dart';
-import '../../video_player/presentation/room_player.dart';
 import 'widgets/members_panel.dart';
 import 'widgets/room_info_panel.dart';
 
@@ -39,6 +39,8 @@ class _RoomScreenState extends ConsumerState<RoomScreen> with SingleTickerProvid
   bool _sideChat = false;
   bool _captured = false;
   StreamSubscription<bool>? _captureSub;
+  // kept for dispose(), where ref may no longer be used
+  late final DeviceSecurity _security = ref.read(deviceSecurityProvider);
 
   @override
   void initState() {
@@ -49,11 +51,12 @@ class _RoomScreenState extends ConsumerState<RoomScreen> with SingleTickerProvid
       if (chat.visible) chat.markRead();
     });
     ref.read(chatControllerProvider.notifier).visible = true;
+    _security; // resolve while ref is usable
     unawaited(_applyCaptureProtection());
   }
 
   Future<void> _applyCaptureProtection() async {
-    final sec = ref.read(deviceSecurityProvider);
+    final sec = _security;
     final on = ref.read(captureProtectionProvider);
     await sec.setSecure(on);
     if (on) {
@@ -68,7 +71,7 @@ class _RoomScreenState extends ConsumerState<RoomScreen> with SingleTickerProvid
   @override
   void dispose() {
     _captureSub?.cancel();
-    unawaited(ref.read(deviceSecurityProvider).setSecure(false));
+    unawaited(_security.setSecure(false));
     _exitFullscreen(updateState: false);
     _tabs.dispose();
     super.dispose();
@@ -115,7 +118,7 @@ class _RoomScreenState extends ConsumerState<RoomScreen> with SingleTickerProvid
       key: _playerKey,
       child: risk != null && risk.isCritical
           ? const _Blocked()
-          : RoomPlayer(fullscreen: _fullscreen, onToggleFullscreen: _toggleFullscreen),
+          : ref.watch(roomPlayerBuilderProvider)(_fullscreen, _toggleFullscreen),
     );
     if (_captured) {
       player = Stack(

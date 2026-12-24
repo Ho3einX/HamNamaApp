@@ -3,16 +3,16 @@ import 'dart:io';
 import 'dart:typed_data';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:hampardeh/core/security/transport_crypto.dart';
+import 'package:hamnama/core/security/transport_crypto.dart';
 
 void main() {
   final key = TransportCrypto.randomBytes(32);
 
   group('AES-256-GCM envelopes', () {
     test('round-trip with matching AAD', () {
-      final blob = TransportCrypto.seal(key, Uint8List.fromList(utf8.encode('سلام هم‌پرده')), 'POST /rooms|1|n|kid');
-      expect(blob.length, 12 + 16 + utf8.encode('سلام هم‌پرده').length);
-      expect(utf8.decode(TransportCrypto.open(key, blob, 'POST /rooms|1|n|kid')), 'سلام هم‌پرده');
+      final blob = TransportCrypto.seal(key, Uint8List.fromList(utf8.encode('سلام هم‌نما')), 'POST /rooms|1|n|kid');
+      expect(blob.length, 12 + 16 + utf8.encode('سلام هم‌نما').length);
+      expect(utf8.decode(TransportCrypto.open(key, blob, 'POST /rooms|1|n|kid')), 'سلام هم‌نما');
     });
 
     test('fresh IV every time (no ciphertext reuse)', () {

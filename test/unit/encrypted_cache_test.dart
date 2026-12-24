@@ -2,8 +2,8 @@ import 'dart:io';
 
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:hampardeh/core/storage/encrypted_cache.dart';
-import 'package:hampardeh/core/storage/secure_store.dart';
+import 'package:hamnama/core/storage/encrypted_cache.dart';
+import 'package:hamnama/core/storage/secure_store.dart';
 
 void main() {
   setUp(() => FlutterSecureStorage.setMockInitialValues({}));

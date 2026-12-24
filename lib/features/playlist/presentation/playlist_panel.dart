@@ -127,7 +127,7 @@ class PlaylistPanel extends ConsumerWidget {
                           children: [
                             CircleAvatar(radius: 14, backgroundColor: p.surfaceHighest, child: Text(Fa.digits(i + 1), style: context.text.labelMedium)),
                             const SizedBox(width: Space.sm),
-                            Expanded(child: Text(details?.labelFor(it.mediaId) ?? it.title, style: context.text.titleSmall, maxLines: 2)),
+                            Expanded(child: Text(details != null && it.movieId == details.id ? details.labelFor(it.mediaId) : it.title, style: context.text.titleSmall, maxLines: 2)),
                             if (isOwner)
                               IconButton(
                                 tooltip: 'حذف از صف',

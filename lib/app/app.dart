@@ -10,8 +10,8 @@ import 'theme/app_theme.dart';
 import 'theme/theme_controller.dart';
 import 'theme/tokens.dart';
 
-class HampardehApp extends ConsumerWidget {
-  const HampardehApp({super.key});
+class HamnamaApp extends ConsumerWidget {
+  const HamnamaApp({super.key});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -19,7 +19,7 @@ class HampardehApp extends ConsumerWidget {
     final mode = ref.watch(themeModeProvider);
     ref.watch(appLifecycleProvider);
     return MaterialApp.router(
-      title: 'هم‌پرده',
+      title: 'هم‌نما',
       debugShowCheckedModeBanner: false,
       routerConfig: router,
       locale: AppLocale.fa,

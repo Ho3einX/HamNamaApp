@@ -7,7 +7,7 @@
 	<key>CFBundleDevelopmentRegion</key>
 	<string>$(DEVELOPMENT_LANGUAGE)</string>
 	<key>CFBundleDisplayName</key>
-	<string>هم‌پرده</string>
+	<string>هم‌نما</string>
 	<key>CFBundleExecutable</key>
 	<string>$(EXECUTABLE_NAME)</string>
 	<key>CFBundleIdentifier</key>
@@ -15,7 +15,7 @@
 	<key>CFBundleInfoDictionaryVersion</key>
 	<string>6.0</string>
 	<key>CFBundleName</key>
-	<string>hampardeh</string>
+	<string>hamnama</string>
 	<key>CFBundlePackageType</key>
 	<string>APPL</string>
 	<key>CFBundleShortVersionString</key>
@@ -72,10 +72,10 @@
 	<array>
 		<dict>
 			<key>CFBundleURLName</key>
-			<string>ir.hampardeh.invite</string>
+			<string>ir.hamnama.invite</string>
 			<key>CFBundleURLSchemes</key>
 			<array>
-				<string>hampardeh</string>
+				<string>hamnama</string>
 			</array>
 		</dict>
 	</array>
