@@ -81,7 +81,7 @@ class RoomsHubScreen extends ConsumerWidget {
                     children: [
                       AppButton(label: 'انتخاب فیلم برای اتاق', icon: FLucideIcons.clapperboard, onPressed: () => context.go(Routes.home)),
                       const SizedBox(height: Space.xs),
-                      AppButton.outline(label: 'وارد کردن لینک دعوت', icon: FLucideIcons.link, onPressed: () => _pasteLink(context)),
+                      AppButton.soft(label: 'وارد کردن لینک دعوت', icon: FLucideIcons.link, onPressed: () => _pasteLink(context)),
                     ],
                   ),
                 ),

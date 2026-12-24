@@ -217,7 +217,6 @@ class _SubtitleStyleEditor extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final p = context.palette;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -250,14 +249,13 @@ class _SubtitleStyleEditor extends StatelessWidget {
                   label: 'رنگ زیرنویس',
                   child: GestureDetector(
                     onTap: () => onChanged(style.copyWith(color: c)),
-                    child: Container(
-                      width: 30,
-                      height: 30,
-                      decoration: BoxDecoration(
-                        color: Color(c),
-                        shape: BoxShape.circle,
-                        border: Border.all(color: style.color == c ? p.gold : p.divider, width: style.color == c ? 3 : 1),
-                      ),
+                    // selection shown by a check mark and size, not a ring
+                    child: AnimatedContainer(
+                      duration: Motion.fast,
+                      width: style.color == c ? 34 : 28,
+                      height: style.color == c ? 34 : 28,
+                      decoration: BoxDecoration(color: Color(c), shape: BoxShape.circle, boxShadow: const [BoxShadow(color: Color(0x33000000), blurRadius: 6)]),
+                      child: style.color == c ? Icon(FLucideIcons.check, size: 16, color: Color(c).computeLuminance() > .5 ? Colors.black : Colors.white) : null,
                     ),
                   ),
                 ),

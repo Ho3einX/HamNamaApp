@@ -10,10 +10,12 @@ import '../../../../app/theme/tokens.dart';
 import '../../../../core/config/app_config.dart';
 import '../../../../core/errors/app_failure.dart';
 import '../../../../core/utils/format.dart';
+import '../../../../core/widgets/banner_card.dart';
 import '../../../../core/widgets/buttons.dart';
 import '../../../../core/widgets/feedback.dart';
 import '../../../../core/widgets/surfaces.dart';
 import '../../../authentication/presentation/session_controller.dart';
+import '../../../movies/presentation/providers.dart';
 import '../../../rooms/presentation/room_controller.dart';
 
 /// Invitation (copy / share / new link), rename, leave or close.
@@ -73,9 +75,20 @@ class _RoomInfoPanelState extends ConsumerState<RoomInfoPanel> {
     final me = ref.watch(currentUserIdProvider);
     final isOwner = room.ownerId == me;
     final link = room.inviteToken == null ? null : AppConfig.inviteLink(room.inviteToken!);
+    final movie = ref.watch(movieDetailsProvider(room.movieId)).value;
+    final nowPlaying = ref.watch(roomControllerProvider.select((s) => s.lastMediaTitle));
     return ListView(
       padding: const EdgeInsets.all(Space.md),
       children: [
+        // what the room is watching, as a banner card
+        BannerCard(
+          banner: MovieBanner(url: movie?.backdrop ?? '', title: movie?.title ?? room.name, subtitle: nowPlaying, aspectRatio: 2.1),
+          pills: [
+            Pill(label: room.name, icon: FLucideIcons.tv, large: true),
+            Pill(label: '${Fa.digits(room.members.length)} از ${Fa.digits(room.maxMembers)} نفر', icon: FLucideIcons.users, large: true),
+          ],
+        ),
+        const SizedBox(height: Space.lg),
         if (isOwner) ...[
           SurfaceCard(
             child: Column(
@@ -83,7 +96,7 @@ class _RoomInfoPanelState extends ConsumerState<RoomInfoPanel> {
               children: [
                 Row(
                   children: [
-                    Icon(FLucideIcons.link, color: p.gold, size: 18),
+                    Icon(FLucideIcons.link, color: p.textSecondary, size: 18),
                     const SizedBox(width: Space.xs),
                     Text('لینک دعوت', style: context.text.titleSmall),
                   ],
@@ -144,7 +157,7 @@ class _RoomInfoPanelState extends ConsumerState<RoomInfoPanel> {
           ListTile(leading: const Icon(FLucideIcons.pencil), title: const Text('تغییر نام اتاق'), onTap: _rename),
         ],
         ListTile(
-          leading: Icon(FLucideIcons.lock, color: p.gold),
+          leading: Icon(FLucideIcons.lock, color: p.textSecondary),
           title: const Text('اتاق خصوصی'),
           subtitle: Text('پس از ${Fa.digits(room.inactivitySec ~/ 60)} دقیقه بی‌فعالیتی یا با بستن، اتاق و همهٔ پیام‌هایش کامل حذف می‌شود.'),
         ),

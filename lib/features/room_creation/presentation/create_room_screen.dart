@@ -9,7 +9,7 @@ import '../../../core/errors/app_failure.dart';
 import '../../../core/utils/format.dart';
 import '../../../core/widgets/buttons.dart';
 import '../../../core/widgets/feedback.dart';
-import '../../../core/widgets/media_image.dart';
+import '../../../core/widgets/banner_card.dart';
 import '../../../core/widgets/surfaces.dart';
 import '../../authentication/presentation/session_controller.dart';
 import '../../movie_details/presentation/widgets/variant_list.dart';
@@ -96,23 +96,18 @@ class _CreateRoomScreenState extends ConsumerState<CreateRoomScreen> {
             keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
             padding: const EdgeInsets.all(Space.md),
             children: [
-              SurfaceCard(
-                child: Row(
-                  children: [
-                    SizedBox(width: 64, child: MediaImage(url: d.poster, aspectRatio: 2 / 3)),
-                    const SizedBox(width: Space.sm),
-                    Expanded(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text(d.title, style: context.text.titleMedium),
-                          if (_mediaId != null) Text(d.labelFor(_mediaId!), style: context.text.bodySmall?.copyWith(color: p.gold)),
-                          if (_mediaId == null) Text('نسخه را پایین‌تر انتخاب کن (یا بعداً در اتاق).', style: context.text.bodySmall),
-                        ],
-                      ),
-                    ),
-                  ],
+              BannerCard(
+                banner: MovieBanner(
+                  url: d.backdrop,
+                  title: d.title,
+                  subtitle: _mediaId != null ? d.labelFor(_mediaId!) : 'نسخه را پایین‌تر انتخاب کن (یا بعداً در اتاق).',
+                  aspectRatio: 2,
                 ),
+                pills: [
+                  if (d.imdb.isNotEmpty && d.imdb != '0') Pill(label: 'IMDb ${Fa.digits(d.imdb)}', icon: FLucideIcons.star, color: p.gold, large: true),
+                  if (d.year.isNotEmpty) Pill(label: Fa.digits(d.year), large: true),
+                  for (final g in d.genres.take(2)) Pill(label: g, large: true),
+                ],
               ),
               const SectionHeader(title: 'نام اتاق', padding: EdgeInsets.only(top: Space.lg, bottom: Space.xs)),
               TextFormField(
@@ -128,11 +123,11 @@ class _CreateRoomScreenState extends ConsumerState<CreateRoomScreen> {
               ),
               const SizedBox(height: Space.sm),
               Container(
-                padding: const EdgeInsets.all(Space.sm),
-                decoration: BoxDecoration(color: p.surfaceHigh, borderRadius: Radii.card),
+                padding: const EdgeInsets.all(Space.md),
+                decoration: BoxDecoration(color: p.surface, borderRadius: Radii.card),
                 child: Row(
                   children: [
-                    Icon(FLucideIcons.lock, color: p.gold, size: 18),
+                    Icon(FLucideIcons.lock, color: p.textSecondary, size: 18),
                     const SizedBox(width: Space.xs),
                     Expanded(child: Text('اتاق خصوصی است: فقط با لینک دعوت و تأیید تو می‌شود وارد شد (حداکثر ۱۰ نفر).', style: context.text.bodySmall)),
                   ],

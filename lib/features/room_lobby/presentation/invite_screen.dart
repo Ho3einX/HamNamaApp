@@ -12,7 +12,8 @@ import '../../../core/utils/format.dart';
 import '../../../core/widgets/avatar.dart';
 import '../../../core/widgets/buttons.dart';
 import '../../../core/widgets/feedback.dart';
-import '../../../core/widgets/media_image.dart';
+import '../../../core/widgets/banner_card.dart';
+import '../../../core/widgets/surfaces.dart';
 import '../../rooms/domain/models.dart';
 import '../../rooms/presentation/room_controller.dart';
 
@@ -73,7 +74,7 @@ class _InviteScreenState extends ConsumerState<InviteScreen> {
               _ => 'بارگذاری دعوت ممکن نشد',
             },
             message: e is AppFailure ? e.message : null,
-            action: AppButton.outline(label: 'بازگشت به خانه', expand: false, onPressed: () => context.go(Routes.home)),
+            action: AppButton.soft(label: 'بازگشت به خانه', expand: false, onPressed: () => context.go(Routes.home)),
           );
         },
         data: (pv) {
@@ -83,37 +84,17 @@ class _InviteScreenState extends ConsumerState<InviteScreen> {
           return ListView(
             padding: const EdgeInsets.all(Space.lg),
             children: [
-              ClipRRect(
-                borderRadius: const BorderRadius.all(Radius.circular(Radii.lg)),
-                child: Stack(
+              BannerCard(
+                filled: true,
+                banner: MovieBanner(url: pv.moviePoster, fromPoster: true, title: pv.name, subtitle: pv.movieTitle, aspectRatio: 16 / 10, radius: Radii.bannerInner),
+                footer: Row(
                   children: [
-                    MediaImage(url: pv.moviePoster, aspectRatio: 16 / 10, radius: BorderRadius.zero),
-                    Positioned.fill(child: DecoratedBox(decoration: BoxDecoration(gradient: p.posterScrim))),
-                    PositionedDirectional(
-                      start: Space.md,
-                      end: Space.md,
-                      bottom: Space.md,
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text(pv.name, style: context.text.headlineSmall?.copyWith(color: Colors.white)),
-                          Text(pv.movieTitle, style: context.text.bodyMedium?.copyWith(color: Colors.white70)),
-                        ],
-                      ),
-                    ),
+                    UserAvatar(user: pv.owner, size: 32),
+                    const SizedBox(width: Space.sm),
+                    Expanded(child: Text('سازنده: ${pv.owner?.displayName ?? '—'}', style: context.text.titleSmall, maxLines: 1, overflow: TextOverflow.ellipsis)),
+                    Pill(label: '${Fa.digits(pv.memberCount)}/${Fa.digits(pv.maxMembers)}', icon: FLucideIcons.users, large: true),
                   ],
                 ),
-              ),
-              const SizedBox(height: Space.md),
-              Row(
-                children: [
-                  UserAvatar(user: pv.owner, size: 40),
-                  const SizedBox(width: Space.sm),
-                  Expanded(child: Text('سازنده: ${pv.owner?.displayName ?? '—'}', style: context.text.titleSmall)),
-                  Icon(FLucideIcons.users, size: 16, color: p.textMuted),
-                  const SizedBox(width: 4),
-                  Text('${Fa.digits(pv.memberCount)}/${Fa.digits(pv.maxMembers)}', style: context.text.labelMedium),
-                ],
               ),
               const SizedBox(height: Space.xl),
               if (inThis)

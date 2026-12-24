@@ -458,7 +458,7 @@ class _PlayButton extends StatelessWidget {
           duration: Motion.fast,
           width: 66,
           height: 66,
-          decoration: BoxDecoration(shape: BoxShape.circle, gradient: enabled ? p.brandGradient : null, color: enabled ? null : Colors.white24),
+          decoration: BoxDecoration(shape: BoxShape.circle, color: enabled ? p.primary : Colors.white24),
           child: busy
               ? const Padding(padding: EdgeInsets.all(20), child: CircularProgressIndicator(strokeWidth: 2.4, color: Colors.white))
               : AnimatedSwitcher(

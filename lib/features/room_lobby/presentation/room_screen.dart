@@ -109,7 +109,7 @@ class _RoomScreenState extends ConsumerState<RoomScreen> with SingleTickerProvid
         body: StateView(
           illustration: Illustrations.emptyRooms,
           title: 'در اتاقی نیستی',
-          action: AppButton.outline(label: 'بازگشت', expand: false, onPressed: () => context.go(Routes.home)),
+          action: AppButton.soft(label: 'بازگشت', expand: false, onPressed: () => context.go(Routes.home)),
         ),
       );
     }
@@ -182,20 +182,25 @@ class _RoomScreenState extends ConsumerState<RoomScreen> with SingleTickerProvid
                 children: [
                   _TopBar(name: room.name, socket: state.socket),
                   AspectRatio(aspectRatio: 16 / 9, child: player),
-                  Material(
-                    color: p.surface,
-                    child: TabBar(
-                      controller: _tabs,
-                      labelColor: p.textPrimary,
-                      unselectedLabelColor: p.textMuted,
-                      indicatorColor: p.gold,
-                      labelStyle: context.text.labelLarge,
-                      tabs: [
-                        Tab(child: _TabLabel(label: 'گفتگو', count: ref.watch(chatControllerProvider.select((c) => c.unread)))),
-                        Tab(child: _TabLabel(label: 'اعضا', count: state.requests.length, highlight: true)),
-                        const Tab(text: 'صف پخش'),
-                        const Tab(text: 'اتاق'),
-                      ],
+                  // borderless pill tabs on the page background (no underline, no divider)
+                  Padding(
+                    padding: const EdgeInsets.fromLTRB(Space.sm, Space.sm, Space.sm, Space.xxs),
+                    child: Container(
+                      height: 42,
+                      padding: const EdgeInsets.all(Space.xxs),
+                      decoration: BoxDecoration(color: p.surface, borderRadius: Radii.pill),
+                      child: TabBar(
+                        controller: _tabs,
+                        labelStyle: context.text.labelMedium?.copyWith(fontWeight: FontWeight.w700),
+                        unselectedLabelStyle: context.text.labelMedium,
+                        labelPadding: EdgeInsets.zero,
+                        tabs: [
+                          Tab(child: _TabLabel(label: 'گفتگو', count: ref.watch(chatControllerProvider.select((c) => c.unread)))),
+                          Tab(child: _TabLabel(label: 'اعضا', count: state.requests.length, highlight: true)),
+                          const Tab(text: 'صف پخش'),
+                          const Tab(text: 'اتاق'),
+                        ],
+                      ),
                     ),
                   ),
                   Expanded(
@@ -266,7 +271,7 @@ class _TabLabel extends StatelessWidget {
   Widget build(BuildContext context) => Badge(
     isLabelVisible: count > 0,
     label: Text('$count'),
-    backgroundColor: highlight ? context.palette.primary : context.palette.gold,
+    backgroundColor: highlight ? context.palette.primary : context.palette.textMuted,
     child: Padding(padding: const EdgeInsets.symmetric(horizontal: 4), child: Text(label)),
   );
 }

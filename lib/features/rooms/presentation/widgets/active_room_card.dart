@@ -7,12 +7,14 @@ import '../../../../app/router/router.dart';
 import '../../../../app/theme/tokens.dart';
 import '../../../../core/utils/format.dart';
 import '../../../../core/widgets/avatar.dart';
-import '../../../../core/widgets/media_image.dart';
+import '../../../../core/widgets/banner_card.dart';
+import '../../../../core/widgets/buttons.dart';
+import '../../../../core/widgets/surfaces.dart';
 import '../../../movies/presentation/providers.dart';
 import '../../domain/models.dart';
 import '../room_controller.dart';
 
-/// "You are in a room" card on Home (rooms are private, so there is no public discovery list).
+/// "You are in a room" banner card on Home and the My-room tab (rooms are private, so there is no public discovery list).
 class ActiveRoomCard extends ConsumerWidget {
   const ActiveRoomCard({super.key});
 
@@ -27,10 +29,10 @@ class ActiveRoomCard extends ConsumerWidget {
         padding: const EdgeInsets.fromLTRB(Space.md, Space.md, Space.md, 0),
         child: Container(
           padding: const EdgeInsets.all(Space.md),
-          decoration: BoxDecoration(color: p.surfaceHigh, borderRadius: Radii.card),
+          decoration: BoxDecoration(color: p.surface, borderRadius: Radii.card),
           child: Row(
             children: [
-              const SizedBox.square(dimension: 20, child: CircularProgressIndicator(strokeWidth: 2)),
+              SizedBox.square(dimension: 20, child: CircularProgressIndicator(strokeWidth: 2, color: p.primary)),
               const SizedBox(width: Space.sm),
               Expanded(child: Text('درخواست پیوستن شما منتظر تأیید سازنده اتاق است.', style: context.text.bodyMedium)),
             ],
@@ -39,50 +41,39 @@ class ActiveRoomCard extends ConsumerWidget {
       );
     }
     final movie = ref.watch(movieDetailsProvider(room.movieId)).value;
+    final playing = room.playback.isPlaying;
     return Padding(
-      padding: const EdgeInsets.fromLTRB(Space.md, Space.md, Space.md, 0),
-      child: Material(
-        borderRadius: Radii.card,
-        clipBehavior: Clip.antiAlias,
-        color: p.surface,
-        child: InkWell(
-          onTap: () => context.push(Routes.room),
-          child: Container(
-            decoration: BoxDecoration(border: Border.all(color: p.primary.withValues(alpha: .5)), borderRadius: Radii.card),
-            padding: const EdgeInsets.all(Space.sm),
+      padding: const EdgeInsets.fromLTRB(Space.md, Space.xs, Space.md, Space.xs),
+      child: BannerCard(
+        filled: true,
+        onTap: () => context.push(Routes.room),
+        banner: MovieBanner(
+          url: movie == null ? '' : movie.backdrop,
+          title: room.name,
+          subtitle: movie?.title,
+          aspectRatio: 2.2,
+          radius: Radii.bannerInner,
+          badge: Container(
+            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+            decoration: BoxDecoration(color: Colors.black.withValues(alpha: .45), borderRadius: Radii.pill),
             child: Row(
+              mainAxisSize: MainAxisSize.min,
               children: [
-                SizedBox(width: 54, child: MediaImage(url: movie?.poster ?? '', aspectRatio: 2 / 3, radius: const BorderRadius.all(Radius.circular(10)))),
-                const SizedBox(width: Space.sm),
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Row(
-                        children: [
-                          _LiveDot(playing: room.playback.status == PlaybackStatus.playing),
-                          const SizedBox(width: 6),
-                          Text(room.playback.isPlaying ? 'در حال پخش' : 'اتاق فعال شما', style: context.text.labelMedium?.copyWith(color: p.gold)),
-                        ],
-                      ),
-                      Text(room.name, style: context.text.titleMedium, maxLines: 1, overflow: TextOverflow.ellipsis),
-                      Text(movie?.title ?? '', style: context.text.bodySmall, maxLines: 1, overflow: TextOverflow.ellipsis),
-                      const SizedBox(height: 4),
-                      Row(
-                        children: [
-                          for (final m in room.members.take(4)) Padding(padding: const EdgeInsetsDirectional.only(end: 2), child: UserAvatar(user: m.user, size: 22)),
-                          const SizedBox(width: 4),
-                          Text('${Fa.digits(room.members.length)}/${Fa.digits(room.maxMembers)}', style: context.text.labelSmall),
-                        ],
-                      ),
-                    ],
-                  ),
-                ),
-                Icon(FLucideIcons.chevronLeft, color: p.textMuted),
+                _LiveDot(playing: room.playback.status == PlaybackStatus.playing),
+                const SizedBox(width: 6),
+                Text(playing ? 'در حال پخش' : 'اتاق فعال شما', style: context.text.labelSmall?.copyWith(color: Colors.white)),
               ],
             ),
           ),
         ),
+        footer: Row(
+          children: [
+            for (final m in room.members.take(5)) Padding(padding: const EdgeInsetsDirectional.only(end: 4), child: UserAvatar(user: m.user, size: 26)),
+            const SizedBox(width: 4),
+            Pill(label: '${Fa.digits(room.members.length)} از ${Fa.digits(room.maxMembers)} نفر', icon: FLucideIcons.users, large: true),
+          ],
+        ),
+        action: AppButton(label: 'ورود به اتاق', icon: FLucideIcons.logIn, height: 46, onPressed: () => context.push(Routes.room)),
       ),
     );
   }

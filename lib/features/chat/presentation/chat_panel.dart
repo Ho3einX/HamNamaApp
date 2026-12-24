@@ -216,15 +216,14 @@ class _Bubble extends StatelessWidget {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      if (!grouped && !mine) Text(m.author?.displayName ?? 'کاربر', style: context.text.labelMedium?.copyWith(color: p.gold)),
+                      if (!grouped && !mine) Text(m.author?.displayName ?? 'کاربر', style: context.text.labelMedium?.copyWith(color: p.primary)),
                       if (replyTo != null)
                         Container(
                           margin: const EdgeInsets.only(bottom: 4, top: 2),
                           padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
                           decoration: BoxDecoration(
-                            color: Colors.black.withValues(alpha: .15),
-                            borderRadius: BorderRadius.circular(8),
-                            border: BorderDirectional(start: BorderSide(color: p.gold, width: 3)),
+                            color: Colors.black.withValues(alpha: .14),
+                            borderRadius: BorderRadius.circular(10),
                           ),
                           child: Text(
                             replyTo!.deleted ? 'پیام حذف‌شده' : (replyTo!.body ?? ''),
@@ -346,7 +345,7 @@ class _ComposerState extends State<_Composer> {
                           ? const SizedBox(width: double.infinity)
                           : Row(
                               children: [
-                                Icon(FLucideIcons.reply, size: 14, color: p.gold),
+                                Icon(FLucideIcons.reply, size: 14, color: p.primary),
                                 const SizedBox(width: 6),
                                 Expanded(
                                   child: Text(
