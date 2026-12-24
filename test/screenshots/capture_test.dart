@@ -1,4 +1,4 @@
-// Renders every screen of the app with real data from a running HamNmaBackend and writes PNGs to
+// Renders every screen of the app with real data from a running HamNmaBackend (the offline variant is fixture_capture_test.dart) and writes PNGs to
 // docs/screenshots/. Not part of the normal test run.
 //
 //   NO_PROXY=127.0.0.1,localhost flutter test test/screenshots \

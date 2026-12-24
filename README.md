@@ -17,7 +17,9 @@
 
 ## اسکرین‌شات‌ها
 
-همه با دادهٔ واقعی بک‌اند (کاتالوگ زندهٔ RubyBox، اتاق واقعی با سه عضو، گفتگو و صف پخش) رندر شده‌اند. تنها جایگزین، تصویر داخل پلیر است: libmpv داخل رندرر تست اجرا نمی‌شود، پس به‌جای فریم ویدیو، تصویر پس‌زمینهٔ همان فیلم زیر کنترل‌های پلیر نمایش داده شده.
+طراحی فعلی: مینیمال و بدون حاشیه (border)؛ سطح‌ها فقط با تُن رنگ و فاصله از هم جدا می‌شوند و فیلم‌ها به‌شکل بنر افقی با عنوان روی تصویر نمایش داده می‌شوند.
+
+**منبع داده در این تصاویر — بک‌اند زنده نیست:** این تصاویر بدون اتصال به بک‌اند و با `test/screenshots/fixture_capture_test.dart` رندر شده‌اند. کاتالوگ فقط دو عنوانِ فیکسچرهای پاک‌سازی‌شدهٔ RubyBox در تست‌های خود HamNmaBackend است (همان خروجی `buildDetails` بک‌اند، در `test/screenshots/fixtures/catalog_details.json`) و تصویرها از آدرس پوستر همان فیکسچرها دریافت شده‌اند؛ برای همین در ردیف‌ها همین دو عنوان تکرار می‌شوند. کاربران، اتاق، گفتگو، نظرات، طرح‌ها و پرداخت‌ها دادهٔ نمایشی‌اند. کاتالوگ بک‌اند تصویر افقی (backdrop) جدا ندارد، پس بنرها از برش پوستر ساخته می‌شوند. تصویر داخل پلیر هم جایگزین است: libmpv داخل رندرر تست اجرا نمی‌شود، پس به‌جای فریم ویدیو، تصویر همان فیلم زیر کنترل‌های واقعی پلیر نمایش داده شده.
 
 | اسپلش | معرفی | ورود |
 |---|---|---|
@@ -30,6 +32,8 @@
 | <img src="docs/screenshots/12_search_light.png" width="240"> | <img src="docs/screenshots/15_categories.png" width="240"> | <img src="docs/screenshots/16_favorites.png" width="240"> |
 | جزئیات فیلم | جزئیات فیلم (روشن) | نسخه‌ها و کیفیت‌ها |
 | <img src="docs/screenshots/20_movie.png" width="240"> | <img src="docs/screenshots/20_movie_light.png" width="240"> | <img src="docs/screenshots/21_movie_versions.png" width="240"> |
+| جزئیات سریال | | |
+| <img src="docs/screenshots/23_series.png" width="240"> | | |
 | نظرات | ساخت اتاق | لینک دعوت |
 | <img src="docs/screenshots/22_comments.png" width="240"> | <img src="docs/screenshots/34_create_room.png" width="240"> | <img src="docs/screenshots/35_invite.png" width="240"> |
 | اتاق من | اتاق من (روشن) | اتاق: گفتگو |
@@ -43,7 +47,9 @@
 | تنظیمات | دستگاه‌ها و نشست‌ها | ویرایش پروفایل |
 | <img src="docs/screenshots/50_settings.png" width="240"> | <img src="docs/screenshots/51_sessions.png" width="240"> | <img src="docs/screenshots/52_edit_profile.png" width="240"> |
 
-بازتولید: `flutter test test/screenshots --dart-define=SHOTS=true --dart-define=API_BASE_URL=... --dart-define=RSA_KEY_PINS=...`
+بازتولید بدون بک‌اند (همین تصاویر): `NO_PROXY=127.0.0.1,localhost flutter test test/screenshots/fixture_capture_test.dart --dart-define=SHOTS=true`
+
+بازتولید با بک‌اند واقعی (نیازمند HamNmaBackend در حال اجرا با کاتالوگ RubyBox): `flutter test test/screenshots/capture_test.dart --dart-define=SHOTS=true --dart-define=API_BASE_URL=... --dart-define=RSA_KEY_PINS=...`
 
 ## اجرا
 
