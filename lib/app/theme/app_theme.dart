@@ -93,10 +93,11 @@ abstract final class AppTheme {
       floatingActionButtonTheme: FloatingActionButtonThemeData(
         backgroundColor: p.primary,
         foregroundColor: p.onPrimary,
-        elevation: 3,
-        focusElevation: 3,
-        hoverElevation: 4,
-        highlightElevation: 6,
+        // Flat FAB: no shadow ring, per the borderless design.
+        elevation: 0,
+        focusElevation: 0,
+        hoverElevation: 0,
+        highlightElevation: 0,
         shape: const CircleBorder(),
         extendedTextStyle: text.labelLarge?.copyWith(color: p.onPrimary),
       ),

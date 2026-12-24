@@ -8,6 +8,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../app/router/router.dart';
 import '../../../app/theme/tokens.dart';
+import '../../../core/utils/format.dart';
 import '../../../core/realtime/socket_client.dart';
 import '../../../core/security/device_security.dart';
 import '../../../core/services/providers.dart';
@@ -263,12 +264,27 @@ class _TabLabel extends StatelessWidget {
   final bool highlight;
 
   @override
-  Widget build(BuildContext context) => Badge(
-    isLabelVisible: count > 0,
-    label: Text('$count'),
-    backgroundColor: highlight ? context.palette.primary : context.palette.link,
-    child: Padding(padding: const EdgeInsets.symmetric(horizontal: 4), child: Text(label)),
-  );
+  Widget build(BuildContext context) {
+    final p = context.palette;
+    // Telegram folder-tab counter: a small pill inline after the label.
+    return Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Text(label),
+        if (count > 0) ...[
+          const SizedBox(width: 5),
+          Container(
+            constraints: const BoxConstraints(minWidth: 18),
+            height: 18,
+            padding: const EdgeInsets.symmetric(horizontal: 5),
+            alignment: Alignment.center,
+            decoration: BoxDecoration(color: highlight ? p.primary : p.textMuted, borderRadius: Radii.pill),
+            child: Text(Fa.digits(count), style: context.text.labelSmall?.copyWith(color: Colors.white, fontWeight: FontWeight.w700, height: 1.1)),
+          ),
+        ],
+      ],
+    );
+  }
 }
 
 class _ChatToggle extends ConsumerWidget {
