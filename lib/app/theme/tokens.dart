@@ -80,8 +80,8 @@ class AppPalette extends ThemeExtension<AppPalette> {
   LinearGradient get headerFade => LinearGradient(
     begin: Alignment.topCenter,
     end: Alignment.bottomCenter,
-    colors: [background.withValues(alpha: .0), background.withValues(alpha: .0), background.withValues(alpha: .72), background],
-    stops: const [0, .45, .82, 1],
+    colors: [background.withValues(alpha: .0), background.withValues(alpha: .0), background.withValues(alpha: .78), background, background],
+    stops: const [0, .4, .78, .93, 1],
   );
 
   /// Soft fill for chips, info pills and secondary controls (no outlines anywhere in the app).

@@ -138,7 +138,8 @@ class _BannerCardState extends State<BannerCard> {
                 padding: EdgeInsets.zero,
                 itemCount: widget.pills.length,
                 separatorBuilder: (_, _) => const SizedBox(width: 6),
-                itemBuilder: (_, i) => Center(child: widget.pills[i]),
+                // long values (e.g. a genre list) ellipsize instead of being cut at the card edge
+                itemBuilder: (_, i) => Center(child: ConstrainedBox(constraints: const BoxConstraints(maxWidth: 160), child: widget.pills[i])),
               ),
             ),
           ),

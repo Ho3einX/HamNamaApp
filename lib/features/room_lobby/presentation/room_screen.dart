@@ -11,6 +11,7 @@ import '../../../app/theme/tokens.dart';
 import '../../../core/realtime/socket_client.dart';
 import '../../../core/security/device_security.dart';
 import '../../../core/services/providers.dart';
+import '../../../core/utils/format.dart';
 import '../../../core/widgets/buttons.dart';
 import '../../../core/widgets/feedback.dart';
 import '../../chat/presentation/chat_controller.dart';
@@ -268,12 +269,27 @@ class _TabLabel extends StatelessWidget {
   final bool highlight;
 
   @override
-  Widget build(BuildContext context) => Badge(
-    isLabelVisible: count > 0,
-    label: Text('$count'),
-    backgroundColor: highlight ? context.palette.primary : context.palette.textMuted,
-    child: Padding(padding: const EdgeInsets.symmetric(horizontal: 4), child: Text(label)),
-  );
+  Widget build(BuildContext context) {
+    final p = context.palette;
+    // count sits inline after the label (a corner badge would cover the text inside the compact pill tabs)
+    return Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Flexible(child: Text(label, maxLines: 1, overflow: TextOverflow.ellipsis)),
+        if (count > 0) ...[
+          const SizedBox(width: 4),
+          Container(
+            constraints: const BoxConstraints(minWidth: 18),
+            height: 18,
+            padding: const EdgeInsets.symmetric(horizontal: 5),
+            alignment: Alignment.center,
+            decoration: BoxDecoration(color: highlight ? p.primary : p.surfaceHighest, borderRadius: Radii.pill),
+            child: Text(Fa.digits(count), style: context.text.labelSmall?.copyWith(color: highlight ? p.onPrimary : p.textPrimary, height: 1)),
+          ),
+        ],
+      ],
+    );
+  }
 }
 
 class _ChatToggle extends ConsumerWidget {

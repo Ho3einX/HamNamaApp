@@ -189,8 +189,9 @@ class _Bubble extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final p = context.palette;
-    final bg = mine ? p.primary.withValues(alpha: p.isDark ? .9 : 1) : p.surfaceHigh;
-    final fg = mine ? p.onPrimary : p.textPrimary;
+    // calm tonal bubbles: own messages are a soft tint of the accent, not a solid block
+    final bg = mine ? p.primary.withValues(alpha: p.isDark ? .30 : .14) : p.surfaceHigh;
+    final fg = p.textPrimary;
     return TweenAnimationBuilder<double>(
       tween: Tween(begin: 0, end: 1),
       duration: Motion.normal,

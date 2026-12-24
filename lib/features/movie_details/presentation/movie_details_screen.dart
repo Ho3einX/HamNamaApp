@@ -111,7 +111,9 @@ class _BodyState extends ConsumerState<_Body> {
     final p = context.palette;
     final d = widget.d;
     final size = MediaQuery.sizeOf(context);
-    final headerH = (size.width * .82).clamp(280.0, 480.0);
+    // snapped to whole device pixels: a fractional edge lets a hairline of the artwork show below the fade
+    final dpr = MediaQuery.devicePixelRatioOf(context);
+    final headerH = ((size.width * .82).clamp(280.0, 480.0) * dpr).floorToDouble() / dpr;
     return CustomScrollView(
       slivers: [
         SliverToBoxAdapter(
@@ -126,7 +128,7 @@ class _BodyState extends ConsumerState<_Body> {
                   children: [
                     Hero(
                       tag: widget.heroTag ?? 'poster-detail-${d.id}',
-                      child: MediaImage(url: d.backdrop, radius: BorderRadius.zero, background: false, alignment: const Alignment(0, -.3)),
+                      child: ClipRect(child: MediaImage(url: d.backdrop, radius: BorderRadius.zero, background: false, alignment: const Alignment(0, -.3))),
                     ),
                     DecoratedBox(decoration: BoxDecoration(gradient: p.headerFade)),
                   ],
