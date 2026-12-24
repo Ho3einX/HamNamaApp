@@ -8,7 +8,7 @@ import '../../../app/theme/tokens.dart';
 import '../../../core/widgets/feedback.dart';
 import '../../../core/widgets/surfaces.dart';
 import '../../movies/presentation/providers.dart';
-import '../../movies/presentation/widgets/poster_card.dart';
+import '../../movies/presentation/widgets/movie_banner_card.dart';
 
 /// The backend exposes home sections and a genre list (no per-genre listing endpoint), so a genre opens a search.
 class CategoriesScreen extends ConsumerWidget {
@@ -36,7 +36,7 @@ class CategoriesScreen extends ConsumerWidget {
                     children: [
                       for (final g in f.genres)
                         ActionChip(
-                          avatar: Icon(FLucideIcons.tag, size: 14, color: p.gold),
+                          avatar: Icon(FLucideIcons.tag, size: 14, color: p.textMuted),
                           label: Text(g),
                           onPressed: () => context.go(Uri(path: Routes.search, queryParameters: {'q': g}).toString()),
                         ),
@@ -47,7 +47,7 @@ class CategoriesScreen extends ConsumerWidget {
             ],
             for (final s in f.sections) ...[
               SliverToBoxAdapter(child: SectionHeader(title: s.title)),
-              SliverToBoxAdapter(child: PosterRail(items: s.items, scope: 'cat-${s.key}')),
+              SliverToBoxAdapter(child: BannerRail(items: s.items, scope: 'cat-${s.key}')),
             ],
             const SliverToBoxAdapter(child: SizedBox(height: Space.xxl)),
           ],

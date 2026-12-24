@@ -68,10 +68,10 @@ class _VariantListState extends State<VariantList> {
                     children: [
                       for (final v in e.variants)
                         ActionChip(
-                          avatar: Icon(FLucideIcons.play, size: 14, color: context.palette.gold),
+                          avatar: Icon(FLucideIcons.play, size: 14, color: v.mediaId == widget.selectedMediaId ? context.palette.primary : context.palette.textSecondary),
                           label: Text(v.qualityLabel + (v.size.isNotEmpty ? ' · ${Fa.digits(v.size)}' : '')),
                           onPressed: () => widget.onSelect(v),
-                          side: BorderSide(color: v.mediaId == widget.selectedMediaId ? context.palette.gold : context.palette.divider),
+                          backgroundColor: v.mediaId == widget.selectedMediaId ? context.palette.primary.withValues(alpha: context.palette.isDark ? .22 : .14) : context.palette.surfaceHighest,
                         ),
                     ],
                   ),
@@ -102,15 +102,15 @@ class _VariantTile extends StatelessWidget {
       padding: const EdgeInsets.only(bottom: Space.xs),
       child: SurfaceCard(
         onTap: onTap,
-        color: selected ? p.surfaceHighest : null,
+        color: selected ? p.primary.withValues(alpha: p.isDark ? .18 : .10) : null,
         child: Row(
           children: [
             Container(
               width: 52,
               height: 40,
               alignment: Alignment.center,
-              decoration: BoxDecoration(gradient: p.brandGradient, borderRadius: Radii.card),
-              child: Text(Fa.digits(v.quality.isEmpty ? '؟' : v.quality), style: context.text.titleSmall?.copyWith(color: Colors.white)),
+              decoration: BoxDecoration(color: selected ? p.primary : p.surfaceHighest, borderRadius: const BorderRadius.all(Radius.circular(Radii.sm))),
+              child: Text(Fa.digits(v.quality.isEmpty ? '؟' : v.quality), style: context.text.titleSmall?.copyWith(color: selected ? p.onPrimary : p.textPrimary)),
             ),
             const SizedBox(width: Space.sm),
             Expanded(

@@ -10,7 +10,7 @@ import '../../../core/errors/app_failure.dart';
 import '../../../core/services/providers.dart';
 import '../../../core/widgets/feedback.dart';
 import '../../movies/domain/models.dart';
-import '../../movies/presentation/widgets/poster_card.dart';
+import '../../movies/presentation/widgets/movie_banner_card.dart';
 
 /// Debounced search with cancellation of in-flight requests and infinite scrolling.
 class SearchScreen extends ConsumerStatefulWidget {
@@ -151,9 +151,9 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
           SliverPadding(
             padding: const EdgeInsets.all(Space.md),
             sliver: SliverGrid.builder(
-              gridDelegate: posterGridDelegate(c.maxWidth),
+              gridDelegate: bannerGridDelegate(c.maxWidth),
               itemCount: _items.length,
-              itemBuilder: (_, i) => PosterCard(item: _items[i], width: null, heroScope: 'search'),
+              itemBuilder: (_, i) => MovieBannerCard(item: _items[i], heroScope: 'search', dense: true),
             ),
           ),
           if (_loading) const SliverToBoxAdapter(child: Padding(padding: EdgeInsets.all(Space.md), child: Center(child: BrandSpinner(size: 28)))),

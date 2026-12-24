@@ -5,7 +5,7 @@ import 'package:hamnama/app/theme/tokens.dart';
 import 'package:hamnama/core/widgets/buttons.dart';
 import 'package:hamnama/core/widgets/feedback.dart';
 import 'package:hamnama/features/movies/domain/models.dart';
-import 'package:hamnama/features/movies/presentation/widgets/poster_card.dart';
+import 'package:hamnama/features/movies/presentation/widgets/movie_banner_card.dart';
 import 'package:hamnama/features/video_player/presentation/widgets/seek_bar.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -45,19 +45,20 @@ void main() {
     expect(taps, 0);
   });
 
-  testWidgets('poster grid adapts its column count to the width', (t) async {
-    expect((posterGridDelegate(320) as SliverGridDelegateWithFixedCrossAxisCount).crossAxisCount, 2);
-    expect((posterGridDelegate(600) as SliverGridDelegateWithFixedCrossAxisCount).crossAxisCount, 4);
-    expect((posterGridDelegate(2000) as SliverGridDelegateWithFixedCrossAxisCount).crossAxisCount, 6);
+  testWidgets('banner grid adapts its column count to the width', (t) async {
+    expect((bannerGridDelegate(320) as SliverGridDelegateWithFixedCrossAxisCount).crossAxisCount, 2);
+    expect((bannerGridDelegate(600) as SliverGridDelegateWithFixedCrossAxisCount).crossAxisCount, 3);
+    expect((bannerGridDelegate(2000) as SliverGridDelegateWithFixedCrossAxisCount).crossAxisCount, 6);
     t.view.physicalSize = const Size(320 * 2, 640 * 2);
     t.view.devicePixelRatio = 2;
     addTearDown(t.view.reset);
     await t.pumpWidget(host(
       LayoutBuilder(
         builder: (context, c) => GridView.builder(
-          gridDelegate: posterGridDelegate(c.maxWidth),
+          padding: const EdgeInsets.all(Space.md),
+          gridDelegate: bannerGridDelegate(c.maxWidth),
           itemCount: 6,
-          itemBuilder: (_, i) => PosterCard(item: CatalogItem(id: '$i', title: 'فیلمی با نام بسیار بلند شماره $i', poster: '', year: '2024', imdb: '7.9'), width: null),
+          itemBuilder: (_, i) => MovieBannerCard(item: CatalogItem(id: '$i', title: 'فیلمی با نام بسیار بلند شماره $i', poster: '', year: '2024', imdb: '7.9'), dense: true),
         ),
       ),
     ));

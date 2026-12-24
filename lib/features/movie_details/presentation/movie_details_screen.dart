@@ -29,7 +29,13 @@ class MovieDetailsScreen extends ConsumerWidget {
     final details = ref.watch(movieDetailsProvider(movieId));
     return Scaffold(
       extendBodyBehindAppBar: true,
-      appBar: AppBar(leading: const BackButton()),
+      appBar: AppBar(
+        automaticallyImplyLeading: false,
+        leading: Padding(
+          padding: const EdgeInsetsDirectional.only(start: Space.xs),
+          child: Center(child: CircleIconButton(icon: FLucideIcons.arrowRight, tooltip: 'بازگشت', size: 40, onPressed: () => Navigator.of(context).maybePop())),
+        ),
+      ),
       body: details.when(
         loading: () => _Loading(heroTag: heroTag),
         error: (e, _) => SafeArea(child: ErrorView(error: e, onRetry: () => ref.invalidate(movieDetailsProvider(movieId)))),
@@ -105,82 +111,94 @@ class _BodyState extends ConsumerState<_Body> {
     final p = context.palette;
     final d = widget.d;
     final size = MediaQuery.sizeOf(context);
-    final backdropH = (size.height * .52).clamp(320.0, 560.0);
+    final headerH = (size.width * .82).clamp(280.0, 480.0);
     return CustomScrollView(
       slivers: [
         SliverToBoxAdapter(
-          child: SizedBox(
-            height: backdropH,
-            child: Stack(
-              fit: StackFit.expand,
-              children: [
-                Hero(tag: widget.heroTag ?? 'poster-detail-${d.id}', child: MediaImage(url: d.backdrop.isEmpty ? d.poster : d.backdrop, radius: BorderRadius.zero)),
-                DecoratedBox(decoration: BoxDecoration(gradient: p.isDark ? p.posterScrim : p.cinemaScrim)),
-                if (!p.isDark)
-                  // soft hand-off from the dark hero into the light page
-                  Positioned(
-                    left: 0,
-                    right: 0,
-                    bottom: -1,
-                    height: 18,
-                    child: DecoratedBox(
-                      decoration: BoxDecoration(gradient: LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [p.background.withValues(alpha: 0), p.background])),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              // Full-bleed backdrop banner that dissolves into the page; no frame around it.
+              SizedBox(
+                height: headerH,
+                child: Stack(
+                  fit: StackFit.expand,
+                  children: [
+                    Hero(
+                      tag: widget.heroTag ?? 'poster-detail-${d.id}',
+                      child: MediaImage(url: d.backdrop, radius: BorderRadius.zero, background: false, alignment: const Alignment(0, -.3)),
                     ),
-                  ),
-                PositionedDirectional(
-                  start: Space.md,
-                  end: Space.md,
-                  bottom: p.isDark ? Space.md : Space.lg,
+                    DecoratedBox(decoration: BoxDecoration(gradient: p.headerFade)),
+                  ],
+                ),
+              ),
+              Transform.translate(
+                offset: const Offset(0, -Space.xxl),
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: Space.md),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text(d.title, style: context.text.displayMedium?.copyWith(color: Colors.white), maxLines: 3, overflow: TextOverflow.ellipsis),
+                      Text(d.title, style: context.text.headlineMedium?.copyWith(fontWeight: FontWeight.w800), maxLines: 3, overflow: TextOverflow.ellipsis),
                       if (d.originalTitle.isNotEmpty && d.originalTitle != d.title)
-                        Text(d.originalTitle, style: context.text.bodyMedium?.copyWith(color: Colors.white70), textDirection: TextDirection.ltr),
-                      const SizedBox(height: Space.xs),
+                        Text(d.originalTitle, style: context.text.bodyMedium?.copyWith(color: p.textMuted), textDirection: TextDirection.ltr),
+                      const SizedBox(height: Space.sm),
                       Wrap(
                         spacing: 6,
                         runSpacing: 6,
                         children: [
-                          if (d.imdb.isNotEmpty && d.imdb != '0') Pill(label: 'IMDb ${Fa.digits(d.imdb)}', icon: FLucideIcons.star, color: p.gold, background: p.scrim),
-                          if (d.ratingAvg != null) Pill(label: '${Fa.digits(d.ratingAvg)} از ۱۰ (${Fa.digits(d.ratingCount)})', icon: FLucideIcons.users, background: p.scrim, color: Colors.white),
-                          if (d.year.isNotEmpty) Pill(label: Fa.digits(d.year), background: p.scrim, color: Colors.white),
-                          if (d.age.isNotEmpty) Pill(label: d.age, background: p.scrim, color: Colors.white),
-                          if (d.isSeries) Pill(label: '${Fa.digits(d.seasons.length)} فصل', background: p.scrim, color: Colors.white),
-                          if (d.hasDub) Pill(label: 'دوبله', background: p.scrim, color: Colors.white),
-                          if (d.hasSub) Pill(label: 'زیرنویس', background: p.scrim, color: Colors.white),
+                          if (d.imdb.isNotEmpty && d.imdb != '0') Pill(label: 'IMDb ${Fa.digits(d.imdb)}', icon: FLucideIcons.star, color: p.gold, large: true),
+                          if (d.ratingAvg != null) Pill(label: '${Fa.digits(d.ratingAvg)} از ۱۰ (${Fa.digits(d.ratingCount)})', icon: FLucideIcons.users, large: true),
+                          if (d.year.isNotEmpty) Pill(label: Fa.digits(d.year), large: true),
+                          if (d.age.isNotEmpty) Pill(label: d.age, large: true),
+                          if (d.isSeries) Pill(label: '${Fa.digits(d.seasons.length)} فصل', large: true),
+                          if (d.hasDub) Pill(label: 'دوبله', large: true),
+                          if (d.hasSub) Pill(label: 'زیرنویس', large: true),
+                          for (final g in d.genres) Pill(label: g, large: true),
                         ],
                       ),
                     ],
                   ),
                 ),
-              ],
-            ),
+              ),
+            ],
           ),
         ),
         SliverPadding(
           padding: const EdgeInsets.symmetric(horizontal: Space.md),
           sliver: SliverList.list(
             children: [
-              Row(
-                children: [
-                  Expanded(child: AppButton(label: 'ساخت اتاق و تماشا', icon: FLucideIcons.users, onPressed: _createRoom)),
-                  const SizedBox(width: Space.xs),
-                  CircleIconButton(icon: _fav ? FLucideIcons.heartOff : FLucideIcons.heart, color: _fav ? p.primary : null, tooltip: _fav ? 'حذف از علاقه‌مندی‌ها' : 'افزودن به علاقه‌مندی‌ها', onPressed: _toggleFav),
-                  CircleIconButton(icon: FLucideIcons.star, color: _rating != null ? p.gold : null, tooltip: 'امتیاز دادن', onPressed: _rate),
-                ],
+              Transform.translate(
+                offset: const Offset(0, -Space.md),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    Row(
+                      children: [
+                        Expanded(child: AppButton(label: 'ساخت اتاق و تماشا', icon: FLucideIcons.users, onPressed: _createRoom)),
+                        const SizedBox(width: Space.xs),
+                        CircleIconButton(
+                          icon: _fav ? FLucideIcons.heartOff : FLucideIcons.heart,
+                          color: _fav ? p.primary : null,
+                          background: p.surfaceHigh,
+                          tooltip: _fav ? 'حذف از علاقه‌مندی‌ها' : 'افزودن به علاقه‌مندی‌ها',
+                          onPressed: _toggleFav,
+                        ),
+                        const SizedBox(width: Space.xxs),
+                        CircleIconButton(icon: FLucideIcons.star, color: _rating != null ? p.gold : null, background: p.surfaceHigh, tooltip: 'امتیاز دادن', onPressed: _rate),
+                      ],
+                    ),
+                    if (_rating != null)
+                      Padding(padding: const EdgeInsets.only(top: Space.xs), child: Text('امتیاز شما: ${Fa.digits(_rating)} از ۱۰', style: context.text.labelMedium?.copyWith(color: p.textMuted))),
+                  ],
+                ),
               ),
-              if (_rating != null) Padding(padding: const EdgeInsets.only(top: Space.xs), child: Text('امتیاز شما: ${Fa.digits(_rating)} از ۱۰', style: context.text.labelMedium?.copyWith(color: p.gold))),
-              if (d.genres.isNotEmpty) ...[
-                const SizedBox(height: Space.md),
-                Wrap(spacing: 6, runSpacing: 6, children: [for (final g in d.genres) Pill(label: g)]),
-              ],
               if (d.description.isNotEmpty) ...[
-                const SectionHeader(title: 'خلاصه داستان', padding: EdgeInsets.only(top: Space.lg, bottom: Space.xs)),
+                const SectionHeader(title: 'خلاصه داستان', padding: EdgeInsets.only(top: Space.xs, bottom: Space.xs)),
                 AnimatedSize(
                   duration: Motion.normal,
                   alignment: Alignment.topCenter,
-                  child: Text(d.description, style: context.text.bodyLarge, maxLines: _expanded ? null : 4, overflow: _expanded ? null : TextOverflow.ellipsis),
+                  child: Text(d.description, style: context.text.bodyLarge?.copyWith(color: p.textSecondary), maxLines: _expanded ? null : 4, overflow: _expanded ? null : TextOverflow.ellipsis),
                 ),
                 if (d.description.length > 180)
                   Align(alignment: AlignmentDirectional.centerStart, child: AppButton.ghost(label: _expanded ? 'بستن' : 'ادامه', onPressed: () => setState(() => _expanded = !_expanded))),
@@ -223,9 +241,9 @@ class _Meta extends StatelessWidget {
         children: [
           for (final (k, v) in rows)
             Padding(
-              padding: const EdgeInsets.symmetric(vertical: 3),
+              padding: const EdgeInsets.symmetric(vertical: 4),
               child: Text.rich(
-                TextSpan(children: [if (k.isNotEmpty) TextSpan(text: '$k: ', style: context.text.titleSmall), TextSpan(text: v, style: context.text.bodyMedium)]),
+                TextSpan(children: [if (k.isNotEmpty) TextSpan(text: '$k  ', style: context.text.labelMedium?.copyWith(color: context.palette.textMuted)), TextSpan(text: v, style: context.text.bodyMedium?.copyWith(color: context.palette.textPrimary))]),
               ),
             ),
         ],

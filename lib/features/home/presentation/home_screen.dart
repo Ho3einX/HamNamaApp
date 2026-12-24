@@ -12,7 +12,7 @@ import '../../../core/widgets/shimmer.dart';
 import '../../../core/widgets/surfaces.dart';
 import '../../authentication/presentation/session_controller.dart';
 import '../../movies/presentation/providers.dart';
-import '../../movies/presentation/widgets/poster_card.dart';
+import '../../movies/presentation/widgets/movie_banner_card.dart';
 import '../../rooms/presentation/widgets/active_room_card.dart';
 import 'widgets/featured_carousel.dart';
 
@@ -35,7 +35,7 @@ class HomeScreen extends ConsumerWidget {
     final me = session is SignedIn ? session.me : null;
     return Scaffold(
       body: RefreshIndicator(
-        color: p.gold,
+        color: p.primary,
         onRefresh: () => ref.refresh(homeFeedProvider.future),
         child: CustomScrollView(
           slivers: [
@@ -43,47 +43,23 @@ class HomeScreen extends ConsumerWidget {
               bottom: false,
               sliver: SliverToBoxAdapter(
                 child: Padding(
-                  padding: const EdgeInsets.fromLTRB(Space.md, Space.sm, Space.md, Space.sm),
+                  padding: const EdgeInsets.fromLTRB(Space.md, Space.md, Space.md, Space.md),
                   child: Row(
                     children: [
-                      GestureDetector(onTap: () => context.go(Routes.profile), child: UserAvatar(user: me?.profile, size: 44, ring: true)),
+                      GestureDetector(onTap: () => context.go(Routes.profile), child: UserAvatar(user: me?.profile, size: 40)),
                       const SizedBox(width: Space.sm),
                       Expanded(
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            Text(_greeting(), style: context.text.labelMedium),
-                            Text(me?.profile?.firstName ?? 'هم‌نما', style: context.text.titleLarge, maxLines: 1, overflow: TextOverflow.ellipsis),
+                            Text(_greeting(), style: context.text.labelSmall?.copyWith(color: p.textMuted)),
+                            Text(me?.profile?.firstName ?? 'هم‌نما', style: context.text.titleMedium?.copyWith(fontWeight: FontWeight.w700), maxLines: 1, overflow: TextOverflow.ellipsis),
                           ],
                         ),
                       ),
-                      CircleIconButton(icon: FLucideIcons.heart, tooltip: 'علاقه‌مندی‌ها', onPressed: () => context.push(Routes.favorites)),
+                      CircleIconButton(icon: FLucideIcons.search, tooltip: 'جستجو', size: 40, onPressed: () => context.go(Routes.search)),
+                      CircleIconButton(icon: FLucideIcons.heart, tooltip: 'علاقه‌مندی‌ها', size: 40, onPressed: () => context.push(Routes.favorites)),
                     ],
-                  ),
-                ),
-              ),
-            ),
-            SliverToBoxAdapter(
-              child: Padding(
-                padding: const EdgeInsets.symmetric(horizontal: Space.md),
-                child: Semantics(
-                  button: true,
-                  label: 'جستجوی فیلم و سریال',
-                  child: GestureDetector(
-                    onTap: () => context.go(Routes.search),
-                    child: Container(
-                      height: 50,
-                      padding: const EdgeInsets.symmetric(horizontal: Space.md),
-                      decoration: BoxDecoration(color: p.surfaceHigh, borderRadius: Radii.pill, border: Border.all(color: p.divider)),
-                      child: Row(
-                        children: [
-                          Icon(FLucideIcons.search, color: p.textMuted, size: 20),
-                          const SizedBox(width: Space.sm),
-                          Expanded(child: Text('فیلم، سریال یا بازیگر…', style: context.text.bodyMedium?.copyWith(color: p.textMuted))),
-                          Icon(FLucideIcons.slidersHorizontal, color: p.gold, size: 18),
-                        ],
-                      ),
-                    ),
                   ),
                 ),
               ),
@@ -98,7 +74,7 @@ class HomeScreen extends ConsumerWidget {
                 }
                 final featured = f.sections.first.items.take(6).toList();
                 return [
-                  SliverToBoxAdapter(child: Padding(padding: const EdgeInsets.only(top: Space.md), child: FeaturedCarousel(items: featured))),
+                  SliverToBoxAdapter(child: Padding(padding: const EdgeInsets.only(top: Space.sm), child: FeaturedCarousel(items: featured))),
                   if (f.genres.isNotEmpty) ...[
                     SliverToBoxAdapter(child: SectionHeader(title: 'دسته‌بندی‌ها', actionLabel: 'همه', onAction: () => context.push(Routes.categories))),
                     SliverToBoxAdapter(
@@ -112,9 +88,6 @@ class HomeScreen extends ConsumerWidget {
                           itemBuilder: (_, i) => ActionChip(
                             label: Text(f.genres[i]),
                             onPressed: () => context.go(Uri(path: Routes.search, queryParameters: {'q': f.genres[i]}).toString()),
-                            shape: const StadiumBorder(),
-                            side: BorderSide(color: p.divider),
-                            backgroundColor: p.surfaceHigh,
                           ),
                         ),
                       ),
@@ -122,13 +95,13 @@ class HomeScreen extends ConsumerWidget {
                   ],
                   for (final s in f.sections.skip(1)) ...[
                     SliverToBoxAdapter(child: SectionHeader(title: s.title)),
-                    SliverToBoxAdapter(child: PosterRail(items: s.items, scope: s.key)),
+                    SliverToBoxAdapter(child: BannerRail(items: s.items, scope: s.key)),
                   ],
                   if (f.sections.length == 1) ...[
                     SliverToBoxAdapter(child: SectionHeader(title: f.sections.first.title)),
-                    SliverToBoxAdapter(child: PosterRail(items: f.sections.first.items.skip(6).toList(), scope: 'more')),
+                    SliverToBoxAdapter(child: BannerRail(items: f.sections.first.items.skip(6).toList(), scope: 'more')),
                   ],
-                  const SliverToBoxAdapter(child: SizedBox(height: Space.xxl)),
+                  const SliverToBoxAdapter(child: SizedBox(height: Space.xxxl)),
                 ];
               },
             ),
@@ -151,11 +124,11 @@ class _HomeSkeleton extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            SkeletonBox(height: (w * 1.05).clamp(320, 520), radius: Radii.lg),
+            SkeletonBox(height: (w * .88) / 1.6 + 110, radius: Radii.lg),
             const SizedBox(height: Space.xl),
             const SkeletonBox(width: 140, height: 18),
             const SizedBox(height: Space.sm),
-            Row(children: [for (var i = 0; i < 3; i++) ...[if (i > 0) const SizedBox(width: Space.sm), Expanded(child: SkeletonBox(height: w / 3.2 * 1.5))]]),
+            Row(children: [for (var i = 0; i < 2; i++) ...[if (i > 0) const SizedBox(width: Space.sm), Expanded(flex: i == 0 ? 3 : 1, child: SkeletonBox(height: w * .66 * 9 / 16, radius: Radii.lg))]]),
           ],
         ),
       ),

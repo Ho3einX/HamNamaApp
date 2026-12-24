@@ -165,7 +165,7 @@ class _CommentsScreenState extends ConsumerState<CommentsScreen> {
                     if (_replyTo != null)
                       Row(
                         children: [
-                          Icon(FLucideIcons.reply, size: 14, color: p.gold),
+                          Icon(FLucideIcons.reply, size: 14, color: p.primary),
                           const SizedBox(width: 4),
                           Expanded(child: Text('پاسخ به ${_replyTo!.authorName ?? 'کاربر'}', style: context.text.labelMedium, maxLines: 1, overflow: TextOverflow.ellipsis)),
                           IconButton(tooltip: 'لغو پاسخ', onPressed: () => setState(() => _replyTo = null), icon: const Icon(FLucideIcons.x, size: 16)),

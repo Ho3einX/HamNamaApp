@@ -4,7 +4,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../../app/theme/tokens.dart';
 import '../../../core/services/providers.dart';
 import '../../../core/widgets/feedback.dart';
-import '../../movies/presentation/widgets/poster_card.dart';
+import '../../movies/presentation/widgets/movie_banner_card.dart';
 
 final favoritesProvider = FutureProvider.autoDispose((ref) => ref.watch(moviesRepositoryProvider).favorites());
 
@@ -26,9 +26,9 @@ class FavoritesScreen extends ConsumerWidget {
                 child: LayoutBuilder(
                   builder: (context, c) => GridView.builder(
                     padding: const EdgeInsets.all(Space.md),
-                    gridDelegate: posterGridDelegate(c.maxWidth),
+                    gridDelegate: bannerGridDelegate(c.maxWidth),
                     itemCount: page.items.length,
-                    itemBuilder: (_, i) => PosterCard(item: page.items[i], width: null, heroScope: 'fav'),
+                    itemBuilder: (_, i) => MovieBannerCard(item: page.items[i], heroScope: 'fav', dense: true),
                   ),
                 ),
               ),

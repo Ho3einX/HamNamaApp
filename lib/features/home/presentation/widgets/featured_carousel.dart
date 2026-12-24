@@ -7,14 +7,14 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../../app/router/router.dart';
 import '../../../../app/theme/tokens.dart';
-import '../../../../core/utils/format.dart';
 import '../../../../core/widgets/buttons.dart';
-import '../../../../core/widgets/media_image.dart';
+import '../../../../core/widgets/banner_card.dart';
 import '../../../../core/widgets/surfaces.dart';
 import '../../../movies/domain/models.dart';
 import '../../../movies/presentation/providers.dart';
+import '../../../movies/presentation/widgets/movie_banner_card.dart';
 
-/// Cinematic featured carousel with parallax posters, auto-advance (paused while touching) and pill indicators.
+/// Featured carousel of borderless banner cards, auto-advance (paused while touching) and quiet pill indicators.
 class FeaturedCarousel extends StatefulWidget {
   const FeaturedCarousel({super.key, required this.items});
   final List<CatalogItem> items;
@@ -49,8 +49,10 @@ class _FeaturedCarouselState extends State<FeaturedCarousel> {
   @override
   Widget build(BuildContext context) {
     final p = context.palette;
-    final size = MediaQuery.sizeOf(context);
-    final h = (size.width * 1.12).clamp(360.0, size.height * .62);
+    final width = MediaQuery.sizeOf(context).width;
+    final cardW = width * .88 - 12;
+    // banner + pills + action, all inside one borderless tonal card
+    final h = (cardW - Space.xs * 2) / _FeaturedCard.aspect + Space.xs + Space.sm + 30 + Space.sm + 48 + Space.sm;
     return Column(
       children: [
         SizedBox(
@@ -68,9 +70,10 @@ class _FeaturedCarouselState extends State<FeaturedCarousel> {
                 builder: (context, child) {
                   double delta = 0;
                   if (_page.hasClients && _page.position.haveDimensions) delta = (_page.page ?? 0) - i;
-                  final scale = 1 - (delta.abs() * .06).clamp(0.0, .06);
-                  return Transform.scale(scale: scale, child: _FeaturedCard(item: widget.items[i], parallax: delta, active: i == _index));
+                  final scale = 1 - (delta.abs() * .05).clamp(0.0, .05);
+                  return Transform.scale(scale: scale, alignment: Alignment.topCenter, child: child);
                 },
+                child: _FeaturedCard(item: widget.items[i], active: i == _index),
               ),
             ),
           ),
@@ -83,10 +86,10 @@ class _FeaturedCarouselState extends State<FeaturedCarousel> {
               AnimatedContainer(
                 duration: Motion.normal,
                 curve: Motion.curve,
-                margin: const EdgeInsets.symmetric(horizontal: 3),
-                width: i == _index ? 20 : 6,
-                height: 6,
-                decoration: BoxDecoration(color: i == _index ? p.gold : p.surfaceHighest, borderRadius: Radii.pill),
+                margin: const EdgeInsets.symmetric(horizontal: 2.5),
+                width: i == _index ? 16 : 5,
+                height: 5,
+                decoration: BoxDecoration(color: i == _index ? p.textPrimary.withValues(alpha: .8) : p.surfaceHighest, borderRadius: Radii.pill),
               ),
           ],
         ),
@@ -96,76 +99,74 @@ class _FeaturedCarouselState extends State<FeaturedCarousel> {
 }
 
 class _FeaturedCard extends ConsumerWidget {
-  const _FeaturedCard({required this.item, required this.parallax, required this.active});
+  const _FeaturedCard({required this.item, required this.active});
   final CatalogItem item;
-  final double parallax;
   final bool active;
+
+  static const aspect = 16 / 10;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final p = context.palette;
-    // Rich metadata (genres, synopsis) is loaded only for the visible card.
+    // Rich metadata (genres, wide artwork) is loaded only for the visible card.
     final details = active ? ref.watch(movieDetailsProvider(item.id)).value : null;
     final tag = 'poster-featured-${item.id}';
+    final wide = item.hasBackdrop ? item.backdrop : (details != null && details.thumbnail.isNotEmpty ? details.thumbnail : null);
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 6),
-      child: GestureDetector(
-        onTap: () => context.push(Routes.movie(item.id), extra: tag),
-        child: ClipRRect(
-          borderRadius: const BorderRadius.all(Radius.circular(Radii.lg)),
-          child: Stack(
-            fit: StackFit.expand,
+      child: Align(
+        alignment: Alignment.topCenter,
+        child: BannerCard(
+          filled: true,
+          onTap: () => context.push(Routes.movie(item.id), extra: tag),
+          banner: MovieBanner(
+            url: wide ?? item.poster,
+            fromPoster: wide == null,
+            title: item.title,
+            heroTag: tag,
+            aspectRatio: aspect,
+            radius: Radii.bannerInner,
+          ),
+          pills: [
+            ...catalogPills(context, item, large: true),
+            for (final g in (details?.genres ?? const <String>[]).take(2)) Pill(label: g, large: true),
+          ],
+          action: Row(
             children: [
-              Transform.translate(
-                offset: Offset(parallax * 40, 0),
-                child: Transform.scale(scale: 1.12, child: Hero(tag: tag, child: MediaImage(url: item.poster, radius: BorderRadius.zero))),
+              Expanded(
+                child: AppButton(label: 'تماشا', icon: FLucideIcons.play, height: 48, onPressed: () => context.push(Routes.movie(item.id), extra: tag)),
               ),
-              DecoratedBox(decoration: BoxDecoration(gradient: p.cinemaScrim)),
-              PositionedDirectional(
-                start: Space.lg,
-                end: Space.lg,
-                bottom: Space.lg,
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Wrap(
-                      spacing: 6,
-                      runSpacing: 6,
-                      children: [
-                        if (item.imdb.isNotEmpty && item.imdb != '0') Pill(label: 'IMDb ${Fa.digits(item.imdb)}', icon: FLucideIcons.star, color: p.gold, background: p.scrim),
-                        if (item.year.isNotEmpty) Pill(label: Fa.digits(item.year), background: p.scrim, color: Colors.white),
-                        for (final g in (details?.genres ?? const <String>[]).take(2)) Pill(label: g, background: p.scrim, color: Colors.white),
-                      ],
-                    ),
-                    const SizedBox(height: Space.xs),
-                    Text(item.title, style: context.text.headlineMedium?.copyWith(color: Colors.white), maxLines: 2, overflow: TextOverflow.ellipsis),
-                    AnimatedSize(
-                      duration: Motion.normal,
-                      child: details == null || details.description.isEmpty
-                          ? const SizedBox(width: double.infinity)
-                          : Padding(
-                              padding: const EdgeInsets.only(top: Space.xxs),
-                              child: Text(details.description, maxLines: 2, overflow: TextOverflow.ellipsis, style: context.text.bodySmall?.copyWith(color: Colors.white70)),
-                            ),
-                    ),
-                    const SizedBox(height: Space.sm),
-                    Row(
-                      children: [
-                        Expanded(
-                          child: AppButton(label: 'تماشا', icon: FLucideIcons.play, height: 46, onPressed: () => context.push(Routes.movie(item.id), extra: tag)),
-                        ),
-                        const SizedBox(width: Space.xs),
-                        Expanded(
-                          child: AppButton.secondary(label: 'ساخت اتاق', icon: FLucideIcons.users, height: 46, onPressed: () => context.push(Routes.createRoom(item.id))),
-                        ),
-                      ],
-                    ),
-                  ],
-                ),
-              ),
+              const SizedBox(width: Space.xs),
+              _SoftSquare(icon: FLucideIcons.users, tooltip: 'ساخت اتاق', color: p.textPrimary, onTap: () => context.push(Routes.createRoom(item.id))),
             ],
           ),
+        ),
+      ),
+    );
+  }
+}
+
+/// 48dp soft-filled square action next to a primary button (no outline).
+class _SoftSquare extends StatelessWidget {
+  const _SoftSquare({required this.icon, required this.tooltip, required this.onTap, required this.color});
+  final IconData icon;
+  final String tooltip;
+  final VoidCallback onTap;
+  final Color color;
+
+  @override
+  Widget build(BuildContext context) {
+    final p = context.palette;
+    return Tooltip(
+      message: tooltip,
+      child: Semantics(
+        button: true,
+        label: tooltip,
+        child: Material(
+          color: p.surfaceHigh,
+          borderRadius: Radii.pill,
+          clipBehavior: Clip.antiAlias,
+          child: InkWell(onTap: onTap, child: SizedBox(width: 56, height: 48, child: Icon(icon, size: 20, color: color))),
         ),
       ),
     );
