@@ -8,6 +8,8 @@ import 'typography.dart';
 /// Builds the Forui theme (component foundation) and a matching Material theme (scaffolding, text fields, routes)
 /// from the same palette, for dark (primary experience) and light.
 abstract final class AppTheme {
+  static const _none = OutlineInputBorder(borderRadius: BorderRadius.all(Radius.circular(Radii.md)), borderSide: BorderSide.none);
+
   static FColors _colors(AppPalette p) => FColors(
     brightness: p.brightness,
     systemOverlayStyle: p.isDark ? SystemUiOverlayStyle.light : SystemUiOverlayStyle.dark,
@@ -25,7 +27,8 @@ abstract final class AppTheme {
     error: p.danger,
     errorForeground: Colors.white,
     card: p.surface,
-    border: p.divider,
+    // No strokes anywhere: Forui components separate surfaces by fill only.
+    border: Colors.transparent,
   );
 
   static FThemeData forui(AppPalette p, {bool pill = false}) {
@@ -42,12 +45,12 @@ abstract final class AppTheme {
           );
     final style = FStyle(
       formFieldStyle: FFormFieldStyle.inherit(colors: colors, typography: typography, touch: true),
-      focusedOutlineStyle: FFocusedOutlineStyle(color: p.gold, borderRadius: radius.md),
+      focusedOutlineStyle: FFocusedOutlineStyle(color: p.primary.withValues(alpha: .6), borderRadius: radius.md),
       iconStyle: IconThemeData(color: p.textPrimary, size: 20),
       sizes: FSizes.inherit(touch: true),
       tappableStyle: FTappableStyle(),
       borderRadius: radius,
-      shadow: const [BoxShadow(color: Color(0x33000000), blurRadius: 18, offset: Offset(0, 8))],
+      shadow: const [BoxShadow(color: Color(0x1F000000), blurRadius: 24, offset: Offset(0, 10))],
     );
     return FThemeData(colors: colors, touch: true, typography: typography, style: style, debugLabel: 'Hamnama ${p.brightness.name}');
   }
@@ -71,23 +74,80 @@ abstract final class AppTheme {
       ),
       textTheme: text,
       iconTheme: IconThemeData(color: p.textPrimary, size: 22),
-      dividerTheme: DividerThemeData(color: p.divider, thickness: 1, space: 1),
+      // Minimal, borderless: dividers are invisible spacing, surfaces are told apart by tone only.
+      dividerTheme: const DividerThemeData(color: Colors.transparent, thickness: 0, space: Space.sm),
       splashFactory: InkSparkle.splashFactory,
-      textSelectionTheme: TextSelectionThemeData(cursorColor: p.gold, selectionColor: p.gold.withValues(alpha: .3), selectionHandleColor: p.gold),
+      textSelectionTheme: TextSelectionThemeData(cursorColor: p.primary, selectionColor: p.primary.withValues(alpha: .25), selectionHandleColor: p.primary),
       inputDecorationTheme: InputDecorationThemeData(
         filled: true,
-        fillColor: p.surfaceHigh,
+        fillColor: WidgetStateColor.resolveWith((s) {
+          if (s.contains(WidgetState.error)) return p.danger.withValues(alpha: p.isDark ? .14 : .08);
+          if (s.contains(WidgetState.focused)) return p.surfaceHighest;
+          return p.surfaceHigh;
+        }),
+        hoverColor: Colors.transparent,
         hintStyle: text.bodyMedium?.copyWith(color: p.textMuted),
         labelStyle: text.bodyMedium,
-        contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
-        border: const OutlineInputBorder(borderRadius: BorderRadius.all(Radius.circular(Radii.md)), borderSide: BorderSide.none),
-        enabledBorder: OutlineInputBorder(borderRadius: const BorderRadius.all(Radius.circular(Radii.md)), borderSide: BorderSide(color: p.divider)),
-        focusedBorder: OutlineInputBorder(borderRadius: const BorderRadius.all(Radius.circular(Radii.md)), borderSide: BorderSide(color: p.gold, width: 1.4)),
-        errorBorder: OutlineInputBorder(borderRadius: const BorderRadius.all(Radius.circular(Radii.md)), borderSide: BorderSide(color: p.danger)),
-        focusedErrorBorder: OutlineInputBorder(borderRadius: const BorderRadius.all(Radius.circular(Radii.md)), borderSide: BorderSide(color: p.danger, width: 1.4)),
+        floatingLabelStyle: text.labelMedium?.copyWith(color: p.textSecondary),
+        prefixIconColor: p.textMuted,
+        suffixIconColor: p.textMuted,
+        contentPadding: const EdgeInsets.symmetric(horizontal: 18, vertical: 16),
+        border: _none,
+        enabledBorder: _none,
+        focusedBorder: _none,
+        errorBorder: _none,
+        focusedErrorBorder: _none,
+        disabledBorder: _none,
       ),
-      bottomSheetTheme: BottomSheetThemeData(backgroundColor: p.surface, modalBackgroundColor: p.surface, shape: const RoundedRectangleBorder(borderRadius: Radii.sheet)),
-      snackBarTheme: SnackBarThemeData(backgroundColor: p.surfaceHighest, contentTextStyle: text.bodyMedium?.copyWith(color: p.textPrimary), behavior: SnackBarBehavior.floating),
+      chipTheme: ChipThemeData(
+        backgroundColor: p.surfaceHigh,
+        selectedColor: p.primary.withValues(alpha: p.isDark ? .22 : .14),
+        disabledColor: p.surface,
+        side: BorderSide.none,
+        shape: const StadiumBorder(),
+        showCheckmark: false,
+        labelStyle: text.labelMedium?.copyWith(color: p.textPrimary),
+        secondaryLabelStyle: text.labelMedium?.copyWith(color: p.primary),
+        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+        iconTheme: IconThemeData(color: p.textSecondary, size: 15),
+      ),
+      segmentedButtonTheme: SegmentedButtonThemeData(
+        style: ButtonStyle(
+          side: const WidgetStatePropertyAll(BorderSide.none),
+          shape: const WidgetStatePropertyAll(StadiumBorder()),
+          backgroundColor: WidgetStateColor.resolveWith((s) => s.contains(WidgetState.selected) ? p.primary.withValues(alpha: p.isDark ? .22 : .14) : p.surfaceHigh),
+          foregroundColor: WidgetStateColor.resolveWith((s) => s.contains(WidgetState.selected) ? p.textPrimary : p.textSecondary),
+          minimumSize: const WidgetStatePropertyAll(Size(0, 46)),
+        ),
+      ),
+      tabBarTheme: TabBarThemeData(
+        dividerColor: Colors.transparent,
+        dividerHeight: 0,
+        indicatorSize: TabBarIndicatorSize.tab,
+        indicator: BoxDecoration(color: p.surfaceHighest, borderRadius: Radii.pill),
+        labelColor: p.textPrimary,
+        unselectedLabelColor: p.textMuted,
+        labelStyle: text.labelLarge,
+        unselectedLabelStyle: text.labelLarge,
+        overlayColor: const WidgetStatePropertyAll(Colors.transparent),
+        splashFactory: NoSplash.splashFactory,
+      ),
+      listTileTheme: ListTileThemeData(
+        iconColor: p.textSecondary,
+        shape: const RoundedRectangleBorder(borderRadius: Radii.card),
+        titleTextStyle: text.titleSmall,
+        subtitleTextStyle: text.bodySmall?.copyWith(color: p.textMuted),
+      ),
+      switchTheme: SwitchThemeData(
+        trackOutlineColor: const WidgetStatePropertyAll(Colors.transparent),
+        thumbColor: WidgetStateColor.resolveWith((s) => s.contains(WidgetState.selected) ? p.onPrimary : p.textMuted),
+        trackColor: WidgetStateColor.resolveWith((s) => s.contains(WidgetState.selected) ? p.primary : p.surfaceHighest),
+      ),
+      popupMenuTheme: PopupMenuThemeData(color: p.surfaceHigh, elevation: 0, shape: const RoundedRectangleBorder(borderRadius: Radii.card), textStyle: text.bodyMedium),
+      dialogTheme: DialogThemeData(backgroundColor: p.surface, elevation: 0, shape: const RoundedRectangleBorder(borderRadius: BorderRadius.all(Radius.circular(Radii.xl)))),
+      progressIndicatorTheme: ProgressIndicatorThemeData(color: p.primary, linearTrackColor: p.surfaceHighest, circularTrackColor: Colors.transparent),
+      bottomSheetTheme: BottomSheetThemeData(backgroundColor: p.surface, modalBackgroundColor: p.surface, elevation: 0, modalElevation: 0, shape: const RoundedRectangleBorder(borderRadius: Radii.sheet)),
+      snackBarTheme: SnackBarThemeData(backgroundColor: p.surfaceHighest, elevation: 0, shape: const RoundedRectangleBorder(borderRadius: Radii.card), contentTextStyle: text.bodyMedium?.copyWith(color: p.textPrimary), behavior: SnackBarBehavior.floating),
       pageTransitionsTheme: const PageTransitionsTheme(
         builders: {TargetPlatform.android: FadeForwardsPageTransitionsBuilder(), TargetPlatform.iOS: FadeForwardsPageTransitionsBuilder()},
       ),
@@ -97,7 +157,8 @@ abstract final class AppTheme {
         elevation: 0,
         centerTitle: false,
         foregroundColor: p.textPrimary,
-        titleTextStyle: text.titleLarge,
+        titleTextStyle: text.titleMedium,
+        scrolledUnderElevation: 0,
         systemOverlayStyle: p.isDark ? SystemUiOverlayStyle.light : SystemUiOverlayStyle.dark,
       ),
     );

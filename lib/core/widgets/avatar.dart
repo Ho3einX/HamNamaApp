@@ -45,7 +45,8 @@ class UserAvatar extends ConsumerWidget {
       width: size,
       height: size,
       padding: ring ? const EdgeInsets.all(2) : EdgeInsets.zero,
-      decoration: BoxDecoration(shape: BoxShape.circle, gradient: ring ? p.brandGradient : null),
+      // [ring] is a soft tonal halo (no stroke, no gradient)
+      decoration: BoxDecoration(shape: BoxShape.circle, color: ring ? p.primary.withValues(alpha: p.isDark ? .35 : .22) : null),
       child: ClipOval(child: ColoredBox(color: p.surfaceHighest, child: img)),
     );
     return Semantics(
@@ -77,7 +78,7 @@ class UserAvatar extends ConsumerWidget {
 
   Widget _initial(AppPalette p) => Container(
     alignment: Alignment.center,
-    decoration: BoxDecoration(gradient: LinearGradient(colors: [p.primaryStrong, p.ember])),
+    decoration: BoxDecoration(color: p.primary.withValues(alpha: p.isDark ? .55 : .85)),
     child: Text(user?.initial ?? '؟', style: TextStyle(color: p.onPrimary, fontWeight: FontWeight.w700, fontSize: size * .4)),
   );
 }

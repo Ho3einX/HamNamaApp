@@ -1,17 +1,31 @@
 import '../../../shared/models/json.dart';
 
 class CatalogItem {
-  const CatalogItem({required this.id, required this.title, required this.poster, this.year = '', this.imdb = ''});
+  const CatalogItem({required this.id, required this.title, required this.poster, this.year = '', this.imdb = '', this.backdrop = ''});
   final String id;
   final String title;
   final String poster;
   final String year;
   final String imdb;
 
-  factory CatalogItem.fromJson(Json j) =>
-      CatalogItem(id: str(j['id'] ?? j['movieId']), title: str(j['title']), poster: str(j['poster']), year: str(j['year']), imdb: str(j['imdb']));
+  /// Wide artwork (backdrop / fanart) when the catalog provides one; empty otherwise.
+  final String backdrop;
 
-  Json toJson() => {'id': id, 'title': title, 'poster': poster, 'year': year, 'imdb': imdb};
+  bool get hasBackdrop => backdrop.isNotEmpty;
+
+  /// Image for landscape banner cards: the backdrop, or the poster (cropped to cover) as a fallback.
+  String get banner => hasBackdrop ? backdrop : poster;
+
+  factory CatalogItem.fromJson(Json j) => CatalogItem(
+    id: str(j['id'] ?? j['movieId']),
+    title: str(j['title']),
+    poster: str(j['poster']),
+    year: str(j['year']),
+    imdb: str(j['imdb']),
+    backdrop: str(j['backdrop'] ?? j['fanart'] ?? j['thumbnail']),
+  );
+
+  Json toJson() => {'id': id, 'title': title, 'poster': poster, 'year': year, 'imdb': imdb, if (hasBackdrop) 'backdrop': backdrop};
 }
 
 class HomeSection {

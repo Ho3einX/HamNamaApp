@@ -27,10 +27,8 @@ class AppShell extends ConsumerWidget {
     return Scaffold(
       body: Column(children: [const ConnectionBanner(), Expanded(child: shell)]),
       bottomNavigationBar: DecoratedBox(
-        decoration: BoxDecoration(
-          color: p.surface,
-          border: Border(top: BorderSide(color: p.divider)),
-        ),
+        // borderless bar: separated from content by tone only
+        decoration: BoxDecoration(color: p.surface),
         child: FBottomNavigationBar(
           safeAreaBottom: true,
           index: shell.currentIndex,

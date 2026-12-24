@@ -5,7 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../app/theme/app_theme.dart';
 import '../../app/theme/tokens.dart';
 
-/// Pill button on top of Forui [FButton]. Blocks duplicate taps while [loading].
+/// Borderless pill button on top of Forui [FButton]. Blocks duplicate taps while [loading].
 class AppButton extends StatelessWidget {
   const AppButton({
     super.key,
@@ -21,8 +21,13 @@ class AppButton extends StatelessWidget {
   const AppButton.secondary({super.key, required this.label, required this.onPressed, this.icon, this.loading = false, this.expand = true, this.height = 52})
     : variant = FButtonVariant.secondary;
 
+  @Deprecated('Outlined buttons are gone from the design; use AppButton.soft')
   const AppButton.outline({super.key, required this.label, required this.onPressed, this.icon, this.loading = false, this.expand = true, this.height = 52})
-    : variant = FButtonVariant.outline;
+    : variant = FButtonVariant.secondary;
+
+  /// Quiet tonal button (soft fill, no outline): the low-emphasis action next to a primary one.
+  const AppButton.soft({super.key, required this.label, required this.onPressed, this.icon, this.loading = false, this.expand = true, this.height = 52})
+    : variant = FButtonVariant.secondary;
 
   const AppButton.ghost({super.key, required this.label, required this.onPressed, this.icon, this.loading = false, this.expand = false, this.height = 44})
     : variant = FButtonVariant.ghost;
@@ -76,13 +81,16 @@ class AppButton extends StatelessWidget {
 
 /// Round icon button (48dp touch target) used on posters, players and app bars.
 class CircleIconButton extends StatelessWidget {
-  const CircleIconButton({super.key, required this.icon, required this.onPressed, required this.tooltip, this.size = 44, this.filled = true, this.color});
+  const CircleIconButton({super.key, required this.icon, required this.onPressed, required this.tooltip, this.size = 44, this.filled = true, this.color, this.background});
   final IconData icon;
   final VoidCallback? onPressed;
   final String tooltip;
   final double size;
   final bool filled;
   final Color? color;
+
+  /// Fill when [filled]; defaults to frosted glass (reads on artwork). Pass a tonal surface on plain pages.
+  final Color? background;
 
   @override
   Widget build(BuildContext context) {
@@ -93,7 +101,7 @@ class CircleIconButton extends StatelessWidget {
         button: true,
         label: tooltip,
         child: Material(
-          color: filled ? p.glass : Colors.transparent,
+          color: filled ? (background ?? p.glass) : Colors.transparent,
           shape: const CircleBorder(),
           clipBehavior: Clip.antiAlias,
           child: InkWell(

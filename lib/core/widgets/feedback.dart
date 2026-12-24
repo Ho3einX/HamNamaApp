@@ -77,7 +77,7 @@ class ErrorView extends StatelessWidget {
       illustration: f.isNetwork ? Illustrations.offline : Illustrations.error,
       title: f.isNetwork ? 'اتصال برقرار نیست' : 'مشکلی پیش آمد',
       message: f.message,
-      action: onRetry == null ? null : AppButton.outline(label: 'تلاش دوباره', icon: FLucideIcons.rotateCw, expand: false, onPressed: onRetry),
+      action: onRetry == null ? null : AppButton.soft(label: 'تلاش دوباره', icon: FLucideIcons.rotateCw, expand: false, onPressed: onRetry),
     );
   }
 }
@@ -135,10 +135,10 @@ class _BrandSpinnerState extends State<BrandSpinner> with SingleTickerProviderSt
             child: Container(
               width: widget.size * .55,
               height: widget.size * .55,
-              decoration: BoxDecoration(border: Border.all(color: c, width: widget.size * .09), borderRadius: BorderRadius.circular(widget.size * .14)),
+              decoration: BoxDecoration(color: c.withValues(alpha: .85), borderRadius: BorderRadius.circular(widget.size * .14)),
             ),
           );
-          return Stack(alignment: Alignment.center, children: [frame(p.gold, shift), frame(p.primary, -shift)]);
+          return Stack(alignment: Alignment.center, children: [frame(p.textMuted, shift), frame(p.primary, -shift)]);
         },
       ),
     );
@@ -151,7 +151,7 @@ void showAppToast(BuildContext context, String message, {bool error = false, boo
     showFToast(
       context: context,
       title: Text(message),
-      icon: Icon(error ? FLucideIcons.circleAlert : (success ? FLucideIcons.circleCheck : FLucideIcons.info), color: error ? p.danger : (success ? p.success : p.gold)),
+      icon: Icon(error ? FLucideIcons.circleAlert : (success ? FLucideIcons.circleCheck : FLucideIcons.info), color: error ? p.danger : (success ? p.success : p.textSecondary)),
       duration: const Duration(seconds: 3),
     );
   } catch (_) {
@@ -180,7 +180,7 @@ Future<bool> confirm(BuildContext context, {required String title, required Stri
                 ? AppButton.danger(label: confirmLabel, onPressed: () => Navigator.of(ctx).pop(true))
                 : AppButton(label: confirmLabel, onPressed: () => Navigator.of(ctx).pop(true)),
             const SizedBox(height: Space.xs),
-            AppButton.outline(label: 'انصراف', onPressed: () => Navigator.of(ctx).pop(false)),
+            AppButton.soft(label: 'انصراف', onPressed: () => Navigator.of(ctx).pop(false)),
           ],
         ),
       ),
@@ -208,8 +208,8 @@ Future<T?> showAppSheet<T>(BuildContext context, {String? title, required Widget
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               const SizedBox(height: Space.xs),
-              Center(child: Container(width: 40, height: 4, decoration: BoxDecoration(color: p.divider, borderRadius: Radii.pill))),
-              if (title != null) Padding(padding: const EdgeInsets.fromLTRB(Space.lg, Space.md, Space.lg, Space.xs), child: Text(title, style: ctx.text.titleLarge)),
+              Center(child: Container(width: 36, height: 4, decoration: BoxDecoration(color: p.surfaceHighest, borderRadius: Radii.pill))),
+              if (title != null) Padding(padding: const EdgeInsets.fromLTRB(Space.lg, Space.md, Space.lg, Space.sm), child: Text(title, style: ctx.text.titleMedium?.copyWith(fontWeight: FontWeight.w700))),
               Flexible(child: scrollable ? SingleChildScrollView(child: builder(ctx)) : builder(ctx)),
             ],
           ),

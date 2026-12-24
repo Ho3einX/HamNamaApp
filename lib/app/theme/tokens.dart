@@ -67,6 +67,26 @@ class AppPalette extends ThemeExtension<AppPalette> {
     stops: const [0, .45, .82, 1],
   );
 
+  /// Soft bottom fade used on movie banners: artwork stays clean on top, the title sits on the darker bottom.
+  /// Identical in both themes because the title over artwork is always white.
+  LinearGradient get bannerScrim => const LinearGradient(
+    begin: Alignment.topCenter,
+    end: Alignment.bottomCenter,
+    colors: [Color(0x00000000), Color(0x14000000), Color(0x8C000000), Color(0xC7000000)],
+    stops: [0, .4, .78, 1],
+  );
+
+  /// Fades a full-bleed header image into the page background (title then sits on the page, readable in both themes).
+  LinearGradient get headerFade => LinearGradient(
+    begin: Alignment.topCenter,
+    end: Alignment.bottomCenter,
+    colors: [background.withValues(alpha: .0), background.withValues(alpha: .0), background.withValues(alpha: .72), background],
+    stops: const [0, .45, .82, 1],
+  );
+
+  /// Soft fill for chips, info pills and secondary controls (no outlines anywhere in the app).
+  Color get softFill => surfaceHigh;
+
   /// Dark cinematic scrim for text over artwork, identical in both themes (white text stays legible on light).
   LinearGradient get cinemaScrim => const LinearGradient(
     begin: Alignment.topCenter,
@@ -77,10 +97,10 @@ class AppPalette extends ThemeExtension<AppPalette> {
 
   static const dark = AppPalette(
     brightness: Brightness.dark,
-    background: Color(0xFF09080A),
-    surface: Color(0xFF151316),
-    surfaceHigh: Color(0xFF1E1B1F),
-    surfaceHighest: Color(0xFF2A262B),
+    background: Color(0xFF0B0B0D),
+    surface: Color(0xFF141416),
+    surfaceHigh: Color(0xFF1B1B1E),
+    surfaceHighest: Color(0xFF25252A),
     primary: Color(0xFFC23E26),
     primaryStrong: Color(0xFF8E2515),
     onPrimary: Color(0xFFFFF7F2),
@@ -102,10 +122,10 @@ class AppPalette extends ThemeExtension<AppPalette> {
   /// Light theme designed on its own: warm paper whites, deeper accents for contrast (not an inversion of dark).
   static const light = AppPalette(
     brightness: Brightness.light,
-    background: Color(0xFFF7F5F2),
+    background: Color(0xFFF6F4F1),
     surface: Color(0xFFFFFFFF),
-    surfaceHigh: Color(0xFFF0ECE7),
-    surfaceHighest: Color(0xFFE6E0D9),
+    surfaceHigh: Color(0xFFEEEBE7),
+    surfaceHighest: Color(0xFFE4E0DB),
     primary: Color(0xFFA9311C),
     primaryStrong: Color(0xFF7E2010),
     onPrimary: Color(0xFFFFFFFF),
@@ -173,7 +193,11 @@ abstract final class Radii {
   static const md = 14.0;
   static const lg = 20.0;
   static const xl = 28.0;
-  static const card = BorderRadius.all(Radius.circular(md));
+  static const card = BorderRadius.all(Radius.circular(lg));
+  static const banner = BorderRadius.all(Radius.circular(lg));
+
+  /// Banner nested inside a filled card (card radius minus its padding, so the corners stay concentric).
+  static const bannerInner = BorderRadius.all(Radius.circular(lg - 8));
   static const poster = BorderRadius.all(Radius.circular(14));
   static const sheet = BorderRadius.vertical(top: Radius.circular(xl));
   static const pill = BorderRadius.all(Radius.circular(999));
