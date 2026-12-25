@@ -10,6 +10,11 @@
     <domain-config cleartextTrafficPermitted="true">
         <domain includeSubdomains="true">bazigah.xyz</domain>
     </domain-config>
+    <!-- Current backend server (no domain/TLS yet). Payloads are still end-to-end RSA+AES-GCM encrypted and
+         the server key is pinned; remove this once the API moves to https://api.hamnama.ir. -->
+    <domain-config cleartextTrafficPermitted="true">
+        <domain includeSubdomains="false">185.215.247.222</domain>
+    </domain-config>
     <debug-overrides>
         <trust-anchors>
             <certificates src="system" />

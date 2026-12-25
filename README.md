@@ -83,3 +83,11 @@ HAMNMA_E2E_URL=http://127.0.0.1:3000 flutter test test/e2e   # ۶ تست روی 
 - [قرارداد بک‌اند و محدودیت‌ها](docs/BACKEND_CONTRACT.md)
 - [امنیت کلاینت](docs/SECURITY.md)
 - [انتشار، امضا و Deep Link](docs/RELEASE.md)
+
+## بیلد برای سرور فعلی (185.215.247.222)
+هر پوش روی `main` در GitHub Actions (ورک‌فلو «Android APK (server build)») فایل‌های APK را با `config/server.json` می‌سازد و در Release با تگ `server-latest` و در Artifacts می‌گذارد. پین کلید RSA از `secrets.RSA_KEY_PINS` یا در نبودش از `GET /crypto/public-key` سرور خوانده می‌شود.
+بیلد دستی:
+```bash
+flutter build apk --release --split-per-abi --dart-define-from-file=config/server.json --dart-define=RSA_KEY_PINS=<pin>
+```
+

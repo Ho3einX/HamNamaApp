@@ -1,0 +1,85 @@
+name: Android APK (server build)
+
+# Builds release APKs that talk to the backend in config/server.json.
+# The RSA key pin comes from the repo secret RSA_KEY_PINS when set, otherwise it is read from the
+# running server's /crypto/public-key at build time.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.50.3'
+          channel: stable
+          cache: true
+
+      - name: Resolve server RSA pin
+        id: pin
+        env:
+          PIN_SECRET: ${{ secrets.RSA_KEY_PINS }}
+        run: |
+          base=$(jq -r .API_BASE_URL config/server.json)
+          pin="$PIN_SECRET"
+          if [ -z "$pin" ]; then
+            pin=$(curl -fsS --retry 3 --max-time 15 "$base/crypto/public-key" | jq -r .sha256)
+          fi
+          if [ -z "$pin" ] || [ "$pin" = "null" ]; then
+            echo "::error::Could not get the server RSA pin. Set repo secret RSA_KEY_PINS or make $base reachable."
+            exit 1
+          fi
+          echo "pin=$pin" >> "$GITHUB_OUTPUT"
+          echo "RSA pin: $pin"
+
+      - name: Build APKs
+        run: |
+          flutter pub get
+          flutter build apk --release --split-per-abi \
+            --dart-define-from-file=config/server.json \
+            --dart-define=RSA_KEY_PINS=${{ steps.pin.outputs.pin }}
+          mkdir -p out
+          for f in build/app/outputs/flutter-apk/app-*-release.apk; do
+            cp "$f" "out/hamnama-$(basename "$f" | sed 's/^app-//; s/-release//')"
+          done
+          flutter build apk --release \
+            --dart-define-from-file=config/server.json \
+            --dart-define=RSA_KEY_PINS=${{ steps.pin.outputs.pin }}
+          cp build/app/outputs/flutter-apk/app-release.apk out/hamnama-universal.apk
+          ls -la out
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: hamnama-apk
+          path: out/*.apk
+
+      - name: Move tag server-latest to this commit
+        run: |
+          git tag -f server-latest
+          git push -f origin refs/tags/server-latest
+
+      - name: Publish release "server-latest"
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: server-latest
+          name: هم‌نما — بیلد سرور 185.215.247.222
+          prerelease: true
+          make_latest: false
+          files: out/*.apk
+          body: |
+            API: http://185.215.247.222:3000 — commit ${{ github.sha }}
+            گوشی‌های جدید: hamnama-arm64-v8a.apk — مطمئن نیستید: hamnama-universal.apk

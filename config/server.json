@@ -1,0 +1,7 @@
+{
+  "API_BASE_URL": "http://185.215.247.222:3000",
+  "ALLOW_INSECURE_HTTP": true,
+  "RSA_KEY_PINS": "",
+  "TLS_PINS": "",
+  "DEEP_LINK_HOST": "hamnama.ir"
+}
