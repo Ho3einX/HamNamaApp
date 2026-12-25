@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../../app/theme/tokens.dart';
+import '../../../../core/layout/responsive.dart';
 import '../../../movies/domain/models.dart';
 import '../../../movies/presentation/providers.dart';
 import '../../../movies/presentation/widgets/movie_banner.dart';
@@ -18,7 +19,8 @@ class FeaturedCarousel extends StatefulWidget {
 }
 
 class _FeaturedCarouselState extends State<FeaturedCarousel> {
-  late final PageController _page = PageController(viewportFraction: .92);
+  PageController _page = PageController(viewportFraction: .92);
+  double _fraction = .92;
   Timer? _auto;
   int _index = 0;
   bool _touching = false;
@@ -44,11 +46,20 @@ class _FeaturedCarouselState extends State<FeaturedCarousel> {
   Widget build(BuildContext context) {
     final p = context.palette;
     final size = MediaQuery.sizeOf(context);
-    final h = (size.width * .6).clamp(200.0, 340.0);
+    // Phones show one banner with a peek of the next; tablets show ~1.6, desktop ~2.2.
+    final fraction = responsive(context, compact: .92, medium: .62, expanded: .46);
+    if (fraction != _fraction) {
+      final old = _page;
+      _fraction = fraction;
+      _page = PageController(viewportFraction: fraction, initialPage: _index);
+      WidgetsBinding.instance.addPostFrameCallback((_) => old.dispose());
+    }
+    final h = (size.width * fraction * .62).clamp(200.0, 360.0);
     return Column(
       children: [
         SizedBox(
           height: h,
+          child: RepaintBoundary(
           child: Listener(
             onPointerDown: (_) => _touching = true,
             onPointerUp: (_) => _touching = false,
@@ -59,14 +70,17 @@ class _FeaturedCarouselState extends State<FeaturedCarousel> {
               onPageChanged: (i) => setState(() => _index = i),
               itemBuilder: (context, i) => AnimatedBuilder(
                 animation: _page,
+                // The card is built once and only transformed per frame.
+                child: _FeaturedCard(item: widget.items[i], active: i == _index),
                 builder: (context, child) {
                   double delta = 0;
                   if (_page.hasClients && _page.position.haveDimensions) delta = (_page.page ?? 0) - i;
                   final scale = 1 - (delta.abs() * .04).clamp(0.0, .04);
-                  return Transform.scale(scale: scale, child: _FeaturedCard(item: widget.items[i], active: i == _index));
+                  return Transform.scale(scale: scale, child: child);
                 },
               ),
             ),
+          ),
           ),
         ),
         const SizedBox(height: Space.sm),

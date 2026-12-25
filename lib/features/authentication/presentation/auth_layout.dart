@@ -2,6 +2,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../app/theme/tokens.dart';
+import '../../../core/layout/responsive.dart';
 
 /// Telegram-style auth page: one plain surface, centered mark, title and hint, and a round "next" FAB
 /// ([action], usually a NextFab) that rides above the keyboard.
@@ -25,7 +26,8 @@ class AuthLayout extends StatelessWidget {
         top: false,
         child: SingleChildScrollView(
           keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
-          padding: const EdgeInsets.fromLTRB(Space.xl, Space.xs, Space.xl, 96),
+          // Forms stay phone-width on tablets/desktop (centered) instead of stretching edge to edge.
+          padding: EdgeInsets.fromLTRB(Space.xl + context.centeredInset(440), Space.xs, Space.xl + context.centeredInset(440), 96),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [

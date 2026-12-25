@@ -10,6 +10,7 @@ import '../../../core/widgets/buttons.dart';
 import '../../../core/widgets/feedback.dart';
 import '../../../core/widgets/shimmer.dart';
 import '../../../core/widgets/surfaces.dart';
+import '../../../core/widgets/motion.dart';
 import '../../authentication/presentation/session_controller.dart';
 import '../../movies/presentation/providers.dart';
 import '../../movies/presentation/widgets/movie_banner.dart';
@@ -76,7 +77,7 @@ class HomeScreen extends ConsumerWidget {
                 }
                 final featured = f.sections.first.items.take(6).toList();
                 return [
-                  SliverToBoxAdapter(child: Padding(padding: const EdgeInsets.only(top: Space.sm), child: FeaturedCarousel(items: featured))),
+                  SliverToBoxAdapter(child: FadeSlideIn(child: Padding(padding: const EdgeInsets.only(top: Space.sm), child: FeaturedCarousel(items: featured)))),
                   if (f.genres.isNotEmpty) ...[
                     SliverToBoxAdapter(child: SectionHeader(title: 'دسته‌بندی‌ها', actionLabel: 'همه', onAction: () => context.push(Routes.categories))),
                     SliverToBoxAdapter(
@@ -100,8 +101,18 @@ class HomeScreen extends ConsumerWidget {
                   ],
                   // Rows alternate: the first after the hero is wide movie banners, the rest poster rails.
                   for (final (i, s) in f.sections.skip(1).indexed) ...[
-                    SliverToBoxAdapter(child: SectionHeader(title: s.title)),
-                    SliverToBoxAdapter(child: i == 0 ? BannerRail(items: s.items, scope: s.key) : PosterRail(items: s.items, scope: s.key)),
+                    SliverToBoxAdapter(
+                      child: FadeSlideIn(
+                        index: i + 2,
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.stretch,
+                          children: [
+                            SectionHeader(title: s.title),
+                            RepaintBoundary(child: i == 0 ? BannerRail(items: s.items, scope: s.key) : PosterRail(items: s.items, scope: s.key)),
+                          ],
+                        ),
+                      ),
+                    ),
                   ],
                   if (f.sections.length == 1) ...[
                     SliverToBoxAdapter(child: SectionHeader(title: f.sections.first.title)),

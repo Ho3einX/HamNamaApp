@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../app/router/router.dart';
 import '../../../app/theme/tokens.dart';
+import '../../../core/layout/responsive.dart';
 import '../../../core/errors/app_failure.dart';
 import '../../../core/network/offline_queue.dart';
 import '../../../core/services/providers.dart';
@@ -168,7 +169,9 @@ class _BodyState extends ConsumerState<_Body> {
             ),
           ),
         ),
-        SliverPadding(
+        SliverReadableWidth(
+          maxWidth: 900,
+          sliver: SliverPadding(
           padding: const EdgeInsets.symmetric(horizontal: Space.md),
           sliver: SliverList.list(
             children: [
@@ -208,6 +211,7 @@ class _BodyState extends ConsumerState<_Body> {
               SizedBox(height: MediaQuery.paddingOf(context).bottom + Space.xxl),
             ],
           ),
+        ),
         ),
       ],
     );

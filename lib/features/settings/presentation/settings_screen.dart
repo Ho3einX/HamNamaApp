@@ -55,6 +55,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
         SliverList.list(
         children: [
           TgSection(
+            entranceIndex: 0,
             title: 'ظاهر',
             children: [
               themeRow(ThemeMode.system, FLucideIcons.smartphone, 'هماهنگ با سیستم', const Color(0xFF8E8E93)),
@@ -63,6 +64,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
             ],
           ),
           TgSection(
+            entranceIndex: 1,
             title: 'اعلان‌ها',
             dividerIndent: 14,
             children: [
@@ -72,6 +74,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
             ],
           ),
           TgSection(
+            entranceIndex: 2,
             title: 'حریم خصوصی و امنیت',
             footer: risk != null && risk.isElevated
                 ? 'نشانه‌هایی از روت/جیلبریک یا ابزارهای اشکال‌زدایی روی این دستگاه دیده شد. امنیت حساب روی چنین دستگاهی کمتر است.'
@@ -86,6 +89,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
             ],
           ),
           TgSection(
+            entranceIndex: 3,
             title: 'درباره',
             children: [
               TgTile(icon: FLucideIcons.info, iconColor: p.primary, title: 'هم‌نما', subtitle: info == null ? null : 'نسخهٔ ${Fa.digits(info.version)} (${Fa.digits(info.buildNumber)})'),

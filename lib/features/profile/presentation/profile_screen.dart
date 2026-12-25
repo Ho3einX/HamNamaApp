@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../app/router/router.dart';
 import '../../../app/theme/tokens.dart';
+import '../../../core/layout/responsive.dart';
 import '../../../core/utils/format.dart';
 import '../../../core/widgets/avatar.dart';
 import '../../../core/widgets/feedback.dart';
@@ -29,7 +30,7 @@ class ProfileScreen extends ConsumerWidget {
         },
         child: ListView(
           physics: const AlwaysScrollableScrollPhysics(parent: BouncingScrollPhysics()),
-          padding: EdgeInsets.zero,
+          padding: EdgeInsets.symmetric(horizontal: context.centeredInset()),
           children: [
             // Telegram for iOS profile header: centered avatar, name and phone on the canvas, "Edit" as a nav text action.
             Padding(
@@ -55,6 +56,7 @@ class ProfileScreen extends ConsumerWidget {
               loading: () => const SizedBox(height: 72, child: LoadingView()),
               error: (e, _) => ErrorView(error: e, compact: true, onRetry: () => ref.invalidate(mySubscriptionProvider)),
               data: (m) => TgSection(
+                entranceIndex: 1,
                 title: 'اشتراک',
                 children: [
                   TgTile(
@@ -69,6 +71,7 @@ class ProfileScreen extends ConsumerWidget {
               ),
             ),
             TgSection(
+              entranceIndex: 2,
               children: [
                 TgTile(icon: FLucideIcons.heart, iconColor: const Color(0xFFEB5545), title: 'علاقه‌مندی‌ها', onTap: () => context.push(Routes.favorites)),
                 TgTile(icon: FLucideIcons.receipt, iconColor: const Color(0xFF3FB950), title: 'پرداخت‌ها و سوابق اشتراک', onTap: () => context.push(Routes.payments)),
@@ -77,6 +80,7 @@ class ProfileScreen extends ConsumerWidget {
               ],
             ),
             TgSection(
+              entranceIndex: 3,
               children: [
                 TgTile(
                   icon: FLucideIcons.logOut,

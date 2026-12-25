@@ -5,6 +5,8 @@ import 'package:forui/forui.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../app/theme/tokens.dart';
+import '../layout/responsive.dart';
+import 'motion.dart';
 
 /// Frosted glass panel (used sparingly: player overlays, floating bars).
 class Glass extends StatelessWidget {
@@ -80,7 +82,10 @@ class SectionHeader extends StatelessWidget {
 /// iOS inset-grouped section (Telegram for iOS): rounded block inset from the edges, muted caption above,
 /// muted footnote below, hairlines between rows that start after the icon.
 class TgSection extends StatelessWidget {
-  const TgSection({super.key, this.title, this.footer, required this.children, this.dividerIndent = 60, this.margin = const EdgeInsets.fromLTRB(16, 0, 16, 22)});
+  const TgSection({super.key, this.title, this.footer, required this.children, this.dividerIndent = 60, this.margin = const EdgeInsets.fromLTRB(16, 0, 16, 22), this.entranceIndex = 0});
+
+  /// Stagger position for the entrance animation (sections assemble top to bottom).
+  final int entranceIndex;
   final String? title;
   final String? footer;
   final List<Widget> children;
@@ -97,7 +102,9 @@ class TgSection extends StatelessWidget {
       if (i > 0) rows.add(Padding(padding: EdgeInsetsDirectional.only(start: dividerIndent), child: Divider(height: .5, thickness: .5, color: p.divider)));
       rows.add(children[i]);
     }
-    return Padding(
+    return FadeSlideIn(
+      index: entranceIndex,
+      child: Padding(
       padding: margin,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -118,6 +125,7 @@ class TgSection extends StatelessWidget {
               child: Text(footer!, style: context.text.bodySmall?.copyWith(color: p.textMuted, fontSize: 12.5)),
             ),
         ],
+      ),
       ),
     );
   }
@@ -285,7 +293,7 @@ class LargeTitleScaffold extends StatelessWidget {
           ),
           if (onRefresh != null) CupertinoSliverRefreshControl(onRefresh: onRefresh),
           const SliverToBoxAdapter(child: SizedBox(height: Space.xs)),
-          ...slivers,
+          for (final s in slivers) SliverReadableWidth(sliver: s),
           SliverToBoxAdapter(child: SizedBox(height: MediaQuery.paddingOf(context).bottom + Space.xxl)),
         ],
       ),

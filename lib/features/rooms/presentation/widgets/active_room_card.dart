@@ -6,6 +6,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../../../app/router/router.dart';
 import '../../../../app/theme/tokens.dart';
 import '../../../../core/utils/format.dart';
+import '../../../../core/widgets/motion.dart';
 import '../../../../core/widgets/avatar.dart';
 import '../../../../core/widgets/media_image.dart';
 import '../../../movies/presentation/providers.dart';
@@ -45,7 +46,8 @@ class ActiveRoomCard extends ConsumerWidget {
         borderRadius: Radii.card,
         clipBehavior: Clip.antiAlias,
         color: p.primary.withValues(alpha: p.isDark ? .16 : .08),
-        child: InkWell(
+        child: Pressable(
+          semanticLabel: 'ورود به اتاق فعال',
           onTap: () => context.push(Routes.room),
           child: Padding(
             padding: const EdgeInsets.all(Space.sm),

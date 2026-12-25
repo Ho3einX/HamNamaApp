@@ -442,9 +442,9 @@ Future<void> _capture(WidgetTester t, String name) async {
 late Preferences prefs;
 late ProviderContainer _current;
 
-Future<void> _pumpApp(WidgetTester t, List<Override> o, {ThemeMode theme = ThemeMode.dark, bool settle = true}) async {
+Future<void> _pumpApp(WidgetTester t, List<Override> o, {ThemeMode theme = ThemeMode.dark, bool settle = true, Size? viewSize}) async {
   HttpOverrides.global = _NetOverrides();
-  t.view.physicalSize = size * ratio;
+  t.view.physicalSize = (viewSize ?? size) * ratio;
   t.view.devicePixelRatio = ratio;
   final c = ProviderContainer(overrides: o);
   addTearDown(c.dispose);
@@ -540,6 +540,17 @@ void main() {
     await t.enterText(find.byType(EditableText).first, 'مهسا');
     await _wait(t, 4);
     await _capture(t, '05_profile_setup');
+    await _finish(t);
+  });
+
+  testWidgets('tablet layout (responsive)', (t) async {
+    await _pumpApp(t, overrides('demo.', prefs, room: roomState()), viewSize: const Size(1180, 820));
+    await _go(t, Routes.home, rounds: 16);
+    await _capture(t, '60_tablet_home');
+    await _go(t, Routes.profile);
+    await _capture(t, '61_tablet_profile');
+    await _push(t, Routes.movie(movieId), rounds: 14);
+    await _capture(t, '62_tablet_movie');
     await _finish(t);
   });
 
