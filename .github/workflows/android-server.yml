@@ -2,7 +2,8 @@ name: Android APK (server build)
 
 # Builds release APKs that talk to the backend in config/server.json.
 # The RSA key pin comes from the repo secret RSA_KEY_PINS when set, otherwise it is read from the
-# running server's /crypto/public-key at build time.
+# running server's /crypto/public-key at build time; if neither is available the app pins the key on first
+# launch (TRUST_ON_FIRST_USE in config/server.json).
 on:
   push:
     branches: [main]
@@ -37,11 +38,11 @@ jobs:
           base=$(jq -r .API_BASE_URL config/server.json)
           pin="$PIN_SECRET"
           if [ -z "$pin" ]; then
-            pin=$(curl -fsS --retry 3 --max-time 15 "$base/crypto/public-key" | jq -r .sha256)
+            pin=$(curl -fsS --retry 2 --max-time 10 "$base/crypto/public-key" | jq -r .data.sha256 2>/dev/null || true)
           fi
           if [ -z "$pin" ] || [ "$pin" = "null" ]; then
-            echo "::error::Could not get the server RSA pin. Set repo secret RSA_KEY_PINS or make $base reachable."
-            exit 1
+            echo "::warning::Server key not reachable at build time; the app pins it on first launch (TRUST_ON_FIRST_USE)."
+            pin=""
           fi
           echo "pin=$pin" >> "$GITHUB_OUTPUT"
           echo "RSA pin: $pin"

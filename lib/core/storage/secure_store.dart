@@ -22,6 +22,7 @@ class SecureStore {
   static const encKey = 'enc.key';
   static const encKid = 'enc.kid';
   static const encBound = 'enc.bound';
+  static const tofuPin = 'enc.tofu_pin';
   static const installationId = 'device.installation_id';
   static const cacheKey = 'cache.key';
   static const userId = 'auth.user_id';

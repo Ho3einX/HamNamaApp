@@ -58,7 +58,18 @@ class TransportSession {
       if (_pins.isNotEmpty && !_pins.contains(fp)) {
         throw const AppFailure('KEY_PIN_MISMATCH', 'هویت سرور تأیید نشد. ارتباط به‌دلیل امنیتی قطع شد.');
       }
-      if (_pins.isEmpty && AppConfig.isRelease) throw AppFailure.security;
+      if (_pins.isEmpty) {
+        if (AppConfig.trustOnFirstUse) {
+          final seen = await _store.read(SecureStore.tofuPin);
+          if (seen == null) {
+            await _store.write(SecureStore.tofuPin, fp);
+          } else if (seen != fp) {
+            throw const AppFailure('KEY_PIN_MISMATCH', 'هویت سرور تأیید نشد. ارتباط به‌دلیل امنیتی قطع شد.');
+          }
+        } else if (AppConfig.isRelease) {
+          throw AppFailure.security;
+        }
+      }
       final key = TransportCrypto.randomBytes(32);
       final encKey = base64Encode(TransportCrypto.rsaOaepEncrypt(TransportCrypto.parseSpki(pem), key));
       final hs = await _plainDio.post<Map<String, dynamic>>('/crypto/handshake', data: {'encKey': encKey});

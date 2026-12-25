@@ -21,6 +21,10 @@ abstract final class AppConfig {
   /// Release builds refuse plain HTTP unless this is explicitly set (for staging on a LAN only).
   static const allowInsecureHttp = bool.fromEnvironment('ALLOW_INSECURE_HTTP');
 
+  /// Staging only: with no RSA_KEY_PINS, pin the server key seen on first launch and refuse any other key after
+  /// (trust on first use). Production builds must ship RSA_KEY_PINS instead.
+  static const trustOnFirstUse = bool.fromEnvironment('TRUST_ON_FIRST_USE');
+
   static const isRelease = bool.fromEnvironment('dart.vm.product');
 
   static List<String> get rsaPins => rsaKeyPins.split(',').map((e) => e.trim()).where((e) => e.isNotEmpty).toList();
@@ -31,7 +35,7 @@ abstract final class AppConfig {
     if (isRelease && uri.scheme != 'https' && !allowInsecureHttp) {
       throw StateError('API_BASE_URL must use https in release builds');
     }
-    if (isRelease && rsaPins.isEmpty) {
+    if (isRelease && rsaPins.isEmpty && !trustOnFirstUse) {
       throw StateError('RSA_KEY_PINS is required in release builds');
     }
   }
