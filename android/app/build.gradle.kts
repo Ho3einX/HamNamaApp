@@ -39,6 +39,12 @@ android {
         buildConfigField("String", "EXPECTED_SIGNATURE", "\"$expectedSignature\"")
     }
 
+    lint {
+        // Lint is run separately; the release-time lint-vital pass crashes on some plugin sources.
+        checkReleaseBuilds = false
+        abortOnError = false
+    }
+
     signingConfigs {
         create("release") {
             if (keyProps.isNotEmpty()) {
